@@ -1,0 +1,1954 @@
+import Mathlib
+
+set_option linter.unusedVariables false
+set_option linter.unusedTactic false
+set_option maxHeartbeats 1000000
+
+namespace compressible_euler_2d
+
+structure Coordinates where
+  x : Real
+  y : Real
+
+structure State where
+  rho : Real
+  momx : Real
+  momy : Real
+  energy : Real
+
+structure Parameters where
+  gas_gamma : Real
+
+structure Flux where
+  flux_rho : Real
+  flux_momx : Real
+  flux_momy : Real
+  flux_energy : Real
+
+structure Fluxes2D where
+  xFlux : Flux
+  yFlux : Flux
+
+noncomputable def xFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    flux_rho := momx
+    flux_momx := (((momx * momx) / rho) + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy
+      * momy) / rho))))))
+    flux_momy := ((momx * momy) / rho)
+    flux_energy := ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy * momy) /
+      rho)))))) * (momx / rho))
+  }
+
+noncomputable def yFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    flux_rho := momy
+    flux_momx := ((momy * momx) / rho)
+    flux_momy := (((momy * momy) / rho) + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy
+      * momy) / rho))))))
+    flux_energy := ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy * momy) /
+      rho)))))) * (momy / rho))
+  }
+
+noncomputable def fluxes (C : Coordinates) (P : Parameters) (U : State) : Fluxes2D :=
+  {
+    xFlux := xFluxExprs C P U
+    yFlux := yFluxExprs C P U
+  }
+
+structure WaveSpeed where
+  mu1 : Real
+  mu2 : Real
+  mu3 : Real
+  mu4 : Real
+
+structure WaveSpeedEstimate2D where
+  xWaveSpeed : WaveSpeed
+  yWaveSpeed : WaveSpeed
+
+noncomputable def xWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : WaveSpeed :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    mu1 := ((momx / rho) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+    mu2 := (momx / rho)
+    mu3 := (momx / rho)
+    mu4 := ((momx / rho) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+  }
+
+noncomputable def yWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : WaveSpeed :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    mu1 := ((momy / rho) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+    mu2 := (momy / rho)
+    mu3 := (momy / rho)
+    mu4 := ((momy / rho) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+  }
+
+noncomputable def wavespeeds (C : Coordinates) (P : Parameters) (U : State) : WaveSpeedEstimate2D :=
+  {
+    xWaveSpeed := xWaveSpeedExprs C P U
+    yWaveSpeed := yWaveSpeedExprs C P U
+  }
+
+structure StateGradient where
+  d_rho : Real
+  d_momx : Real
+  d_momy : Real
+  d_energy : Real
+
+structure FluxJacobian where
+  flux_rho : StateGradient
+  flux_momx : StateGradient
+  flux_momy : StateGradient
+  flux_energy : StateGradient
+
+structure FluxJacobians2D where
+  xFluxJacobian : FluxJacobian
+  yFluxJacobian : FluxJacobian
+
+noncomputable def xFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobian :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    flux_rho :=
+      {
+        d_rho := 0.0
+        d_momx := 1
+        d_momy := 0.0
+        d_energy := 0.0
+      }
+    flux_momx :=
+      {
+        d_rho := (((-1 * (momx * momx)) / (rho * rho)) + ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * (((-1 * (momx *
+          momx)) / (rho * rho)) + ((-1 * (momy * momy)) / (rho * rho)))))))
+        d_momx := (((rho * (momx + momx)) / (rho * rho)) + ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momx +
+          momx)) / (rho * rho))))))
+        d_momy := ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momy + momy)) / (rho * rho)))))
+        d_energy := (gas_gamma - 1)
+      }
+    flux_momy :=
+      {
+        d_rho := ((-1 * (momx * momy)) / (rho * rho))
+        d_momx := ((rho * momy) / (rho * rho))
+        d_momy := ((rho * momx) / (rho * rho))
+        d_energy := 0.0
+      }
+    flux_energy :=
+      {
+        d_rho := ((((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * (((-1 * (momx * momx)) / (rho * rho)) + ((-1 * (momy *
+          momy)) / (rho * rho)))))) * (momx / rho)) + ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx
+          * momx) / rho) + ((momy * momy) / rho)))))) * ((-1 * momx) / (rho * rho))))
+        d_momx := ((((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momx + momx)) / (rho * rho))))) * (momx / rho))
+          + ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy * momy) /
+          rho)))))) * (rho / (rho * rho))))
+        d_momy := (((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momy + momy)) / (rho * rho))))) * (momx / rho))
+        d_energy := ((1 + (gas_gamma - 1)) * (momx / rho))
+      }
+  }
+
+noncomputable def yFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobian :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    flux_rho :=
+      {
+        d_rho := 0.0
+        d_momx := 0.0
+        d_momy := 1
+        d_energy := 0.0
+      }
+    flux_momx :=
+      {
+        d_rho := ((-1 * (momy * momx)) / (rho * rho))
+        d_momx := ((rho * momy) / (rho * rho))
+        d_momy := ((rho * momx) / (rho * rho))
+        d_energy := 0.0
+      }
+    flux_momy :=
+      {
+        d_rho := (((-1 * (momy * momy)) / (rho * rho)) + ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * (((-1 * (momx *
+          momx)) / (rho * rho)) + ((-1 * (momy * momy)) / (rho * rho)))))))
+        d_momx := ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momx + momx)) / (rho * rho)))))
+        d_momy := (((rho * (momy + momy)) / (rho * rho)) + ((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momy +
+          momy)) / (rho * rho))))))
+        d_energy := (gas_gamma - 1)
+      }
+    flux_energy :=
+      {
+        d_rho := ((((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * (((-1 * (momx * momx)) / (rho * rho)) + ((-1 * (momy *
+          momy)) / (rho * rho)))))) * (momy / rho)) + ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx
+          * momx) / rho) + ((momy * momy) / rho)))))) * ((-1 * momy) / (rho * rho))))
+        d_momx := (((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momx + momx)) / (rho * rho))))) * (momy / rho))
+        d_momy := ((((gas_gamma - 1) * (-1 * ((1 / 2 : Real) * ((rho * (momy + momy)) / (rho * rho))))) * (momy / rho))
+          + ((energy + ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) / rho) + ((momy * momy) /
+          rho)))))) * (rho / (rho * rho))))
+        d_energy := ((1 + (gas_gamma - 1)) * (momy / rho))
+      }
+  }
+
+noncomputable def fluxJacobians (C : Coordinates) (P : Parameters) (U : State) : FluxJacobians2D :=
+  {
+    xFluxJacobian := xFluxJacobianExprs C P U
+    yFluxJacobian := yFluxJacobianExprs C P U
+  }
+
+structure FluxJacobianEigen where
+  lambda1 : Real
+  lambda2 : Real
+  lambda3 : Real
+  lambda4 : Real
+
+structure FluxJacobianEigendecomposition2D where
+  xFluxJacobianEigen : FluxJacobianEigen
+  yFluxJacobianEigen : FluxJacobianEigen
+
+noncomputable def xFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigen :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    lambda1 := ((momx / rho) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+    lambda2 := (momx / rho)
+    lambda3 := (momx / rho)
+    lambda4 := ((momx / rho) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+  }
+
+noncomputable def yFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigen :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  {
+    lambda1 := ((momy / rho) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+    lambda2 := (momy / rho)
+    lambda3 := (momy / rho)
+    lambda4 := ((momy / rho) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy - ((1 / 2 : Real) * (((momx * momx) /
+      rho) + ((momy * momy) / rho)))))) / rho)))
+  }
+
+noncomputable def fluxJacobianEigenvalues (C : Coordinates) (P : Parameters) (U : State) : FluxJacobianEigendecomposition2D :=
+  {
+    xFluxJacobianEigen := xFluxJacobianEigenExprs C P U
+    yFluxJacobianEigen := yFluxJacobianEigenExprs C P U
+  }
+
+theorem xHyperbolicity (C : Coordinates) (P : Parameters) (U : State) :
+    (∃ r1 : Real, r1 = (xFluxJacobianEigenExprs C P U).lambda1) ∧
+    (∃ r2 : Real, r2 = (xFluxJacobianEigenExprs C P U).lambda2) ∧
+    (∃ r3 : Real, r3 = (xFluxJacobianEigenExprs C P U).lambda3) ∧
+    (∃ r4 : Real, r4 = (xFluxJacobianEigenExprs C P U).lambda4) := by
+  constructor
+  . refine ⟨(xFluxJacobianEigenExprs C P U).lambda1, rfl⟩
+  constructor
+  . refine ⟨(xFluxJacobianEigenExprs C P U).lambda2, rfl⟩
+  constructor
+  . refine ⟨(xFluxJacobianEigenExprs C P U).lambda3, rfl⟩
+  . refine ⟨(xFluxJacobianEigenExprs C P U).lambda4, rfl⟩
+
+theorem yHyperbolicity (C : Coordinates) (P : Parameters) (U : State) :
+    (∃ r1 : Real, r1 = (yFluxJacobianEigenExprs C P U).lambda1) ∧
+    (∃ r2 : Real, r2 = (yFluxJacobianEigenExprs C P U).lambda2) ∧
+    (∃ r3 : Real, r3 = (yFluxJacobianEigenExprs C P U).lambda3) ∧
+    (∃ r4 : Real, r4 = (yFluxJacobianEigenExprs C P U).lambda4) := by
+  constructor
+  . refine ⟨(yFluxJacobianEigenExprs C P U).lambda1, rfl⟩
+  constructor
+  . refine ⟨(yFluxJacobianEigenExprs C P U).lambda2, rfl⟩
+  constructor
+  . refine ⟨(yFluxJacobianEigenExprs C P U).lambda3, rfl⟩
+  . refine ⟨(yFluxJacobianEigenExprs C P U).lambda4, rfl⟩
+
+theorem xWaveStability (C : Coordinates) (P : Parameters) (U : State) :
+    ((abs (xWaveSpeedExprs C P U).mu1) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda1)) ∧
+    ((abs (xWaveSpeedExprs C P U).mu2) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda2)) ∧
+    ((abs (xWaveSpeedExprs C P U).mu3) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda3)) ∧
+    ((abs (xWaveSpeedExprs C P U).mu4) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda4)) := by
+  constructor
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  constructor
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  constructor
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+
+theorem yWaveStability (C : Coordinates) (P : Parameters) (U : State) :
+    ((abs (yWaveSpeedExprs C P U).mu1) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda1)) ∧
+    ((abs (yWaveSpeedExprs C P U).mu2) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda2)) ∧
+    ((abs (yWaveSpeedExprs C P U).mu3) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda3)) ∧
+    ((abs (yWaveSpeedExprs C P U).mu4) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda4)) := by
+  constructor
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  constructor
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  constructor
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+
+structure SpatialGradient where
+  rho_x : Real
+  momx_x : Real
+  momy_x : Real
+  energy_x : Real
+  rho_y : Real
+  momx_y : Real
+  momy_y : Real
+  energy_y : Real
+
+structure DiffusiveFlux where
+  diffusive_flux_rho : Real
+  diffusive_flux_momx : Real
+  diffusive_flux_momy : Real
+  diffusive_flux_energy : Real
+
+structure DiffusiveFluxes2D where
+  xDiffusiveFlux : DiffusiveFlux
+  yDiffusiveFlux : DiffusiveFlux
+
+noncomputable def xDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  let rho_x := DU.rho_x
+  let momx_x := DU.momx_x
+  let momy_x := DU.momy_x
+  let energy_x := DU.energy_x
+  let rho_y := DU.rho_y
+  let momx_y := DU.momx_y
+  let momy_y := DU.momy_y
+  let energy_y := DU.energy_y
+  {
+    diffusive_flux_rho := 0.0
+    diffusive_flux_momx := 0.0
+    diffusive_flux_momy := 0.0
+    diffusive_flux_energy := 0.0
+  }
+
+noncomputable def yDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
+  let x := C.x
+  let y := C.y
+  let gas_gamma := P.gas_gamma
+  let rho := U.rho
+  let momx := U.momx
+  let momy := U.momy
+  let energy := U.energy
+  let rho_x := DU.rho_x
+  let momx_x := DU.momx_x
+  let momy_x := DU.momy_x
+  let energy_x := DU.energy_x
+  let rho_y := DU.rho_y
+  let momx_y := DU.momx_y
+  let momy_y := DU.momy_y
+  let energy_y := DU.energy_y
+  {
+    diffusive_flux_rho := 0.0
+    diffusive_flux_momx := 0.0
+    diffusive_flux_momy := 0.0
+    diffusive_flux_energy := 0.0
+  }
+
+noncomputable def diffusiveFluxes (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFluxes2D :=
+  {
+    xDiffusiveFlux := xDiffusiveFluxExprs C P U DU
+    yDiffusiveFlux := yDiffusiveFluxExprs C P U DU
+  }
+
+theorem xDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
+    let DU : SpatialGradient :=
+      {
+        rho_x := 0
+        momx_x := 0
+        momy_x := 0
+        energy_x := 0
+        rho_y := 0
+        momx_y := 0
+        momy_y := 0
+        energy_y := 0
+      }
+    ((xDiffusiveFluxExprs C P U DU).diffusive_flux_rho) = 0 ∧
+    ((xDiffusiveFluxExprs C P U DU).diffusive_flux_momx) = 0 ∧
+    ((xDiffusiveFluxExprs C P U DU).diffusive_flux_momy) = 0 ∧
+    ((xDiffusiveFluxExprs C P U DU).diffusive_flux_energy) = 0 := by
+  constructor
+  . simp only [xDiffusiveFluxExprs]
+    norm_num
+  constructor
+  . simp only [xDiffusiveFluxExprs]
+    norm_num
+  constructor
+  . simp only [xDiffusiveFluxExprs]
+    norm_num
+  . simp only [xDiffusiveFluxExprs]
+    norm_num
+
+theorem yDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
+    let DU : SpatialGradient :=
+      {
+        rho_x := 0
+        momx_x := 0
+        momy_x := 0
+        energy_x := 0
+        rho_y := 0
+        momx_y := 0
+        momy_y := 0
+        energy_y := 0
+      }
+    ((yDiffusiveFluxExprs C P U DU).diffusive_flux_rho) = 0 ∧
+    ((yDiffusiveFluxExprs C P U DU).diffusive_flux_momx) = 0 ∧
+    ((yDiffusiveFluxExprs C P U DU).diffusive_flux_momy) = 0 ∧
+    ((yDiffusiveFluxExprs C P U DU).diffusive_flux_energy) = 0 := by
+  constructor
+  . simp only [yDiffusiveFluxExprs]
+    norm_num
+  constructor
+  . simp only [yDiffusiveFluxExprs]
+    norm_num
+  constructor
+  . simp only [yDiffusiveFluxExprs]
+    norm_num
+  . simp only [yDiffusiveFluxExprs]
+    norm_num
+
+end compressible_euler_2d
+
+namespace compressible_euler_2d_wave_propagation
+
+open compressible_euler_2d
+
+structure Wave where
+  wave_rho : Real
+  wave_momx : Real
+  wave_momy : Real
+  wave_energy : Real
+
+structure WaveFamily where
+  wave1 : Wave
+  wave2 : Wave
+
+structure Waves2D where
+  xWaveFamily : WaveFamily
+  yWaveFamily : WaveFamily
+
+noncomputable def xWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : WaveFamily :=
+  let x_L := CL.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    wave1 :=
+      {
+        wave_rho := ((1 / 2 : Real) * ((rho_R - rho_L) - ((momx_R - momx_L) / (max (max (abs ((momx_L / rho_L) -
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) /
+          rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 :
+          Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) +
+          ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momx := ((1 / 2 : Real) * ((momx_R - momx_L) - (((((momx_R * momx_R) / rho_R) + ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) - (((momx_L *
+          momx_L) / rho_L) + ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L *
+          momy_L) / rho_L))))))) / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs
+          ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momy := ((1 / 2 : Real) * ((momy_R - momy_L) - ((((momx_R * momy_R) / rho_R) - ((momx_L * momy_L) / rho_L))
+          / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+          (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma *
+          ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) /
+          rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 /
+          2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_energy := ((1 / 2 : Real) * ((energy_R - energy_L) - ((((energy_R + ((gas_gamma - 1) * (energy_R - ((1 / 2
+          : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) * (momx_R / rho_R)) - ((energy_L +
+          ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+          rho_L)))))) * (momx_L / rho_L))) / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))
+          (abs ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+      }
+    wave2 :=
+      {
+        wave_rho := ((1 / 2 : Real) * ((rho_R - rho_L) + ((momx_R - momx_L) / (max (max (abs ((momx_L / rho_L) -
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) /
+          rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 :
+          Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) +
+          ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momx := ((1 / 2 : Real) * ((momx_R - momx_L) + (((((momx_R * momx_R) / rho_R) + ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) - (((momx_L *
+          momx_L) / rho_L) + ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L *
+          momy_L) / rho_L))))))) / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs
+          ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momy := ((1 / 2 : Real) * ((momy_R - momy_L) + ((((momx_R * momy_R) / rho_R) - ((momx_L * momy_L) / rho_L))
+          / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+          (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma *
+          ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) /
+          rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 /
+          2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_energy := ((1 / 2 : Real) * ((energy_R - energy_L) + ((((energy_R + ((gas_gamma - 1) * (energy_R - ((1 / 2
+          : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) * (momx_R / rho_R)) - ((energy_L +
+          ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+          rho_L)))))) * (momx_L / rho_L))) / (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))
+          (abs ((momx_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+      }
+  }
+
+noncomputable def yWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : WaveFamily :=
+  let x_L := CL.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    wave1 :=
+      {
+        wave_rho := ((1 / 2 : Real) * ((rho_R - rho_L) - ((momy_R - momy_L) / (max (max (abs ((momy_L / rho_L) -
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) /
+          rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 :
+          Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) +
+          ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momx := ((1 / 2 : Real) * ((momx_R - momx_L) - ((((momy_R * momx_R) / rho_R) - ((momy_L * momx_L) / rho_L))
+          / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+          (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma *
+          ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) /
+          rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 /
+          2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momy := ((1 / 2 : Real) * ((momy_R - momy_L) - (((((momy_R * momy_R) / rho_R) + ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) - (((momy_L *
+          momy_L) / rho_L) + ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L *
+          momy_L) / rho_L))))))) / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs
+          ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_energy := ((1 / 2 : Real) * ((energy_R - energy_L) - ((((energy_R + ((gas_gamma - 1) * (energy_R - ((1 / 2
+          : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) * (momy_R / rho_R)) - ((energy_L +
+          ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+          rho_L)))))) * (momy_L / rho_L))) / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))
+          (abs ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+      }
+    wave2 :=
+      {
+        wave_rho := ((1 / 2 : Real) * ((rho_R - rho_L) + ((momy_R - momy_L) / (max (max (abs ((momy_L / rho_L) -
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) /
+          rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 :
+          Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) +
+          ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momx := ((1 / 2 : Real) * ((momx_R - momx_L) + ((((momy_R * momx_R) / rho_R) - ((momy_L * momx_L) / rho_L))
+          / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+          (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) +
+          (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) +
+          ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma *
+          ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) /
+          rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 /
+          2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_momy := ((1 / 2 : Real) * ((momy_R - momy_L) + (((((momy_R * momy_R) / rho_R) + ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) - (((momy_L *
+          momy_L) / rho_L) + ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L *
+          momy_L) / rho_L))))))) / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs
+          ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+        wave_energy := ((1 / 2 : Real) * ((energy_R - energy_L) + ((((energy_R + ((gas_gamma - 1) * (energy_R - ((1 / 2
+          : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) * (momy_R / rho_R)) - ((energy_L +
+          ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+          rho_L)))))) * (momy_L / rho_L))) / (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma -
+          1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))
+          (abs ((momy_L / rho_L) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L *
+          momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt
+          ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R *
+          momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+          (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))))
+      }
+  }
+
+noncomputable def waves (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Waves2D :=
+  {
+    xWaveFamily := xWaveFamilyExprs CL CR UL UR P
+    yWaveFamily := yWaveFamilyExprs CL CR UL UR P
+  }
+
+theorem xWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
+    ((xWaveFamilyExprs C C U U P).wave1.wave_rho) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_rho) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_momx) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_momx) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_momy) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_momy) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_energy) = 0.0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_energy) = 0.0 := by
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [xWaveFamilyExprs]
+    ring_nf
+    field_simp
+
+theorem yWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
+    ((yWaveFamilyExprs C C U U P).wave1.wave_rho) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_rho) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_momx) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_momx) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_momy) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_momy) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_energy) = 0.0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_energy) = 0.0 := by
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [yWaveFamilyExprs]
+    ring_nf
+    field_simp
+
+structure StateJump where
+  jump_rho : Real
+  jump_momx : Real
+  jump_momy : Real
+  jump_energy : Real
+
+structure StateJumps2D where
+  xStateJump : StateJump
+  yStateJump : StateJump
+
+noncomputable def xStateJumpExprs (UL : State) (UR : State) : StateJump :=
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  {
+    jump_rho := rho_R - rho_L
+    jump_momx := momx_R - momx_L
+    jump_momy := momy_R - momy_L
+    jump_energy := energy_R - energy_L
+  }
+
+noncomputable def yStateJumpExprs (UL : State) (UR : State) : StateJump :=
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  {
+    jump_rho := rho_R - rho_L
+    jump_momx := momx_R - momx_L
+    jump_momy := momy_R - momy_L
+    jump_energy := energy_R - energy_L
+  }
+
+noncomputable def stateJumps (UL : State) (UR : State) : StateJumps2D :=
+  {
+    xStateJump := xStateJumpExprs UL UR
+    yStateJump := yStateJumpExprs UL UR
+  }
+
+structure WaveSum where
+  wave_sum_rho : Real
+  wave_sum_momx : Real
+  wave_sum_momy : Real
+  wave_sum_energy : Real
+
+structure WaveSums2D where
+  xWaveSum : WaveSum
+  yWaveSum : WaveSum
+
+noncomputable def xWaveSumExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : WaveSum :=
+  {
+    wave_sum_rho := (xWaveFamilyExprs CL CR UL UR P).wave1.wave_rho + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_rho
+    wave_sum_momx := (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momx + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momx
+    wave_sum_momy := (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momy + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momy
+    wave_sum_energy := (xWaveFamilyExprs CL CR UL UR P).wave1.wave_energy + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_energy
+  }
+
+noncomputable def yWaveSumExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : WaveSum :=
+  {
+    wave_sum_rho := (yWaveFamilyExprs CL CR UL UR P).wave1.wave_rho + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_rho
+    wave_sum_momx := (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momx + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momx
+    wave_sum_momy := (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momy + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momy
+    wave_sum_energy := (yWaveFamilyExprs CL CR UL UR P).wave1.wave_energy + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_energy
+  }
+
+noncomputable def waveSums (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : WaveSums2D :=
+  {
+    xWaveSum := xWaveSumExprs CL CR UL UR P
+    yWaveSum := yWaveSumExprs CL CR UL UR P
+  }
+
+theorem xWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) :
+    ((xStateJumpExprs UL UR).jump_rho = (xWaveSumExprs CL CR UL UR P).wave_sum_rho) ∧
+    ((xStateJumpExprs UL UR).jump_momx = (xWaveSumExprs CL CR UL UR P).wave_sum_momx) ∧
+    ((xStateJumpExprs UL UR).jump_momy = (xWaveSumExprs CL CR UL UR P).wave_sum_momy) ∧
+    ((xStateJumpExprs UL UR).jump_energy = (xWaveSumExprs CL CR UL UR P).wave_sum_energy) := by
+  constructor
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
+    ring_nf
+  constructor
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
+    ring_nf
+  constructor
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
+    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
+    ring_nf
+
+theorem yWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) :
+    ((yStateJumpExprs UL UR).jump_rho = (yWaveSumExprs CL CR UL UR P).wave_sum_rho) ∧
+    ((yStateJumpExprs UL UR).jump_momx = (yWaveSumExprs CL CR UL UR P).wave_sum_momx) ∧
+    ((yStateJumpExprs UL UR).jump_momy = (yWaveSumExprs CL CR UL UR P).wave_sum_momy) ∧
+    ((yStateJumpExprs UL UR).jump_energy = (yWaveSumExprs CL CR UL UR P).wave_sum_energy) := by
+  constructor
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
+    ring_nf
+  constructor
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
+    ring_nf
+  constructor
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
+    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
+    ring_nf
+
+structure SpeedFamily where
+  speed1 : Real
+  speed2 : Real
+
+structure Speeds2D where
+  xSpeedFamily : SpeedFamily
+  ySpeedFamily : SpeedFamily
+
+noncomputable def xSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : SpeedFamily :=
+  let x_L := CL.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    speed1 := -((max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 :
+      Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) +
+      (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L
+      * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+      (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs
+      ((momx_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R)
+      / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))
+    speed2 := (max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real)
+      * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) + (Real.sqrt
+      ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+      rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1
+      / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R / rho_R) +
+      (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R
+      * momy_R) / rho_R)))))) / rho_R))))))
+  }
+
+noncomputable def ySpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : SpeedFamily :=
+  let x_L := CL.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    speed1 := -((max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 :
+      Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) +
+      (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L
+      * momy_L) / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) *
+      (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs
+      ((momy_R / rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R)
+      / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))))
+    speed2 := (max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real)
+      * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) + (Real.sqrt
+      ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) /
+      rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1
+      / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R / rho_R) +
+      (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R
+      * momy_R) / rho_R)))))) / rho_R))))))
+  }
+
+noncomputable def speeds (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Speeds2D :=
+  {
+    xSpeedFamily := xSpeedFamilyExprs CL CR UL UR P
+    ySpeedFamily := ySpeedFamilyExprs CL CR UL UR P
+  }
+
+structure Fluctuation where
+  fluctuation_rho : Real
+  fluctuation_momx : Real
+  fluctuation_momy : Real
+  fluctuation_energy : Real
+
+structure Fluctuations2D where
+  xFluctuation : Fluctuation
+  yFluctuation : Fluctuation
+
+noncomputable def xLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
+  {
+    fluctuation_rho := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momx := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momy := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_energy := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+  }
+
+noncomputable def yLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
+  {
+    fluctuation_rho := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momx := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momy := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_energy := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+  }
+
+noncomputable def xRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
+  {
+    fluctuation_rho := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momx := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momy := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_energy := 
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+  }
+
+noncomputable def yRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
+  {
+    fluctuation_rho := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momx := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_momy := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+
+    fluctuation_energy := 
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+  }
+
+noncomputable def leftFluctuations (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuations2D :=
+  {
+    xFluctuation := xLeftFluctuationExprs CL CR UL UR P
+    yFluctuation := yLeftFluctuationExprs CL CR UL UR P
+  }
+
+noncomputable def rightFluctuations (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : Fluctuations2D :=
+  {
+    xFluctuation := xRightFluctuationExprs CL CR UL UR P
+    yFluctuation := yRightFluctuationExprs CL CR UL UR P
+  }
+
+theorem xLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((xLeftFluctuationExprs C C U U P).fluctuation_rho) = 0.0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_momx) = 0.0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_momy) = 0.0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_energy) = 0.0 := by
+  constructor
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+
+theorem yLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((yLeftFluctuationExprs C C U U P).fluctuation_rho) = 0.0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_momx) = 0.0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_momy) = 0.0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_energy) = 0.0 := by
+  constructor
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+
+theorem xRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((xRightFluctuationExprs C C U U P).fluctuation_rho) = 0.0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_momx) = 0.0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_momy) = 0.0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_energy) = 0.0 := by
+  constructor
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
+    ring_nf
+    field_simp
+
+theorem yRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((yRightFluctuationExprs C C U U P).fluctuation_rho) = 0.0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_momx) = 0.0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_momy) = 0.0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_energy) = 0.0 := by
+  constructor
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  constructor
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
+    ring_nf
+    field_simp
+
+structure FluxJump where
+  flux_jump_rho : Real
+  flux_jump_momx : Real
+  flux_jump_momy : Real
+  flux_jump_energy : Real
+
+structure FluxJumps2D where
+  xFluxJump : FluxJump
+  yFluxJump : FluxJump
+
+noncomputable def xFluxJumpExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : FluxJump :=
+  {
+    flux_jump_rho := (xFluxExprs CR P UR).flux_rho - (xFluxExprs CL P UL).flux_rho
+    flux_jump_momx := (xFluxExprs CR P UR).flux_momx - (xFluxExprs CL P UL).flux_momx
+    flux_jump_momy := (xFluxExprs CR P UR).flux_momy - (xFluxExprs CL P UL).flux_momy
+    flux_jump_energy := (xFluxExprs CR P UR).flux_energy - (xFluxExprs CL P UL).flux_energy
+  }
+
+noncomputable def yFluxJumpExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : FluxJump :=
+  {
+    flux_jump_rho := (yFluxExprs CR P UR).flux_rho - (yFluxExprs CL P UL).flux_rho
+    flux_jump_momx := (yFluxExprs CR P UR).flux_momx - (yFluxExprs CL P UL).flux_momx
+    flux_jump_momy := (yFluxExprs CR P UR).flux_momy - (yFluxExprs CL P UL).flux_momy
+    flux_jump_energy := (yFluxExprs CR P UR).flux_energy - (yFluxExprs CL P UL).flux_energy
+  }
+
+noncomputable def fluxJumps (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters): FluxJumps2D :=
+  {
+    xFluxJump := xFluxJumpExprs CL CR UL UR P
+    yFluxJump := yFluxJumpExprs CL CR UL UR P
+  }
+
+structure FluctuationSum where
+  fluctuation_sum_rho : Real
+  fluctuation_sum_momx : Real
+  fluctuation_sum_momy : Real
+  fluctuation_sum_energy : Real
+
+structure FluctuationSums2D where
+  xFluctuationSum : FluctuationSum
+  yFluctuationSum : FluctuationSum
+
+noncomputable def xFluctuationSumExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : FluctuationSum :=
+  {
+    fluctuation_sum_rho := (xLeftFluctuationExprs CL CR UL UR P).fluctuation_rho + (xRightFluctuationExprs CL CR UL UR P).fluctuation_rho
+    fluctuation_sum_momx := (xLeftFluctuationExprs CL CR UL UR P).fluctuation_momx + (xRightFluctuationExprs CL CR UL UR P).fluctuation_momx
+    fluctuation_sum_momy := (xLeftFluctuationExprs CL CR UL UR P).fluctuation_momy + (xRightFluctuationExprs CL CR UL UR P).fluctuation_momy
+    fluctuation_sum_energy := (xLeftFluctuationExprs CL CR UL UR P).fluctuation_energy + (xRightFluctuationExprs CL CR UL UR P).fluctuation_energy
+  }
+
+noncomputable def yFluctuationSumExprs (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : FluctuationSum :=
+  {
+    fluctuation_sum_rho := (yLeftFluctuationExprs CL CR UL UR P).fluctuation_rho + (yRightFluctuationExprs CL CR UL UR P).fluctuation_rho
+    fluctuation_sum_momx := (yLeftFluctuationExprs CL CR UL UR P).fluctuation_momx + (yRightFluctuationExprs CL CR UL UR P).fluctuation_momx
+    fluctuation_sum_momy := (yLeftFluctuationExprs CL CR UL UR P).fluctuation_momy + (yRightFluctuationExprs CL CR UL UR P).fluctuation_momy
+    fluctuation_sum_energy := (yLeftFluctuationExprs CL CR UL UR P).fluctuation_energy + (yRightFluctuationExprs CL CR UL UR P).fluctuation_energy
+  }
+
+noncomputable def fluctuationSums (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters) : FluctuationSums2D :=
+  {
+    xFluctuationSum := xFluctuationSumExprs CL CR UL UR P
+    yFluctuationSum := yFluctuationSumExprs CL CR UL UR P
+  }
+
+theorem xFluxConservative (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters)
+    (Speed1Nondegenerate : (
+      let x_L := CL.x
+      let x_R := CR.x
+      let y_L := CL.y
+      let y_R := CR.y
+      let rho_L := UL.rho
+      let rho_R := UR.rho
+      let momx_L := UL.momx
+      let momx_R := UR.momx
+      let momy_L := UL.momy
+      let momy_R := UR.momy
+      let energy_L := UL.energy
+      let energy_R := UR.energy
+      let gas_gamma := P.gas_gamma
+      (-((max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+        (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) + (Real.sqrt
+        ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L)
+        / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R -
+        ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R /
+        rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R)
+        + ((momy_R * momy_R) / rho_R)))))) / rho_R))))))) ≠ 0)))
+    (Speed2Nondegenerate : (
+      let x_L := CL.x
+      let x_R := CR.x
+      let y_L := CL.y
+      let y_R := CR.y
+      let rho_L := UL.rho
+      let rho_R := UR.rho
+      let momx_L := UL.momx
+      let momx_R := UR.momx
+      let momy_L := UL.momy
+      let momy_R := UR.momy
+      let energy_L := UL.energy
+      let energy_R := UR.energy
+      let gas_gamma := P.gas_gamma
+      ((max (max (abs ((momx_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+        (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momx_L / rho_L) + (Real.sqrt
+        ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L)
+        / rho_L)))))) / rho_L))))) (max (abs ((momx_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R -
+        ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momx_R /
+        rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R)
+        + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))) ≠ 0))) : 
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_rho = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_rho) ∧
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_momx = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momx) ∧
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_momy = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momy) ∧
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_energy = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_energy) := by
+  let maxSpeed := (xSpeedFamilyExprs CL CR UL UR P).speed2
+  let flux_jump_rho := (xFluxJumpExprs CL CR UL UR P).flux_jump_rho
+  let flux_jump_momx := (xFluxJumpExprs CL CR UL UR P).flux_jump_momx
+  let flux_jump_momy := (xFluxJumpExprs CL CR UL UR P).flux_jump_momy
+  let flux_jump_energy := (xFluxJumpExprs CL CR UL UR P).flux_jump_energy
+  have speedNondegenerate : maxSpeed ≠ 0 := by
+    simpa [maxSpeed, xSpeedFamilyExprs] using Speed2Nondegenerate
+  have speedNonNegative : 0 ≤ maxSpeed := by
+    dsimp [maxSpeed, xSpeedFamilyExprs]
+    exact le_trans (le_trans (abs_nonneg _) (le_max_left _ _)) (le_max_left _ _)
+  have speed1Negative : (xSpeedFamilyExprs CL CR UL UR P).speed1 = -maxSpeed := by
+    rfl
+  have speed2Positive : (xSpeedFamilyExprs CL CR UL UR P).speed2 = maxSpeed := by
+    rfl
+  have minSpeed1 : min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0 = -maxSpeed := by
+    rw [speed1Negative, show (0.0 : Real) = 0 by norm_num]
+    exact min_eq_left (neg_nonpos.mpr speedNonNegative)
+  have maxSpeed1 : max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0 = 0 := by
+    rw [speed1Negative, show (0.0 : Real) = 0 by norm_num]
+    exact max_eq_right (neg_nonpos.mpr speedNonNegative)
+  have minSpeed2 : min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0 = 0 := by
+    rw [speed2Positive, show (0.0 : Real) = 0 by norm_num]
+    exact min_eq_right speedNonNegative
+  have maxSpeed2 : max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0 = maxSpeed := by
+    rw [speed2Positive, show (0.0 : Real) = 0 by norm_num]
+    exact max_eq_left speedNonNegative
+  have laxFriedrichsIdentity (jump flux : Real) :
+      flux = (1 / 2 : Real) * (jump - flux / maxSpeed) * (-maxSpeed) +
+        (1 / 2 : Real) * (jump + flux / maxSpeed) * maxSpeed := by
+    field_simp [speedNondegenerate]
+    ring
+  have wave1_rho : (xWaveFamilyExprs CL CR UL UR P).wave1.wave_rho =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_rho - flux_jump_rho / maxSpeed) := by
+    rfl
+  have wave2_rho : (xWaveFamilyExprs CL CR UL UR P).wave2.wave_rho =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_rho + flux_jump_rho / maxSpeed) := by
+    rfl
+  have wave1_momx : (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momx =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momx - flux_jump_momx / maxSpeed) := by
+    rfl
+  have wave2_momx : (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momx =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momx + flux_jump_momx / maxSpeed) := by
+    rfl
+  have wave1_momy : (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momy =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momy - flux_jump_momy / maxSpeed) := by
+    rfl
+  have wave2_momy : (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momy =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momy + flux_jump_momy / maxSpeed) := by
+    rfl
+  have wave1_energy : (xWaveFamilyExprs CL CR UL UR P).wave1.wave_energy =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_energy - flux_jump_energy / maxSpeed) := by
+    rfl
+  have wave2_energy : (xWaveFamilyExprs CL CR UL UR P).wave2.wave_energy =
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_energy + flux_jump_energy / maxSpeed) := by
+    rfl
+  have sum_rho : (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_rho =
+      (xWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (-maxSpeed) +
+        (xWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * maxSpeed := by
+    simp [xFluctuationSumExprs, xLeftFluctuationExprs, xRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_momx : (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momx =
+      (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (-maxSpeed) +
+        (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * maxSpeed := by
+    simp [xFluctuationSumExprs, xLeftFluctuationExprs, xRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_momy : (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momy =
+      (xWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (-maxSpeed) +
+        (xWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * maxSpeed := by
+    simp [xFluctuationSumExprs, xLeftFluctuationExprs, xRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_energy : (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_energy =
+      (xWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (-maxSpeed) +
+        (xWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * maxSpeed := by
+    simp [xFluctuationSumExprs, xLeftFluctuationExprs, xRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  constructor
+  . rw [sum_rho, wave1_rho, wave2_rho]
+    change flux_jump_rho = (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_rho - flux_jump_rho / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_rho + flux_jump_rho / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (xStateJumpExprs UL UR).jump_rho flux_jump_rho
+  constructor
+  . rw [sum_momx, wave1_momx, wave2_momx]
+    change flux_jump_momx = (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momx - flux_jump_momx / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momx + flux_jump_momx / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (xStateJumpExprs UL UR).jump_momx flux_jump_momx
+  constructor
+  . rw [sum_momy, wave1_momy, wave2_momy]
+    change flux_jump_momy = (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momy - flux_jump_momy / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_momy + flux_jump_momy / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (xStateJumpExprs UL UR).jump_momy flux_jump_momy
+  . rw [sum_energy, wave1_energy, wave2_energy]
+    change flux_jump_energy = (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_energy - flux_jump_energy / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((xStateJumpExprs UL UR).jump_energy + flux_jump_energy / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (xStateJumpExprs UL UR).jump_energy flux_jump_energy
+
+theorem yFluxConservative (CL : Coordinates) (CR : Coordinates)
+    (UL : State) (UR : State) (P : Parameters)
+    (Speed1Nondegenerate : (
+      let x_L := CL.x
+      let x_R := CR.x
+      let y_L := CL.y
+      let y_R := CR.y
+      let rho_L := UL.rho
+      let rho_R := UR.rho
+      let momx_L := UL.momx
+      let momx_R := UR.momx
+      let momy_L := UL.momy
+      let momy_R := UR.momy
+      let energy_L := UL.energy
+      let energy_R := UR.energy
+      let gas_gamma := P.gas_gamma
+      (-((max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+        (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) + (Real.sqrt
+        ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L)
+        / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R -
+        ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R /
+        rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R)
+        + ((momy_R * momy_R) / rho_R)))))) / rho_R))))))) ≠ 0)))
+    (Speed2Nondegenerate : (
+      let x_L := CL.x
+      let x_R := CR.x
+      let y_L := CL.y
+      let y_R := CR.y
+      let rho_L := UL.rho
+      let rho_R := UR.rho
+      let momx_L := UL.momx
+      let momx_R := UR.momx
+      let momy_L := UL.momy
+      let momy_R := UR.momy
+      let energy_L := UL.energy
+      let energy_R := UR.energy
+      let gas_gamma := P.gas_gamma
+      ((max (max (abs ((momy_L / rho_L) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) *
+        (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L) / rho_L)))))) / rho_L)))) (abs ((momy_L / rho_L) + (Real.sqrt
+        ((gas_gamma * ((gas_gamma - 1) * (energy_L - ((1 / 2 : Real) * (((momx_L * momx_L) / rho_L) + ((momy_L * momy_L)
+        / rho_L)))))) / rho_L))))) (max (abs ((momy_R / rho_R) - (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R -
+        ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R) + ((momy_R * momy_R) / rho_R)))))) / rho_R)))) (abs ((momy_R /
+        rho_R) + (Real.sqrt ((gas_gamma * ((gas_gamma - 1) * (energy_R - ((1 / 2 : Real) * (((momx_R * momx_R) / rho_R)
+        + ((momy_R * momy_R) / rho_R)))))) / rho_R)))))) ≠ 0))) : 
+    ((yFluxJumpExprs CL CR UL UR P).flux_jump_rho = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_rho) ∧
+    ((yFluxJumpExprs CL CR UL UR P).flux_jump_momx = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momx) ∧
+    ((yFluxJumpExprs CL CR UL UR P).flux_jump_momy = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momy) ∧
+    ((yFluxJumpExprs CL CR UL UR P).flux_jump_energy = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_energy) := by
+  let maxSpeed := (ySpeedFamilyExprs CL CR UL UR P).speed2
+  let flux_jump_rho := (yFluxJumpExprs CL CR UL UR P).flux_jump_rho
+  let flux_jump_momx := (yFluxJumpExprs CL CR UL UR P).flux_jump_momx
+  let flux_jump_momy := (yFluxJumpExprs CL CR UL UR P).flux_jump_momy
+  let flux_jump_energy := (yFluxJumpExprs CL CR UL UR P).flux_jump_energy
+  have speedNondegenerate : maxSpeed ≠ 0 := by
+    simpa [maxSpeed, ySpeedFamilyExprs] using Speed2Nondegenerate
+  have speedNonNegative : 0 ≤ maxSpeed := by
+    dsimp [maxSpeed, ySpeedFamilyExprs]
+    exact le_trans (le_trans (abs_nonneg _) (le_max_left _ _)) (le_max_left _ _)
+  have speed1Negative : (ySpeedFamilyExprs CL CR UL UR P).speed1 = -maxSpeed := by
+    rfl
+  have speed2Positive : (ySpeedFamilyExprs CL CR UL UR P).speed2 = maxSpeed := by
+    rfl
+  have minSpeed1 : min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0 = -maxSpeed := by
+    rw [speed1Negative, show (0.0 : Real) = 0 by norm_num]
+    exact min_eq_left (neg_nonpos.mpr speedNonNegative)
+  have maxSpeed1 : max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0 = 0 := by
+    rw [speed1Negative, show (0.0 : Real) = 0 by norm_num]
+    exact max_eq_right (neg_nonpos.mpr speedNonNegative)
+  have minSpeed2 : min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0 = 0 := by
+    rw [speed2Positive, show (0.0 : Real) = 0 by norm_num]
+    exact min_eq_right speedNonNegative
+  have maxSpeed2 : max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0 = maxSpeed := by
+    rw [speed2Positive, show (0.0 : Real) = 0 by norm_num]
+    exact max_eq_left speedNonNegative
+  have laxFriedrichsIdentity (jump flux : Real) :
+      flux = (1 / 2 : Real) * (jump - flux / maxSpeed) * (-maxSpeed) +
+        (1 / 2 : Real) * (jump + flux / maxSpeed) * maxSpeed := by
+    field_simp [speedNondegenerate]
+    ring
+  have wave1_rho : (yWaveFamilyExprs CL CR UL UR P).wave1.wave_rho =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_rho - flux_jump_rho / maxSpeed) := by
+    rfl
+  have wave2_rho : (yWaveFamilyExprs CL CR UL UR P).wave2.wave_rho =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_rho + flux_jump_rho / maxSpeed) := by
+    rfl
+  have wave1_momx : (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momx =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momx - flux_jump_momx / maxSpeed) := by
+    rfl
+  have wave2_momx : (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momx =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momx + flux_jump_momx / maxSpeed) := by
+    rfl
+  have wave1_momy : (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momy =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momy - flux_jump_momy / maxSpeed) := by
+    rfl
+  have wave2_momy : (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momy =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momy + flux_jump_momy / maxSpeed) := by
+    rfl
+  have wave1_energy : (yWaveFamilyExprs CL CR UL UR P).wave1.wave_energy =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_energy - flux_jump_energy / maxSpeed) := by
+    rfl
+  have wave2_energy : (yWaveFamilyExprs CL CR UL UR P).wave2.wave_energy =
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_energy + flux_jump_energy / maxSpeed) := by
+    rfl
+  have sum_rho : (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_rho =
+      (yWaveFamilyExprs CL CR UL UR P).wave1.wave_rho * (-maxSpeed) +
+        (yWaveFamilyExprs CL CR UL UR P).wave2.wave_rho * maxSpeed := by
+    simp [yFluctuationSumExprs, yLeftFluctuationExprs, yRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_momx : (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momx =
+      (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momx * (-maxSpeed) +
+        (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momx * maxSpeed := by
+    simp [yFluctuationSumExprs, yLeftFluctuationExprs, yRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_momy : (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_momy =
+      (yWaveFamilyExprs CL CR UL UR P).wave1.wave_momy * (-maxSpeed) +
+        (yWaveFamilyExprs CL CR UL UR P).wave2.wave_momy * maxSpeed := by
+    simp [yFluctuationSumExprs, yLeftFluctuationExprs, yRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  have sum_energy : (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_energy =
+      (yWaveFamilyExprs CL CR UL UR P).wave1.wave_energy * (-maxSpeed) +
+        (yWaveFamilyExprs CL CR UL UR P).wave2.wave_energy * maxSpeed := by
+    simp [yFluctuationSumExprs, yLeftFluctuationExprs, yRightFluctuationExprs,
+      minSpeed1, maxSpeed1, minSpeed2, maxSpeed2]
+  constructor
+  . rw [sum_rho, wave1_rho, wave2_rho]
+    change flux_jump_rho = (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_rho - flux_jump_rho / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_rho + flux_jump_rho / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (yStateJumpExprs UL UR).jump_rho flux_jump_rho
+  constructor
+  . rw [sum_momx, wave1_momx, wave2_momx]
+    change flux_jump_momx = (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momx - flux_jump_momx / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momx + flux_jump_momx / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (yStateJumpExprs UL UR).jump_momx flux_jump_momx
+  constructor
+  . rw [sum_momy, wave1_momy, wave2_momy]
+    change flux_jump_momy = (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momy - flux_jump_momy / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_momy + flux_jump_momy / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (yStateJumpExprs UL UR).jump_momy flux_jump_momy
+  . rw [sum_energy, wave1_energy, wave2_energy]
+    change flux_jump_energy = (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_energy - flux_jump_energy / maxSpeed) * (-maxSpeed) +
+      (1 / 2 : Real) * ((yStateJumpExprs UL UR).jump_energy + flux_jump_energy / maxSpeed) * maxSpeed
+    exact laxFriedrichsIdentity (yStateJumpExprs UL UR).jump_energy flux_jump_energy
+
+end compressible_euler_2d_wave_propagation
+
+namespace compressible_euler_2d_minmod
+
+open compressible_euler_2d
+
+structure Reconstruction where
+  reconstruction_rho : Real
+  reconstruction_momx : Real
+  reconstruction_momy : Real
+  reconstruction_energy : Real
+
+structure Reconstruction2D where
+  xReconstruction : Reconstruction
+  yReconstruction : Reconstruction
+
+noncomputable def xLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction :=
+  let x_L := CL.x
+  let x := C.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y := C.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho := U.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx := U.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy := U.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy := U.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    reconstruction_rho := (rho - ((1 / 2 : Real) * ((max 0.0 (min (rho - rho_L) (rho_R - rho))) + (min 0.0 (max (rho -
+      rho_L) (rho_R - rho))))))
+    reconstruction_momx := (momx - ((1 / 2 : Real) * ((max 0.0 (min (momx - momx_L) (momx_R - momx))) + (min 0.0 (max
+      (momx - momx_L) (momx_R - momx))))))
+    reconstruction_momy := (momy - ((1 / 2 : Real) * ((max 0.0 (min (momy - momy_L) (momy_R - momy))) + (min 0.0 (max
+      (momy - momy_L) (momy_R - momy))))))
+    reconstruction_energy := (energy - ((1 / 2 : Real) * ((max 0.0 (min (energy - energy_L) (energy_R - energy))) + (min
+      0.0 (max (energy - energy_L) (energy_R - energy))))))
+  }
+
+noncomputable def yLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction :=
+  let x_L := CL.x
+  let x := C.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y := C.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho := U.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx := U.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy := U.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy := U.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    reconstruction_rho := (rho - ((1 / 2 : Real) * ((max 0.0 (min (rho - rho_L) (rho_R - rho))) + (min 0.0 (max (rho -
+      rho_L) (rho_R - rho))))))
+    reconstruction_momx := (momx - ((1 / 2 : Real) * ((max 0.0 (min (momx - momx_L) (momx_R - momx))) + (min 0.0 (max
+      (momx - momx_L) (momx_R - momx))))))
+    reconstruction_momy := (momy - ((1 / 2 : Real) * ((max 0.0 (min (momy - momy_L) (momy_R - momy))) + (min 0.0 (max
+      (momy - momy_L) (momy_R - momy))))))
+    reconstruction_energy := (energy - ((1 / 2 : Real) * ((max 0.0 (min (energy - energy_L) (energy_R - energy))) + (min
+      0.0 (max (energy - energy_L) (energy_R - energy))))))
+  }
+
+noncomputable def xRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction :=
+  let x_L := CL.x
+  let x := C.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y := C.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho := U.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx := U.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy := U.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy := U.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    reconstruction_rho := (rho + ((1 / 2 : Real) * ((max 0.0 (min (rho - rho_L) (rho_R - rho))) + (min 0.0 (max (rho -
+      rho_L) (rho_R - rho))))))
+    reconstruction_momx := (momx + ((1 / 2 : Real) * ((max 0.0 (min (momx - momx_L) (momx_R - momx))) + (min 0.0 (max
+      (momx - momx_L) (momx_R - momx))))))
+    reconstruction_momy := (momy + ((1 / 2 : Real) * ((max 0.0 (min (momy - momy_L) (momy_R - momy))) + (min 0.0 (max
+      (momy - momy_L) (momy_R - momy))))))
+    reconstruction_energy := (energy + ((1 / 2 : Real) * ((max 0.0 (min (energy - energy_L) (energy_R - energy))) + (min
+      0.0 (max (energy - energy_L) (energy_R - energy))))))
+  }
+
+noncomputable def yRightReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction :=
+  let x_L := CL.x
+  let x := C.x
+  let x_R := CR.x
+  let y_L := CL.y
+  let y := C.y
+  let y_R := CR.y
+  let rho_L := UL.rho
+  let rho := U.rho
+  let rho_R := UR.rho
+  let momx_L := UL.momx
+  let momx := U.momx
+  let momx_R := UR.momx
+  let momy_L := UL.momy
+  let momy := U.momy
+  let momy_R := UR.momy
+  let energy_L := UL.energy
+  let energy := U.energy
+  let energy_R := UR.energy
+  let gas_gamma := P.gas_gamma
+  {
+    reconstruction_rho := (rho + ((1 / 2 : Real) * ((max 0.0 (min (rho - rho_L) (rho_R - rho))) + (min 0.0 (max (rho -
+      rho_L) (rho_R - rho))))))
+    reconstruction_momx := (momx + ((1 / 2 : Real) * ((max 0.0 (min (momx - momx_L) (momx_R - momx))) + (min 0.0 (max
+      (momx - momx_L) (momx_R - momx))))))
+    reconstruction_momy := (momy + ((1 / 2 : Real) * ((max 0.0 (min (momy - momy_L) (momy_R - momy))) + (min 0.0 (max
+      (momy - momy_L) (momy_R - momy))))))
+    reconstruction_energy := (energy + ((1 / 2 : Real) * ((max 0.0 (min (energy - energy_L) (energy_R - energy))) + (min
+      0.0 (max (energy - energy_L) (energy_R - energy))))))
+  }
+
+noncomputable def leftReconstruction (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction2D :=
+  {
+    xReconstruction := xLeftReconstructionExprs CL C CR UL U UR P
+    yReconstruction := yLeftReconstructionExprs CL C CR UL U UR P
+  }
+
+noncomputable def rightReconstruction (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) : Reconstruction2D :=
+  {
+    xReconstruction := xRightReconstructionExprs CL C CR UL U UR P
+    yReconstruction := yRightReconstructionExprs CL C CR UL U UR P
+  }
+
+theorem xLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((xLeftReconstructionExprs C C C U U U P).reconstruction_rho) = U.rho ∧
+    ((xLeftReconstructionExprs C C C U U U P).reconstruction_momx) = U.momx ∧
+    ((xLeftReconstructionExprs C C C U U U P).reconstruction_momy) = U.momy ∧
+    ((xLeftReconstructionExprs C C C U U U P).reconstruction_energy) = U.energy := by
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+
+theorem yLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((yLeftReconstructionExprs C C C U U U P).reconstruction_rho) = U.rho ∧
+    ((yLeftReconstructionExprs C C C U U U P).reconstruction_momx) = U.momx ∧
+    ((yLeftReconstructionExprs C C C U U U P).reconstruction_momy) = U.momy ∧
+    ((yLeftReconstructionExprs C C C U U U P).reconstruction_energy) = U.energy := by
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+
+theorem xRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((xRightReconstructionExprs C C C U U U P).reconstruction_rho) = U.rho ∧
+    ((xRightReconstructionExprs C C C U U U P).reconstruction_momx) = U.momx ∧
+    ((xRightReconstructionExprs C C C U U U P).reconstruction_momy) = U.momy ∧
+    ((xRightReconstructionExprs C C C U U U P).reconstruction_energy) = U.energy := by
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+
+theorem yRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
+    ((yRightReconstructionExprs C C C U U U P).reconstruction_rho) = U.rho ∧
+    ((yRightReconstructionExprs C C C U U U P).reconstruction_momx) = U.momx ∧
+    ((yRightReconstructionExprs C C C U U U P).reconstruction_momy) = U.momy ∧
+    ((yRightReconstructionExprs C C C U U U P).reconstruction_energy) = U.energy := by
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+
+theorem xLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (U : State) (P : Parameters) (D : Real) :
+    let UL : State :=
+      {
+        rho := U.rho - D
+        momx := U.momx - D
+        momy := U.momy - D
+        energy := U.energy - D
+      }
+    let UR : State :=
+      {
+        rho := U.rho + D
+        momx := U.momx + D
+        momy := U.momy + D
+        energy := U.energy + D
+      }
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = U.rho - ((1 / 2 : Real) * D) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = U.momx - ((1 / 2 : Real) * D) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = U.momy - ((1 / 2 : Real) * D) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = U.energy - ((1 / 2 : Real) * D) := by
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+  . simp [xLeftReconstructionExprs]
+    ring_nf
+    simp
+
+theorem yLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (U : State) (P : Parameters) (D : Real) :
+    let UL : State :=
+      {
+        rho := U.rho - D
+        momx := U.momx - D
+        momy := U.momy - D
+        energy := U.energy - D
+      }
+    let UR : State :=
+      {
+        rho := U.rho + D
+        momx := U.momx + D
+        momy := U.momy + D
+        energy := U.energy + D
+      }
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = U.rho - ((1 / 2 : Real) * D) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = U.momx - ((1 / 2 : Real) * D) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = U.momy - ((1 / 2 : Real) * D) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = U.energy - ((1 / 2 : Real) * D) := by
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+  . simp [yLeftReconstructionExprs]
+    ring_nf
+    simp
+
+theorem xRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (U : State) (P : Parameters) (D : Real) :
+    let UL : State :=
+      {
+        rho := U.rho - D
+        momx := U.momx - D
+        momy := U.momy - D
+        energy := U.energy - D
+      }
+    let UR : State :=
+      {
+        rho := U.rho + D
+        momx := U.momx + D
+        momy := U.momy + D
+        energy := U.energy + D
+      }
+    ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = U.rho + ((1 / 2 : Real) * D) ∧
+    ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = U.momx + ((1 / 2 : Real) * D) ∧
+    ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = U.momy + ((1 / 2 : Real) * D) ∧
+    ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = U.energy + ((1 / 2 : Real) * D) := by
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+  . simp [xRightReconstructionExprs]
+    ring_nf
+    simp
+
+theorem yRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (U : State) (P : Parameters) (D : Real) :
+    let UL : State :=
+      {
+        rho := U.rho - D
+        momx := U.momx - D
+        momy := U.momy - D
+        energy := U.energy - D
+      }
+    let UR : State :=
+      {
+        rho := U.rho + D
+        momx := U.momx + D
+        momy := U.momy + D
+        energy := U.energy + D
+      }
+    ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = U.rho + ((1 / 2 : Real) * D) ∧
+    ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = U.momx + ((1 / 2 : Real) * D) ∧
+    ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = U.momy + ((1 / 2 : Real) * D) ∧
+    ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = U.energy + ((1 / 2 : Real) * D) := by
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  constructor
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+  . simp [yRightReconstructionExprs]
+    ring_nf
+    simp
+
+theorem xReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) :
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_rho) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_momx) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_momy) ∧
+    ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_energy) := by
+  constructor
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  constructor
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  constructor
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+
+theorem yReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
+    (UL : State) (U : State) (UR : State) (P : Parameters) :
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_rho) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_rho) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momx) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_momx) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_momy) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_momy) ∧
+    ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_energy) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_energy) := by
+  constructor
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  constructor
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  constructor
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
+    ring_nf
+    field_simp
+    simp only [min_def, max_def]
+    split_ifs <;> linarith
+
+end compressible_euler_2d_minmod
+                
