@@ -1273,7 +1273,7 @@ isothermal_euler_3d_minmod_y_left_reconstruction(const isothermal_euler_3d_coord
   left_reconstruction->reconstruction_momy = (momy - (0.5 * (fmax(0.0, fmin((momy - momy_L), (momy_R - momy))) +
     fmin(0.0, fmax((momy - momy_L), (momy_R - momy))))));
   left_reconstruction->reconstruction_momz = (momz - (0.5 * (fmax(0.0, fmin((momz - momz_L), (momz_R - momz))) +
-    fmin(0.0, fmax((momz - mom_L), (momz_R - momz))))));
+    fmin(0.0, fmax((momz - momz_L), (momz_R - momz))))));
 }
 
 static inline void

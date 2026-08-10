@@ -1874,7 +1874,7 @@ noncomputable def yLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) 
     reconstruction_momy := (momy - ((1 / 2 : Real) * ((max 0.0 (min (momy - momy_L) (momy_R - momy))) + (min 0.0 (max
       (momy - momy_L) (momy_R - momy))))))
     reconstruction_momz := (momz - ((1 / 2 : Real) * ((max 0.0 (min (momz - momz_L) (momz_R - momz))) + (min 0.0 (max
-      (momz - mom_L) (momz_R - momz))))))
+      (momz - momz_L) (momz_R - momz))))))
   }
 
 noncomputable def zLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) (CR : Coordinates)

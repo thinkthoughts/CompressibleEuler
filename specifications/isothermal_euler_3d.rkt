@@ -139,7 +139,7 @@
                          (let ([minmod_rho `(+ (max 0.0 (min (- rho rho_L) (- rho_R rho))) (min 0.0 (max (- rho rho_L) (- rho_R rho))))]
                                [minmod_momx `(+ (max 0.0 (min (- momx momx_L) (- momx_R momx))) (min 0.0 (max (- momx momx_L) (- momx_R momx))))]
                                [minmod_momy `(+ (max 0.0 (min (- momy momy_L) (- momy_R momy))) (min 0.0 (max (- momy momy_L) (- momy_R momy))))]
-                               [minmod_momz `(+ (max 0.0 (min (- momz momz_L) (- momz_R momz))) (min 0.0 (max (- momz mom_L) (- momz_R momz))))])
+                               [minmod_momz `(+ (max 0.0 (min (- momz momz_L) (- momz_R momz))) (min 0.0 (max (- momz momz_L) (- momz_R momz))))])
                            (list `(- rho (* 0.5 ,minmod_rho))
                                  `(- momx (* 0.5 ,minmod_momx))
                                  `(- momy (* 0.5 ,minmod_momy))
