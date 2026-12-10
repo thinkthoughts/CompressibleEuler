@@ -7,6 +7,7 @@
 - Lean-kernel corroboration of Racket → Lean: **PASS**, 346/346 theorems.
 - Floating-point behaviour: reference ISO C builds reproduce the IR **bit for bit** on all tested inputs. IEEE-754 equivalence beyond tested inputs is **OPEN**, and builds that permit FMA contraction or `-ffast-math` change results.
 - Physical validation: outside scope.
+- Replays: working tree PASS. Fresh GitHub clone of `60d52f8` with an empty `.lake` (Mathlib re-fetched, six upstream modules rebuilt): **ALL 001B CHECKS PASSED**, exit 0, started 2026-12-10T10:21:29Z. Log: `correspondence/evidence/verify_001b-fresh-clone-60d52f8.log`. Independent VPS replay: pending.
 - Upstream: no issue or PR opened; issue #5 untouched.
 
 **Research responsibility:** Dan Hawkley (RLT FRO) directed the research. Claude (Anthropic, Opus 5.5) assisted with design and implementation of the checker, tests and this report. Disclosed per rlt-fro.now/attribution/.

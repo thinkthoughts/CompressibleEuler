@@ -1,0 +1,84 @@
+== environment
+date: 2026-12-10T10:21:29Z
+HEAD: 60d52f87ff4b3ce13f0c881ad2a1bf65ffe5d969 (rlt-lanyon-001)
+Python 3.13.18
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Linux 6.18.44-fc-v1478 x86_64
+== [SRC] upstream byte-identical to a736aa5f8b17efd225c4692404e2442361d06729; 001A package identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+PASS: upstream files unchanged
+PASS: 001A Lean, scripts and evidence unchanged
+PASS: working tree clean outside rlt-lanyon/
+05056a1d622ca9770ac55c1b88584ef71b9f7194c606fbd546dc89951eb80af8  specifications/compressible_euler_1d.rkt
+d2d08be76ecef449f93513f2d49904ce8379b9886a034502734d72cddff24a61  proofs/compressible_euler_1d.lean
+f1f284f550d790c88f293e1d67a91434dc9b8c6187f88caed0f776c5039cf756  implementations/compressible_euler_1d.c
+3b43882dda55f8c8b1d9528091194e258003ff916818613856b6a2c5b61cd17f  specifications/isothermal_euler_1d.rkt
+9b97f70817e0a1b731a552ecf88eb73c9e10b59c8ee541309d5169e3c0e832f4  proofs/isothermal_euler_1d.lean
+40d28b73c49e73c757f24acabea92663a5222b4daa13ab1b1b14ce59f550652f  implementations/isothermal_euler_1d.c
+b0b491f0fd9486af17984d82a77212d4061747e6e41ffb08dc97be53e190a9cd  specifications/compressible_euler_2d.rkt
+5f8a55a7dada6a79960a7f7dfbe547d8d1c0e9ce7f0b84777ecac7e21edc6fd1  proofs/compressible_euler_2d.lean
+57c04f1aedeb877363c1814a1d79aa792cd6423fc3e95b9393b179c0333393a6  implementations/compressible_euler_2d.c
+9a27d6e422da3e5a326f991371e688414ee83b7bfa25958318600bbfc4415092  specifications/isothermal_euler_2d.rkt
+f3442d7fd7bc0810b90d575911e62f9c0d43dd5b64e75ddf29035d5c5f7af74b  proofs/isothermal_euler_2d.lean
+efbf57303218a5671d175fe3769a199c96351ae719dd1a45f9825f95e5f02d62  implementations/isothermal_euler_2d.c
+1cc362e688c122e5437f674639f0277c41f8fa31533d2a6ce8f789b01a831500  specifications/compressible_euler_3d.rkt
+2d72b0a6f9c05df9e136d7c6bc3f58f8e249521dcf00572ecc4821e727a99e00  proofs/compressible_euler_3d.lean
+84c3feea3502932be588bb3009718e06086b374bf834a01c75e2a29cce79afaf  implementations/compressible_euler_3d.c
+ec468a0f30888ad60bf5f173604a2b4003692af1bc6ffb3a8639d8b789bcdea7  specifications/isothermal_euler_3d.rkt
+f5d714c32c1976c0eb433784fec40015ad344d1accb250be97045d485e363df3  proofs/isothermal_euler_3d.lean
+bcc5574119ebc791bbc759596d12479ae65a5e37fdfee46415d522be5cdfbd4d  implementations/isothermal_euler_3d.c
+== [T] parser, regression and mutation tests
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/compressible_euler_1d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/compressible_euler_2d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/compressible_euler_3d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/isothermal_euler_1d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/isothermal_euler_2d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/replay001b/rlt-lanyon/correspondence/tests/test_correspondence.py:20: ResourceWarning: unclosed file <_io.BufferedReader name='/home/claude/replay001b/specifications/isothermal_euler_3d.rkt'>
+  return {p: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in paths}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.632s
+
+OK
+PASS: tests
+== [M] correspondence checker, all six models
+compressible_euler_1d: fail=0 lean->c:PASS=29 racket->c:PASS=25 racket->lean:OPEN=2 racket->lean:PASS=23
+isothermal_euler_1d: fail=0 lean->c:PASS=20 racket->c:PASS=18 racket->lean:OPEN=2 racket->lean:PASS=16
+compressible_euler_2d: fail=0 lean->c:PASS=76 racket->c:PASS=62 racket->lean:OPEN=2 racket->lean:PASS=60
+isothermal_euler_2d: fail=0 lean->c:PASS=58 racket->c:PASS=48 racket->lean:OPEN=2 racket->lean:PASS=46
+compressible_euler_3d: fail=0 lean->c:PASS=141 racket->c:PASS=113 racket->lean:OPEN=2 racket->lean:PASS=111
+isothermal_euler_3d: fail=0 lean->c:PASS=114 racket->c:PASS=92 racket->lean:OPEN=2 racket->lean:PASS=90
+RESULT: PASS (total_fail=0)
+== [M] determinism: regenerated report identical to committed report
+PASS: regenerated reports byte-identical to report/
+-- informational (host-dependent) C builds:
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | cpu_has_fma: True
+  compressible_euler_1d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 316), ('-std=gnu11 -O3 -march=native -ffast-math', 3037)]
+  compressible_euler_2d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 547), ('-std=gnu11 -O3 -march=native -ffast-math', 8293)]
+  compressible_euler_3d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 896), ('-std=gnu11 -O3 -march=native -ffast-math', 14801)]
+  isothermal_euler_1d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 290), ('-std=gnu11 -O3 -march=native -ffast-math', 644)]
+  isothermal_euler_2d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 596), ('-std=gnu11 -O3 -march=native -ffast-math', 3145)]
+  isothermal_euler_3d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 916), ('-std=gnu11 -O3 -march=native -ffast-math', 6377)]
+== [K] Lean-kernel correspondence (Racket IR rendered in Lean vs upstream definitions)
+✔ [8666/8667] Built compressible_euler_3d (186s)
+Build completed successfully (8667 jobs).
+PASS: compressible_euler_1d  theorems=23  K1(rfl)=14  K2(0.0=0 rewrite)=9  standard-axiom reports=23
+PASS: isothermal_euler_1d  theorems=16  K1(rfl)=10  K2(0.0=0 rewrite)=6  standard-axiom reports=16
+PASS: compressible_euler_2d  theorems=60  K1(rfl)=36  K2(0.0=0 rewrite)=24  standard-axiom reports=60
+PASS: isothermal_euler_2d  theorems=46  K1(rfl)=28  K2(0.0=0 rewrite)=18  standard-axiom reports=46
+PASS: compressible_euler_3d  theorems=111  K1(rfl)=66  K2(0.0=0 rewrite)=45  standard-axiom reports=111
+PASS: isothermal_euler_3d  theorems=90  K1(rfl)=54  K2(0.0=0 rewrite)=36  standard-axiom reports=90
+== ALL 001B CHECKS PASSED
+exit=0
