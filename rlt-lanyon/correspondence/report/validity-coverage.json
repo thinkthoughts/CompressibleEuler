@@ -1,0 +1,603 @@
+{
+ "models": {
+  "compressible_euler_1d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid holds at rho=1, m=2, E=1, gamma=7/5, where p = -2/5 (outside Admissible)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.valid_witness",
+      "RLTValidity.Admissibility.CompressibleEuler1D.witness_outside_admissible"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Admissible <-> Valid and p > 0 (energy > 0 is redundant given p > 0)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.admissible_iff_valid_and_pressure_pos",
+      "RLTValidity.Admissibility.CompressibleEuler1D.energy_pos_of_admissible"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> (strict ordering lambda1 < lambda2 < lambda3 <-> p > 0)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.strictly_ordered_iff_pressure_pos"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> (Jacobian real-diagonalizable <-> p > 0); p = 0 already fails",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.diagonalizable_iff_pressure_pos",
+      "RLTValidity.Admissibility.CompressibleEuler1D.valid_zero_pressure_witness"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid alone implies neither strict ordering nor real diagonalizability",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.valid_not_sufficient_strict",
+      "RLTValidity.Admissibility.CompressibleEuler1D.valid_not_sufficient_diagonalizable"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> Jacobian is the Frechet derivative of the flux (needs rho != 0 only)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.CompressibleEuler1D.jacobian_is_derivative_of_valid"
+     ]
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .gas_gamma) (.dec (10) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_1d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.gas_gamma > (1 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_1d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> gas_gamma 1.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)",
+      ".gt (.var .energy) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_1d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_1d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0) `(> energy 0.0))"
+    }
+   },
+   "source_sha256": "05056a1d622ca9770ac55c1b88584ef71b9f7194c606fbd546dc89951eb80af8"
+  },
+  "compressible_euler_2d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "listed eigenvalues repeat (lambda2 = lambda3) at every state",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.compressible_2d_repeated"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid does not separate the acoustic speeds (witness with p < 0)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.compressible_2d_valid_acoustic_collapse"
+     ]
+    },
+    {
+     "statement": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability under Valid and p > 0",
+     "status": "OPEN",
+     "theorems": []
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .gas_gamma) (.dec (10) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_2d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.gas_gamma > (1 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_2d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> gas_gamma 1.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)",
+      ".gt (.var .energy) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_2d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_2d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0) `(> energy 0.0))"
+    }
+   },
+   "source_sha256": "b0b491f0fd9486af17984d82a77212d4061747e6e41ffb08dc97be53e190a9cd"
+  },
+  "compressible_euler_3d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "listed eigenvalues repeat (lambda2 = lambda3 = lambda4) at every state",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.compressible_3d_repeated"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid does not separate the acoustic speeds (witness with p < 0)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.compressible_3d_valid_acoustic_collapse"
+     ]
+    },
+    {
+     "statement": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability under Valid and p > 0",
+     "status": "OPEN",
+     "theorems": []
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .gas_gamma) (.dec (10) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_3d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.gas_gamma > (1 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_3d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> gas_gamma 1.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)",
+      ".gt (.var .energy) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.compressible_euler_3d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "compressible_euler_3d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0) `(> energy 0.0))"
+    }
+   },
+   "source_sha256": "1cc362e688c122e5437f674639f0277c41f8fa31533d2a6ce8f789b01a831500"
+  },
+  "isothermal_euler_1d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> characteristic speeds are exactly the real roots of det(J - mu I)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.IsothermalEuler1D.charEq_iff"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> lambda1 < lambda2 (strict hyperbolicity)",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.IsothermalEuler1D.strictly_ordered"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> real eigenbasis, det R = 2 vt != 0",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.IsothermalEuler1D.diagonalization"
+     ]
+    },
+    {
+     "statement": "Jacobian = derivative of the flux",
+     "status": "OPEN",
+     "theorems": []
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .vt) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_1d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.vt > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_1d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> vt 0.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_1d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_1d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0))"
+    }
+   },
+   "source_sha256": "3b43882dda55f8c8b1d9528091194e258003ff916818613856b6a2c5b61cd17f"
+  },
+  "isothermal_euler_2d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> listed speeds strictly ordered lambda1 < lambda2 < lambda3",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.isothermal_2d_ordered"
+     ]
+    },
+    {
+     "statement": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability",
+     "status": "OPEN",
+     "theorems": []
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .vt) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_2d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.vt > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_2d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> vt 0.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_2d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_2d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0))"
+    }
+   },
+   "source_sha256": "9a27d6e422da3e5a326f991371e688414ee83b7bfa25958318600bbfc4415092"
+  },
+  "isothermal_euler_3d": {
+   "checks": {
+    "Valid_iff_spec_present": {
+     "status": "PASS"
+    },
+    "assumption_mutations": {
+     "c_disagrees": 7,
+     "stale_rejected": 7,
+     "status": "PASS",
+     "total": 7,
+     "tracked_by_generator": 7
+    },
+    "committed_equals_generator": {
+     "status": "PASS"
+    }
+   },
+   "implications": [
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "listed eigenvalues repeat (lambda2 = lambda3) at every state",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.isothermal_3d_repeated"
+     ]
+    },
+    {
+     "evidence": "kernel-checked (verify-001c.sh Lean stage)",
+     "statement": "Valid -> lambda1 < lambda2 = lambda3 < lambda4",
+     "status": "PASS",
+     "theorems": [
+      "RLTValidity.Admissibility.MultiD.isothermal_3d_ordered"
+     ]
+    },
+    {
+     "statement": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability",
+     "status": "OPEN",
+     "theorems": []
+    }
+   ],
+   "open_by_design": [
+    "physical interpretation of the validity conditions",
+    "IEEE-754 behaviour of the C validity predicates"
+   ],
+   "predicates": {
+    "ParametersValid": {
+     "deep": [
+      ".gt (.var .vt) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_3d.ParametersValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "P.vt > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_3d_parameters_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> vt 0.0))"
+    },
+    "StateValid": {
+     "deep": [
+      ".gt (.var .rho) (.dec (0) 1)"
+     ],
+     "kernel_theorem": "RLTValidity.isothermal_euler_3d.StateValid_iff_spec",
+     "kernel_theorem_present": {
+      "status": "PASS"
+     },
+     "lean": "U.rho > (0 : ℝ)",
+     "lean_to_c": {
+      "c_function": "isothermal_euler_3d_state_valid",
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "oracle": {
+      "status": "PASS"
+     },
+     "racket_to_lean": {
+      "cls": "NORMALIZED",
+      "status": "PASS"
+     },
+     "spec": "(list `(> rho 0.0))"
+    }
+   },
+   "source_sha256": "ec468a0f30888ad60bf5f173604a2b4003692af1bc6ffb3a8639d8b789bcdea7"
+  }
+ },
+ "stage": "RLT-LANYON-001C",
+ "totals": {
+  "FAIL": 0,
+  "OPEN": 17,
+  "PASS": 82
+ },
+ "upstream": "a736aa5f8b17efd225c4692404e2442361d06729"
+}

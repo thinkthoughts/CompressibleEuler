@@ -15,6 +15,8 @@ Every file outside `rlt-lanyon/` stays byte-identical to upstream commit
 | `reports/` | RLT-LANYON-001 intake, RLT-LANYON-001A report and correspondence assessment, RLT-LANYON-001B mechanical correspondence |
 | `correspondence/` | 001B: independent Racket/Lean/C correspondence checker (`check.py`, `rltcorr/`), tests and mutation engine, Lean-kernel correspondence theorems (`lean/`, separate Lake package), machine-readable report (`report/`: per-model JSON, `expressions.csv`, `coverage.md`, `mutations.json`) |
 | `scripts/verify-001b.sh` | 001B entry point (default: Python + gcc; `--lean` adds the kernel stage) |
+| `correspondence/gen_validity.py`, `correspondence/lean/RLTValidity/` | 001C: generated Lean validity predicates (6 models), kernel-checked correspondence and admissibility theorems |
+| `scripts/verify-001c.sh` | 001C entry point |
 
 Toolchain: Lean `v4.32.0`, Mathlib `v4.32.0` (`81a5d257`); see `lean-toolchain` and `lake-manifest.json`.
 The upstream proof file is compiled verbatim as module `compressible_euler_1d` (`srcDir = "../proofs"`).
@@ -34,3 +36,13 @@ RLT-LANYON-001B r2 (2026-12-10): `bash rlt-lanyon/scripts/verify-001b.sh [--lean
 - **Model status:** PARTIAL for every model.
 
 Report: `reports/RLT-LANYON-001B.md`.
+
+RLT-LANYON-001C (2026-12-10): `bash rlt-lanyon/scripts/verify-001c.sh`.
+- **Generated predicates:** 18, each kernel-checked against the specification's assumption lists. An independent oracle and the published C agree.
+- **Kernel-checked declarations:** 51, standard axioms only.
+- **Compressible 1D:** under the published validity conditions, strict ordering and real diagonalizability of the Jacobian each hold exactly when p > 0, and the witness p = −2/5 shows the conditions alone are insufficient.
+- **Isothermal 1D:** the published conditions suffice.
+- **Mutations:** 42/42 tracked; the Lean kernel rejects 42/42 stale predicates.
+- **Coverage report:** PASS 82, FAIL 0, OPEN 17.
+
+Report: `reports/RLT-LANYON-001C.md`.

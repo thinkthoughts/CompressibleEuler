@@ -13,3 +13,15 @@ rev = "v4.32.0"
 name = "LanyonUpstreamAll"
 srcDir = "../../../proofs"
 roots = ["compressible_euler_1d", "isothermal_euler_1d", "compressible_euler_2d", "isothermal_euler_2d", "compressible_euler_3d", "isothermal_euler_3d"]
+
+# RLT-LANYON-001A modules compiled verbatim from ../../RLTLanyon (byte-identical to 7fbadde),
+# so 001C theorems can build on them inside this package.
+[[lean_lib]]
+name = "RLTLanyon"
+srcDir = "../.."
+roots = ["RLTLanyon"]
+
+# RLT-LANYON-001C: generated validity predicates and admissibility theorems.
+[[lean_lib]]
+name = "RLTValidity"
+roots = ["RLTValidity"]
