@@ -1,0 +1,4095 @@
+{
+ "c_differential": [
+  {
+   "cases_per_kernel": 401,
+   "flags": [
+    "-std=c11",
+    "-O0",
+    "-ffp-contract=off"
+   ],
+   "kernels": 20,
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "nan_values": 600,
+   "seed": 20261210,
+   "values_compared": 24060
+  },
+  {
+   "cases_per_kernel": 401,
+   "flags": [
+    "-std=c11",
+    "-O2",
+    "-ffp-contract=off"
+   ],
+   "kernels": 20,
+   "mismatch_examples": [],
+   "mismatches": 0,
+   "nan_values": 600,
+   "seed": 20261210,
+   "values_compared": 24060
+  }
+ ],
+ "comparisons": [
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[x]",
+   "lean_field": "flux_rho",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[x]",
+   "lean_field": "flux_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[x]",
+   "lean_field": "flux_rho",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 11,
+   "item": "flux[x]",
+   "lean_field": "flux_momx",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 11,
+   "item": "flux[x]",
+   "lean_field": "flux_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 11,
+   "item": "flux[x]",
+   "lean_field": "flux_momx",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "flux[x]",
+   "lean_field": "flux_momy",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "flux[x]",
+   "lean_field": "flux_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "flux[x]",
+   "lean_field": "flux_momy",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[y]",
+   "lean_field": "flux_rho",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[y]",
+   "lean_field": "flux_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "flux[y]",
+   "lean_field": "flux_rho",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 5,
+   "item": "flux[y]",
+   "lean_field": "flux_momx",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 5,
+   "item": "flux[y]",
+   "lean_field": "flux_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 5,
+   "item": "flux[y]",
+   "lean_field": "flux_momx",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 11,
+   "item": "flux[y]",
+   "lean_field": "flux_momy",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 11,
+   "item": "flux[y]",
+   "lean_field": "flux_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 11,
+   "item": "flux[y]",
+   "lean_field": "flux_momy",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu1",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[x]",
+   "lean_field": "mu2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[x]",
+   "lean_field": "mu2",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[x]",
+   "lean_field": "mu2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu3",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu3",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[x]",
+   "lean_field": "mu3",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu1",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[y]",
+   "lean_field": "mu2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[y]",
+   "lean_field": "mu2",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "wavespeed[y]",
+   "lean_field": "mu2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu3",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu3",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 5,
+   "item": "wavespeed[y]",
+   "lean_field": "mu3",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[x]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_rho",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momx",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "diffusive_flux_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 1,
+   "item": "diffusive_flux[y]",
+   "lean_field": "diffusive_flux_momy",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "EXACT",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "EXACT",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "EXACT",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave1.wave_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "EXACT",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "EXACT",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 57,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "EXACT",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 45,
+   "item": "waves[x]",
+   "lean_field": "wave2.wave_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "EXACT",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "EXACT",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "EXACT",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave1.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    0,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave1.wave_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "EXACT",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_rho",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    0
+   ],
+   "ir_size": 37,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "EXACT",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    1
+   ],
+   "ir_size": 45,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "EXACT",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "wave2.wave_momy",
+   "class": "NORMALIZED",
+   "component": [
+    1,
+    2
+   ],
+   "ir_size": 57,
+   "item": "waves[y]",
+   "lean_field": "wave2.wave_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[x]",
+   "lean_field": "speed1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[x]",
+   "lean_field": "speed1",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[x]",
+   "lean_field": "speed1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[x]",
+   "lean_field": "speed2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[x]",
+   "lean_field": "speed2",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[x]",
+   "lean_field": "speed2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[y]",
+   "lean_field": "speed1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[y]",
+   "lean_field": "speed1",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 28,
+   "item": "speeds[y]",
+   "lean_field": "speed1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[y]",
+   "lean_field": "speed2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[y]",
+   "lean_field": "speed2",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "speed2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 27,
+   "item": "speeds[y]",
+   "lean_field": "speed2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "left_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[x]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:dec~ratio"
+   ],
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "reconstruction_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 23,
+   "item": "right_reconstruction[y]",
+   "lean_field": "reconstruction_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 136,
+   "item": "left_fluctuation[x]",
+   "lean_field": "fluctuation_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 176,
+   "item": "left_fluctuation[x]",
+   "lean_field": "fluctuation_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 152,
+   "item": "left_fluctuation[x]",
+   "lean_field": "fluctuation_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 136,
+   "item": "left_fluctuation[y]",
+   "lean_field": "fluctuation_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 152,
+   "item": "left_fluctuation[y]",
+   "lean_field": "fluctuation_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 176,
+   "item": "left_fluctuation[y]",
+   "lean_field": "fluctuation_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 136,
+   "item": "right_fluctuation[x]",
+   "lean_field": "fluctuation_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 176,
+   "item": "right_fluctuation[x]",
+   "lean_field": "fluctuation_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 152,
+   "item": "right_fluctuation[x]",
+   "lean_field": "fluctuation_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_rho",
+   "class": "NORMALIZED",
+   "component": [
+    0
+   ],
+   "ir_size": 136,
+   "item": "right_fluctuation[y]",
+   "lean_field": "fluctuation_rho",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momx",
+   "class": "NORMALIZED",
+   "component": [
+    1
+   ],
+   "ir_size": 152,
+   "item": "right_fluctuation[y]",
+   "lean_field": "fluctuation_momx",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "fluctuation_momy",
+   "class": "NORMALIZED",
+   "component": [
+    2
+   ],
+   "ir_size": 176,
+   "item": "right_fluctuation[y]",
+   "lean_field": "fluctuation_momy",
+   "literal_normalizations": [
+    "1/2:ratio~dec"
+   ],
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "class": "EXACT",
+   "component": [],
+   "ir_size": 3,
+   "item": "state-assumptions",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "class": "MISSING",
+   "component": [],
+   "item": "state-assumptions",
+   "note": "no Lean definition or theorem hypothesis carries this condition",
+   "pair": "racket->lean",
+   "status": "OPEN"
+  },
+  {
+   "class": "EXACT",
+   "component": [],
+   "ir_size": 3,
+   "item": "parameters-assumptions",
+   "pair": "racket->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "class": "MISSING",
+   "component": [],
+   "item": "parameters-assumptions",
+   "note": "no Lean definition or theorem hypothesis carries this condition",
+   "pair": "racket->lean",
+   "status": "OPEN"
+  }
+ ],
+ "declarations": [
+  {
+   "c": [
+    "rho",
+    "momx",
+    "momy"
+   ],
+   "c_types": [
+    "double"
+   ],
+   "item": "state",
+   "lean": [
+    "rho",
+    "momx",
+    "momy"
+   ],
+   "lean_types": [
+    "Real"
+   ],
+   "racket": [
+    "rho",
+    "momx",
+    "momy"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c": [
+    "vt"
+   ],
+   "c_types": [
+    "double"
+   ],
+   "item": "parameters",
+   "lean": [
+    "vt"
+   ],
+   "lean_types": [
+    "Real"
+   ],
+   "racket": [
+    "vt"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c": [
+    "x",
+    "y"
+   ],
+   "c_types": [
+    "double"
+   ],
+   "item": "coordinates",
+   "lean": [
+    "x",
+    "y"
+   ],
+   "lean_types": [
+    "Real"
+   ],
+   "racket": [
+    "x",
+    "y"
+   ],
+   "status": "PASS"
+  }
+ ],
+ "errors": [],
+ "label": "isothermal_euler_2d",
+ "model": "isothermal_euler_2d",
+ "pressure": [],
+ "semantics": [
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "wavespeed[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "diffusive_flux[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    2
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    2
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0,
+    2
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1,
+    2
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "waves[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "speeds[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "speeds[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "speeds[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 4,
+    "comparison": 0,
+    "division": [
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 3,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "speeds[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [],
+    "max_min": 4,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_reconstruction[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "left_fluctuation[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momx_L / rho_L) - vt)), abs(((momx_L / rho_L) + vt))), max(abs(((momx_R / rho_R) - vt)), abs(((momx_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_L",
+     "rho_R"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 16,
+    "comparison": 0,
+    "division": [
+     "max(max(abs(((momy_L / rho_L) - vt)), abs(((momy_L / rho_L) + vt))), max(abs(((momy_R / rho_R) - vt)), abs(((momy_R / rho_R) + vt))))",
+     "rho_R",
+     "rho_L"
+    ],
+    "max_min": 14,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "right_fluctuation[y]",
+   "symbolic": "PASS"
+  }
+ ],
+ "sources": {
+  "c": {
+   "path": "implementations/isothermal_euler_2d.c",
+   "sha256": "efbf57303218a5671d175fe3769a199c96351ae719dd1a45f9825f95e5f02d62"
+  },
+  "lean": {
+   "path": "proofs/isothermal_euler_2d.lean",
+   "sha256": "f3442d7fd7bc0810b90d575911e62f9c0d43dd5b64e75ddf29035d5c5f7af74b"
+  },
+  "racket": {
+   "path": "specifications/isothermal_euler_2d.rkt",
+   "sha256": "9a27d6e422da3e5a326f991371e688414ee83b7bfa25958318600bbfc4415092"
+  }
+ },
+ "summary": {
+  "declarations": {
+   "coordinates": "PASS",
+   "parameters": "PASS",
+   "state": "PASS"
+  },
+  "errors": 0,
+  "fail": 0,
+  "fail_including_differential": 0,
+  "lean->c:PASS": 58,
+  "racket->c:PASS": 48,
+  "racket->lean:OPEN": 2,
+  "racket->lean:PASS": 46
+ },
+ "unmatched": {
+  "c_only": [
+   "create_diffusive_fluxes",
+   "create_fluxes",
+   "create_left_fluctuations",
+   "create_left_reconstruction",
+   "create_right_fluctuations",
+   "create_right_reconstruction",
+   "create_speeds",
+   "create_waves",
+   "create_wavespeeds",
+   "isothermal_euler_2d_lax_friedrichs_x_fluctuations_valid",
+   "isothermal_euler_2d_lax_friedrichs_x_left_fluctuations_consistent",
+   "isothermal_euler_2d_lax_friedrichs_x_right_fluctuations_consistent",
+   "isothermal_euler_2d_lax_friedrichs_x_waves_consistent",
+   "isothermal_euler_2d_lax_friedrichs_x_waves_valid",
+   "isothermal_euler_2d_lax_friedrichs_y_fluctuations_valid",
+   "isothermal_euler_2d_lax_friedrichs_y_left_fluctuations_consistent",
+   "isothermal_euler_2d_lax_friedrichs_y_right_fluctuations_consistent",
+   "isothermal_euler_2d_lax_friedrichs_y_waves_consistent",
+   "isothermal_euler_2d_lax_friedrichs_y_waves_valid",
+   "isothermal_euler_2d_minmod_x_left_reconstruction_consistent",
+   "isothermal_euler_2d_minmod_x_right_reconstruction_consistent",
+   "isothermal_euler_2d_minmod_y_left_reconstruction_consistent",
+   "isothermal_euler_2d_minmod_y_right_reconstruction_consistent",
+   "main"
+  ],
+  "lean_aggregators": [
+   "isothermal_euler_2d.diffusiveFluxes",
+   "isothermal_euler_2d.fluxJacobianEigenvalues",
+   "isothermal_euler_2d.fluxJacobians",
+   "isothermal_euler_2d.fluxes",
+   "isothermal_euler_2d.wavespeeds",
+   "isothermal_euler_2d_lax_friedrichs.fluctuationSums",
+   "isothermal_euler_2d_lax_friedrichs.fluxJumps",
+   "isothermal_euler_2d_lax_friedrichs.leftFluctuations",
+   "isothermal_euler_2d_lax_friedrichs.rightFluctuations",
+   "isothermal_euler_2d_lax_friedrichs.speeds",
+   "isothermal_euler_2d_lax_friedrichs.stateJumps",
+   "isothermal_euler_2d_lax_friedrichs.waveSums",
+   "isothermal_euler_2d_lax_friedrichs.waves",
+   "isothermal_euler_2d_minmod.leftReconstruction",
+   "isothermal_euler_2d_minmod.rightReconstruction"
+  ],
+  "lean_only": [
+   "isothermal_euler_2d.xFluxJacobianEigenExprs",
+   "isothermal_euler_2d.xFluxJacobianExprs",
+   "isothermal_euler_2d.yFluxJacobianEigenExprs",
+   "isothermal_euler_2d.yFluxJacobianExprs",
+   "isothermal_euler_2d_lax_friedrichs.xFluctuationSumExprs",
+   "isothermal_euler_2d_lax_friedrichs.xFluxJumpExprs",
+   "isothermal_euler_2d_lax_friedrichs.xStateJumpExprs",
+   "isothermal_euler_2d_lax_friedrichs.xWaveSumExprs",
+   "isothermal_euler_2d_lax_friedrichs.yFluctuationSumExprs",
+   "isothermal_euler_2d_lax_friedrichs.yFluxJumpExprs",
+   "isothermal_euler_2d_lax_friedrichs.yStateJumpExprs",
+   "isothermal_euler_2d_lax_friedrichs.yWaveSumExprs"
+  ]
+ },
+ "validity": {
+  "lean_theorem_hypotheses": {
+   "isothermal_euler_2d_lax_friedrichs.xFluxConservative": [
+    "Speed1Nondegenerate",
+    "Speed2Nondegenerate"
+   ],
+   "isothermal_euler_2d_lax_friedrichs.yFluxConservative": [
+    "Speed1Nondegenerate",
+    "Speed2Nondegenerate"
+   ]
+  },
+  "lean_theorems": 26,
+  "parameters-assumptions": {
+   "c": "(vt > 0)",
+   "racket": "(vt > 0)"
+  },
+  "state-assumptions": {
+   "c": "(rho > 0)",
+   "racket": "(rho > 0)"
+  }
+ },
+ "witness": null
+}

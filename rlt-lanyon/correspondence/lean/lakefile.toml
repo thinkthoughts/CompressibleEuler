@@ -1,0 +1,15 @@
+name = "rlt_lanyon_corr"
+# Shares the Mathlib checkout of the parent rlt-lanyon package (same pinned revision);
+# kept separate so the 001A package files stay byte-identical.
+packagesDir = "../../.lake/packages"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.32.0"
+
+# All six upstream proof files, compiled verbatim from ../../../proofs (unmodified).
+[[lean_lib]]
+name = "LanyonUpstreamAll"
+srcDir = "../../../proofs"
+roots = ["compressible_euler_1d", "isothermal_euler_1d", "compressible_euler_2d", "isothermal_euler_2d", "compressible_euler_3d", "isothermal_euler_3d"]

@@ -1,0 +1,632 @@
+{
+ "cpu_has_fma": true,
+ "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "machine": "x86_64",
+ "note": "Informational: numeric behaviour of the unmodified published C under non-reference builds. Results depend on the CPU (FMA availability) and compiler; never counted as PASS/FAIL.",
+ "runs": {
+  "compressible_euler_1d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 12431
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 12431
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0x40267d38aa268818",
+      "11.244572941974228"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc01e5d6eb87028e8",
+      "-7.591242677541436"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(1,)",
+      "0x40253d30c0c6548d",
+      "10.619512581072083"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc05156adf0aa6b8a",
+      "-69.35436646120631"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc0064cd1cb3387da",
+      "-2.7875095248318584"
+     ]
+    ],
+    "mismatches": 316,
+    "values_compared": 12431
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0x40267d38aa268818",
+      "11.244572941974228"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc01e5d6eb87028e8",
+      "-7.591242677541436"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(1,)",
+      "0x40253d30c0c6548d",
+      "10.619512581072083"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc05156adf0aa6b8a",
+      "-69.35436646120631"
+     ],
+     [
+      "compressible_euler_1d_x_flux",
+      "(2,)",
+      "0xc0064cd1cb3387da",
+      "-2.7875095248318584"
+     ]
+    ],
+    "mismatches": 3037,
+    "values_compared": 12431
+   }
+  ],
+  "compressible_euler_2d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 31278
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 31278
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_2d_x_flux",
+      "(3,)",
+      "0x4038dd1ea28cb69c",
+      "24.863748702386697"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(1,)",
+      "0x4042fb05f599276f",
+      "37.961119365484464"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(3,)",
+      "0x407c8f3a76a11544",
+      "456.95177328990064"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(3,)",
+      "0x3fbf84bdff0c6324",
+      "0.12311923481719286"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(1,)",
+      "0x401158a2f61b1d7f",
+      "4.3365591482209975"
+     ]
+    ],
+    "mismatches": 547,
+    "values_compared": 31278
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_2d_x_flux",
+      "(1,)",
+      "0x4026db5dee5c647f",
+      "11.428451012400046"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(2,)",
+      "0xc01f4f4a257e3c73",
+      "-7.827431283788531"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(3,)",
+      "0x4038dd1ea28cb69a",
+      "24.863748702386697"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(2,)",
+      "0x404c072cacc69efc",
+      "56.056050869925436"
+     ],
+     [
+      "compressible_euler_2d_x_flux",
+      "(3,)",
+      "0x407c8f3a76a11544",
+      "456.95177328990064"
+     ]
+    ],
+    "mismatches": 8293,
+    "values_compared": 31278
+   }
+  ],
+  "compressible_euler_3d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 57343
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 57343
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_3d_x_flux",
+      "(4,)",
+      "0xc045f37ad7e75d1d",
+      "-43.90218638226564"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(4,)",
+      "0xc048de78db45bc94",
+      "-49.73806324868307"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(1,)",
+      "0x4028ca595332f9a7",
+      "12.395212745640332"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(1,)",
+      "0xbfed86c261a5eecb",
+      "-0.9227001101675905"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(1,)",
+      "0x4021c4727fb89132",
+      "8.883686057357954"
+     ]
+    ],
+    "mismatches": 896,
+    "values_compared": 57343
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "compressible_euler_3d_x_flux",
+      "(2,)",
+      "0xc03285cfe897179c",
+      "-18.52270368279242"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(3,)",
+      "0xc02c827577f9ea26",
+      "-14.254802464730412"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(4,)",
+      "0xc045f37ad7e75d1f",
+      "-43.90218638226564"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(4,)",
+      "0xc048de78db45bc91",
+      "-49.73806324868307"
+     ],
+     [
+      "compressible_euler_3d_x_flux",
+      "(3,)",
+      "0x3ff6cb18ee85461c",
+      "1.4245843236170745"
+     ]
+    ],
+    "mismatches": 14801,
+    "values_compared": 57343
+   }
+  ],
+  "isothermal_euler_1d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 8822
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 8822
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x4011fdba46fcd355",
+      "4.497780903989071"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x405c88c801e31c80",
+      "114.1372074811825"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x400b41691759bbcd",
+      "3.40693872683139"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x40269e72cc88f69f",
+      "11.309469596594965"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x402e9e648a927d25",
+      "15.309360819227159"
+     ]
+    ],
+    "mismatches": 290,
+    "values_compared": 8822
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x4011fdba46fcd355",
+      "4.497780903989071"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x405c88c801e31c80",
+      "114.1372074811825"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x400b41691759bbcd",
+      "3.40693872683139"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x40269e72cc88f69f",
+      "11.309469596594965"
+     ],
+     [
+      "isothermal_euler_1d_x_flux",
+      "(1,)",
+      "0x402e9e648a927d25",
+      "15.309360819227159"
+     ]
+    ],
+    "mismatches": 644,
+    "values_compared": 8822
+   }
+  ],
+  "isothermal_euler_2d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 24060
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 24060
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4029837d57c57921",
+      "12.756815665107357"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x40489a0d537ca5c2",
+      "49.20353168093016"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x40192c2258fb8535",
+      "6.293099775649628"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4011ff7c56d3665c",
+      "4.49949775376589"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4025716bfc7ae1a5",
+      "10.721526994705364"
+     ]
+    ],
+    "mismatches": 596,
+    "values_compared": 24060
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4029837d57c57921",
+      "12.756815665107357"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x40489a0d537ca5c2",
+      "49.20353168093016"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x40192c2258fb8535",
+      "6.293099775649628"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4011ff7c56d3665c",
+      "4.49949775376589"
+     ],
+     [
+      "isothermal_euler_2d_x_flux",
+      "(1,)",
+      "0x4025716bfc7ae1a5",
+      "10.721526994705364"
+     ]
+    ],
+    "mismatches": 3145,
+    "values_compared": 24060
+   }
+  ],
+  "isothermal_euler_3d": [
+   {
+    "flags": [
+     "-std=c11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 46516
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2"
+    ],
+    "mismatch_examples": [],
+    "mismatches": 0,
+    "values_compared": 46516
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O2",
+     "-march=native"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x4029d4dfdf19b31f",
+      "12.915770503890197"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x40656b5352eb6042",
+      "171.35392137500642"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x403a335eaf86251b",
+      "26.20066353821776"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x40014ea6edb3636b",
+      "2.163404328381537"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x402401bab26635af",
+      "10.003377509094971"
+     ]
+    ],
+    "mismatches": 916,
+    "values_compared": 46516
+   },
+   {
+    "flags": [
+     "-std=gnu11",
+     "-O3",
+     "-march=native",
+     "-ffast-math"
+    ],
+    "mismatch_examples": [
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x4029d4dfdf19b31f",
+      "12.915770503890197"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x40656b5352eb6042",
+      "171.35392137500642"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x403a335eaf86251b",
+      "26.20066353821776"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x40014ea6edb3636b",
+      "2.163404328381537"
+     ],
+     [
+      "isothermal_euler_3d_x_flux",
+      "(1,)",
+      "0x402401bab26635af",
+      "10.003377509094971"
+     ]
+    ],
+    "mismatches": 6377,
+    "values_compared": 46516
+   }
+  ]
+ }
+}
