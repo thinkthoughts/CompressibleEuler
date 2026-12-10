@@ -25,3 +25,9 @@ roots = ["RLTLanyon"]
 [[lean_lib]]
 name = "RLTValidity"
 roots = ["RLTValidity"]
+
+# RLT-LANYON-001D: hyperbolicity of the published Jacobians (sources under ../../hyperbolicity).
+[[lean_lib]]
+name = "RLTHyperbolicity"
+srcDir = "../../hyperbolicity"
+roots = ["RLTHyperbolicity"]

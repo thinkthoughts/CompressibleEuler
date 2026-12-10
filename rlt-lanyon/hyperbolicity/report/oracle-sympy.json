@@ -1,0 +1,527 @@
+[
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "1": 1,
+       "3": 1
+      },
+      "geometric": {
+       "1": 1,
+       "3": 1
+      },
+      "listed_counts": {
+       "1": 1,
+       "3": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "isothermal_euler_1d"
+ },
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "1": 1,
+       "2": 1,
+       "3": 1
+      },
+      "geometric": {
+       "1": 1,
+       "2": 1,
+       "3": 1
+      },
+      "listed_counts": {
+       "1": 1,
+       "2": 1,
+       "3": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "0": 1,
+       "1": 1,
+       "2": 1
+      },
+      "geometric": {
+       "0": 1,
+       "1": 1,
+       "2": 1
+      },
+      "listed_counts": {
+       "0": 1,
+       "1": 1,
+       "2": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "isothermal_euler_2d"
+ },
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "1": 1,
+       "2": 2,
+       "3": 1
+      },
+      "geometric": {
+       "1": 1,
+       "2": 2,
+       "3": 1
+      },
+      "listed_counts": {
+       "1": 1,
+       "2": 2,
+       "3": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "0": 1,
+       "1": 2,
+       "2": 1
+      },
+      "geometric": {
+       "0": 1,
+       "1": 2,
+       "2": 1
+      },
+      "listed_counts": {
+       "0": 1,
+       "1": 2,
+       "2": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "z": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "vt**2",
+    "samples": {
+     "X>0": {
+      "eigenvalues(alg)": {
+       "2": 1,
+       "3": 2,
+       "4": 1
+      },
+      "geometric": {
+       "2": 1,
+       "3": 2,
+       "4": 1
+      },
+      "listed_counts": {
+       "2": 1,
+       "3": 2,
+       "4": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "isothermal_euler_3d"
+ },
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(energy - mom**2/(2*rho))*(gas_gamma - 1)/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "2": 1,
+       "2 + sqrt(14)*I/5": 1,
+       "2 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "2": 1
+      },
+      "listed_counts": {
+       "2": 1,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "2": 3
+      },
+      "geometric": {
+       "2": 1
+      },
+      "listed_counts": {
+       "2": 3
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "0": 1,
+       "2": 1,
+       "4": 1
+      },
+      "geometric": {
+       "0": 1,
+       "2": 1,
+       "4": 1
+      },
+      "listed_counts": {
+       "0": 1,
+       "2": 1,
+       "4": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "compressible_euler_1d"
+ },
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(gas_gamma - 1)*(energy - momx**2/(2*rho) - momy**2/(2*rho))/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "2": 2,
+       "2 + sqrt(14)*I/5": 1,
+       "2 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "2": 2
+      },
+      "listed_counts": {
+       "2": 2,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "2": 4
+      },
+      "geometric": {
+       "2": 2
+      },
+      "listed_counts": {
+       "2": 4
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "0": 1,
+       "2": 2,
+       "4": 1
+      },
+      "geometric": {
+       "0": 1,
+       "2": 2,
+       "4": 1
+      },
+      "listed_counts": {
+       "0": 1,
+       "2": 2,
+       "4": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(gas_gamma - 1)*(energy - momx**2/(2*rho) - momy**2/(2*rho))/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "1": 2,
+       "1 + sqrt(14)*I/5": 1,
+       "1 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "1": 2
+      },
+      "listed_counts": {
+       "1": 2,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "1": 4
+      },
+      "geometric": {
+       "1": 2
+      },
+      "listed_counts": {
+       "1": 4
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "-1": 1,
+       "1": 2,
+       "3": 1
+      },
+      "geometric": {
+       "-1": 1,
+       "1": 2,
+       "3": 1
+      },
+      "listed_counts": {
+       "-1": 1,
+       "1": 2,
+       "3": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "compressible_euler_2d"
+ },
+ {
+  "directions": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(gas_gamma - 1)*(energy - momx**2/(2*rho) - momy**2/(2*rho) - momz**2/(2*rho))/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "2": 3,
+       "2 + sqrt(14)*I/5": 1,
+       "2 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "2": 3
+      },
+      "listed_counts": {
+       "2": 3,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "2": 5
+      },
+      "geometric": {
+       "2": 3
+      },
+      "listed_counts": {
+       "2": 5
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "0": 1,
+       "2": 3,
+       "4": 1
+      },
+      "geometric": {
+       "0": 1,
+       "2": 3,
+       "4": 1
+      },
+      "listed_counts": {
+       "0": 1,
+       "2": 3,
+       "4": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(gas_gamma - 1)*(energy - momx**2/(2*rho) - momy**2/(2*rho) - momz**2/(2*rho))/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "1": 3,
+       "1 + sqrt(14)*I/5": 1,
+       "1 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "1": 3
+      },
+      "listed_counts": {
+       "1": 3,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "1": 5
+      },
+      "geometric": {
+       "1": 3
+      },
+      "listed_counts": {
+       "1": 5
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "-1": 1,
+       "1": 3,
+       "3": 1
+      },
+      "geometric": {
+       "-1": 1,
+       "1": 3,
+       "3": 1
+      },
+      "listed_counts": {
+       "-1": 1,
+       "1": 3,
+       "3": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   },
+   "z": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true,
+    "radicand": "gas_gamma*(gas_gamma - 1)*(energy - momx**2/(2*rho) - momy**2/(2*rho) - momz**2/(2*rho))/rho",
+    "samples": {
+     "X<0": {
+      "eigenvalues(alg)": {
+       "3": 3,
+       "3 + sqrt(14)*I/5": 1,
+       "3 - sqrt(14)*I/5": 1
+      },
+      "geometric": {
+       "3": 3
+      },
+      "listed_counts": {
+       "3": 3,
+       "None": 2
+      },
+      "real_diagonalizable": false
+     },
+     "X=0": {
+      "eigenvalues(alg)": {
+       "3": 5
+      },
+      "geometric": {
+       "3": 3
+      },
+      "listed_counts": {
+       "3": 5
+      },
+      "real_diagonalizable": false
+     },
+     "X>0": {
+      "eigenvalues(alg)": {
+       "1": 1,
+       "3": 3,
+       "5": 1
+      },
+      "geometric": {
+       "1": 1,
+       "3": 3,
+       "5": 1
+      },
+      "listed_counts": {
+       "1": 1,
+       "3": 3,
+       "5": 1
+      },
+      "real_diagonalizable": true
+     }
+    }
+   }
+  },
+  "model": "compressible_euler_3d"
+ }
+]

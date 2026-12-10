@@ -1,0 +1,281 @@
+[
+ {
+  "name": "control-compressible-2d",
+  "model": "compressible_euler_2d",
+  "definition": null,
+  "change": [
+   null,
+   null
+  ],
+  "rationale": "harness control: unmodified upstream",
+  "theorems_in_file": 29,
+  "failed": [],
+  "must_fail": [],
+  "must_pass": "all 29",
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "jacobian-entry-c2d-x",
+  "model": "compressible_euler_2d",
+  "definition": "xFluxJacobianExprs",
+  "change": [
+   "d_energy := (gas_gamma - 1)",
+   "d_energy := (gas_gamma - 2)"
+  ],
+  "rationale": "one entry of the x Jacobian (∂F_mx/∂E) changed",
+  "theorems_in_file": 29,
+  "failed": [
+   "x_det",
+   "x_det_eq_prod_iff",
+   "x_diagonalizable_iff",
+   "x_diagonalization",
+   "x_eigen_core",
+   "x_eigenpairs",
+   "x_fderiv",
+   "x_hasFDerivAt",
+   "x_hasFDerivAt_state",
+   "x_roots"
+  ],
+  "must_fail": [
+   "x_hasFDerivAt",
+   "x_det",
+   "x_eigen_core"
+  ],
+  "must_pass": [
+   "y_hasFDerivAt",
+   "y_det",
+   "y_eigen_core",
+   "x_lambda_eq"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "flux-only-c2d-x",
+  "model": "compressible_euler_2d",
+  "definition": "xFluxExprs",
+  "change": [
+   "flux_momy := ((momx * momy) / rho)",
+   "flux_momy := ((momx * momy) / (2 * rho))"
+  ],
+  "rationale": "flux changed, Jacobian kept: only the derivative link must break",
+  "theorems_in_file": 29,
+  "failed": [
+   "x_fderiv",
+   "x_hasFDerivAt",
+   "x_hasFDerivAt_state"
+  ],
+  "must_fail": [
+   "x_hasFDerivAt"
+  ],
+  "must_pass": [
+   "x_det",
+   "x_eigen_core",
+   "x_roots",
+   "y_hasFDerivAt"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "eigenvalue-c2d-y",
+  "model": "compressible_euler_2d",
+  "definition": "yFluxJacobianEigenExprs",
+  "change": [
+   "lambda4 := ((momy / rho) + (Real.sqrt",
+   "lambda4 := ((momy / rho) + 2 * (Real.sqrt"
+  ],
+  "rationale": "largest published y speed scaled: listed speeds no longer eigenvalues",
+  "theorems_in_file": 29,
+  "failed": [
+   "y_det_eq_prod_iff",
+   "y_diagonalizable_iff",
+   "y_diagonalization",
+   "y_eigenpairs",
+   "y_lambda_eq",
+   "y_mu_eq_lambda",
+   "y_roots"
+  ],
+  "must_fail": [
+   "y_lambda_eq",
+   "y_roots",
+   "y_diagonalization",
+   "y_det_eq_prod_iff",
+   "y_eigenpairs",
+   "y_diagonalizable_iff"
+  ],
+  "must_pass": [
+   "y_det",
+   "y_hasFDerivAt",
+   "y_eigen_core",
+   "x_roots",
+   "x_diagonalizable_iff"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "repeated-eigenvalue-c2d-x",
+  "model": "compressible_euler_2d",
+  "definition": "xFluxJacobianEigenExprs",
+  "change": [
+   "lambda3 := (momx / rho)",
+   "lambda3 := (momy / rho)"
+  ],
+  "rationale": "one copy of the repeated advection speed replaced by the transverse velocity",
+  "theorems_in_file": 29,
+  "failed": [
+   "x_det_eq_prod_iff",
+   "x_diagonalizable_iff",
+   "x_diagonalization",
+   "x_eigenpairs",
+   "x_lambda_eq",
+   "x_mu_eq_lambda",
+   "x_repeated",
+   "x_roots"
+  ],
+  "must_fail": [
+   "x_lambda_eq",
+   "x_roots",
+   "x_diagonalization",
+   "x_repeated",
+   "x_det_eq_prod_iff"
+  ],
+  "must_pass": [
+   "x_det",
+   "x_eigen_core",
+   "x_hasFDerivAt",
+   "y_roots"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "wavespeed-c2d-x",
+  "model": "compressible_euler_2d",
+  "definition": "xWaveSpeedExprs",
+  "change": [
+   "mu1 := ((momx / rho) - (Real.sqrt",
+   "mu1 := ((momx / rho) - 2 * (Real.sqrt"
+  ],
+  "rationale": "published wave-speed estimate decoupled from the eigenvalue list",
+  "theorems_in_file": 29,
+  "failed": [
+   "x_mu_eq_lambda"
+  ],
+  "must_fail": [
+   "x_mu_eq_lambda"
+  ],
+  "must_pass": [
+   "x_roots",
+   "x_diagonalization"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "jacobian-entry-c3d-z",
+  "model": "compressible_euler_3d",
+  "definition": "zFluxJacobianExprs",
+  "change": [
+   "d_momz := 1",
+   "d_momz := 2"
+  ],
+  "rationale": "mass-flux row of the z Jacobian changed",
+  "theorems_in_file": 43,
+  "failed": [
+   "z_det",
+   "z_det_eq_prod_iff",
+   "z_diagonalizable_iff",
+   "z_diagonalization",
+   "z_eigen_core",
+   "z_eigenpairs",
+   "z_fderiv",
+   "z_hasFDerivAt",
+   "z_hasFDerivAt_state",
+   "z_roots"
+  ],
+  "must_fail": [
+   "z_hasFDerivAt",
+   "z_det",
+   "z_eigen_core"
+  ],
+  "must_pass": [
+   "x_det",
+   "y_det",
+   "x_eigen_core"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "jacobian-entry-i2d-y",
+  "model": "isothermal_euler_2d",
+  "definition": "yFluxJacobianExprs",
+  "change": [
+   "(vt * vt)",
+   "(vt * vt * 2)"
+  ],
+  "rationale": "sound-speed term of the y Jacobian doubled",
+  "theorems_in_file": 22,
+  "failed": [
+   "y_det",
+   "y_det_shape",
+   "y_diagonalizable_iff",
+   "y_eigen",
+   "y_eigenpairs",
+   "y_fderiv",
+   "y_hasFDerivAt",
+   "y_hasFDerivAt_state",
+   "y_roots"
+  ],
+  "must_fail": [
+   "y_hasFDerivAt",
+   "y_det",
+   "y_eigen"
+  ],
+  "must_pass": [
+   "x_hasFDerivAt",
+   "x_det",
+   "x_eigen"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "eigenvalue-i3d-x",
+  "model": "isothermal_euler_3d",
+  "definition": "xFluxJacobianEigenExprs",
+  "change": [
+   "lambda2 := (momx / rho)",
+   "lambda2 := (momy / rho)"
+  ],
+  "rationale": "repeated advection speed replaced by a transverse velocity",
+  "theorems_in_file": 36,
+  "failed": [
+   "x_det",
+   "x_det_shape",
+   "x_diagonalizable_iff",
+   "x_eigen",
+   "x_eigenpairs",
+   "x_mu_eq_lambda",
+   "x_repeated",
+   "x_roots"
+  ],
+  "must_fail": [
+   "x_det",
+   "x_roots",
+   "x_eigen",
+   "x_diagonalizable_iff",
+   "x_repeated"
+  ],
+  "must_pass": [
+   "x_hasFDerivAt",
+   "y_det",
+   "z_eigen"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ }
+]

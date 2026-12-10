@@ -1,0 +1,1415 @@
+{
+ "stage": "RLT-LANYON-001D",
+ "upstream": "a736aa5f8b17efd225c4692404e2442361d06729",
+ "starting_research_commit": "2b7d23d",
+ "evidence_classes": {
+  "lean": "kernel-checked; axioms audited by verify-001d.sh",
+  "symbolic_oracle": "SymPy, separate from Lean (oracle_sympy.py)",
+  "mutation": "Lean rejection of mutated upstream definitions (mutation_check.py)"
+ },
+ "original_obligations": [
+  {
+   "id": "001C-OPEN-M1",
+   "model": "isothermal_euler_1d",
+   "statement_001C": "Jacobian = derivative of the flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_1d.x_hasFDerivAt",
+    "RLTHyperbolicity.isothermal_euler_1d.x_hasFDerivAt_state",
+    "RLTHyperbolicity.isothermal_euler_1d.x_fderiv",
+    "RLTHyperbolicity.isothermal_euler_1d.x_hyperbolic_of_valid",
+    "RLTHyperbolicity.isothermal_euler_1d.x_diagonalizable_iff"
+   ],
+   "note": "uses 001C's jacMatrix unchanged, so 001C charEq_iff / strictly_ordered / diagonalization apply"
+  },
+  {
+   "id": "001C-OPEN-M2",
+   "model": "compressible_euler_2d",
+   "statement_001C": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability under Valid and p > 0",
+   "status": "PROVED",
+   "directions": [
+    "x",
+    "y"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_2d.x_roots",
+    "RLTHyperbolicity.compressible_euler_2d.x_det",
+    "RLTHyperbolicity.compressible_euler_2d.x_diagonalizable_iff",
+    "RLTHyperbolicity.compressible_euler_2d.x_diagonalizable_iff_pressure_pos",
+    "RLTHyperbolicity.compressible_euler_2d.y_roots",
+    "RLTHyperbolicity.compressible_euler_2d.y_det",
+    "RLTHyperbolicity.compressible_euler_2d.y_diagonalizable_iff",
+    "RLTHyperbolicity.compressible_euler_2d.y_diagonalizable_iff_pressure_pos",
+    "RLTHyperbolicity.compressible_euler_2d.all_directions_diagonalizable_iff"
+   ],
+   "result": "under Valid, every directional Jacobian is real-diagonalizable iff p > 0 (necessary and sufficient); listed speeds are eigenvalues for every rho != 0"
+  },
+  {
+   "id": "001C-OPEN-M3",
+   "model": "compressible_euler_3d",
+   "statement_001C": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability under Valid and p > 0",
+   "status": "PROVED",
+   "directions": [
+    "x",
+    "y",
+    "z"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_3d.x_roots",
+    "RLTHyperbolicity.compressible_euler_3d.x_det",
+    "RLTHyperbolicity.compressible_euler_3d.x_diagonalizable_iff",
+    "RLTHyperbolicity.compressible_euler_3d.x_diagonalizable_iff_pressure_pos",
+    "RLTHyperbolicity.compressible_euler_3d.y_roots",
+    "RLTHyperbolicity.compressible_euler_3d.y_det",
+    "RLTHyperbolicity.compressible_euler_3d.y_diagonalizable_iff",
+    "RLTHyperbolicity.compressible_euler_3d.y_diagonalizable_iff_pressure_pos",
+    "RLTHyperbolicity.compressible_euler_3d.z_roots",
+    "RLTHyperbolicity.compressible_euler_3d.z_det",
+    "RLTHyperbolicity.compressible_euler_3d.z_diagonalizable_iff",
+    "RLTHyperbolicity.compressible_euler_3d.z_diagonalizable_iff_pressure_pos",
+    "RLTHyperbolicity.compressible_euler_3d.all_directions_diagonalizable_iff"
+   ],
+   "result": "under Valid, every directional Jacobian is real-diagonalizable iff p > 0 (necessary and sufficient); listed speeds are eigenvalues for every rho != 0"
+  },
+  {
+   "id": "001C-OPEN-M4",
+   "model": "isothermal_euler_2d",
+   "statement_001C": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability",
+   "status": "PROVED",
+   "directions": [
+    "x",
+    "y"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_2d.x_roots",
+    "RLTHyperbolicity.isothermal_euler_2d.x_det",
+    "RLTHyperbolicity.isothermal_euler_2d.x_diagonalizable_iff",
+    "RLTHyperbolicity.isothermal_euler_2d.x_diagonalizable_of_valid",
+    "RLTHyperbolicity.isothermal_euler_2d.y_roots",
+    "RLTHyperbolicity.isothermal_euler_2d.y_det",
+    "RLTHyperbolicity.isothermal_euler_2d.y_diagonalizable_iff",
+    "RLTHyperbolicity.isothermal_euler_2d.y_diagonalizable_of_valid",
+    "RLTHyperbolicity.isothermal_euler_2d.all_directions_diagonalizable"
+   ],
+   "result": "Valid suffices; exact criterion vt != 0 for rho != 0; listed speeds are eigenvalues for every rho != 0"
+  },
+  {
+   "id": "001C-OPEN-M5",
+   "model": "isothermal_euler_3d",
+   "statement_001C": "listed eigenvalues are the Jacobian eigenvalues; real diagonalizability",
+   "status": "PROVED",
+   "directions": [
+    "x",
+    "y",
+    "z"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_3d.x_roots",
+    "RLTHyperbolicity.isothermal_euler_3d.x_det",
+    "RLTHyperbolicity.isothermal_euler_3d.x_diagonalizable_iff",
+    "RLTHyperbolicity.isothermal_euler_3d.x_diagonalizable_of_valid",
+    "RLTHyperbolicity.isothermal_euler_3d.y_roots",
+    "RLTHyperbolicity.isothermal_euler_3d.y_det",
+    "RLTHyperbolicity.isothermal_euler_3d.y_diagonalizable_iff",
+    "RLTHyperbolicity.isothermal_euler_3d.y_diagonalizable_of_valid",
+    "RLTHyperbolicity.isothermal_euler_3d.z_roots",
+    "RLTHyperbolicity.isothermal_euler_3d.z_det",
+    "RLTHyperbolicity.isothermal_euler_3d.z_diagonalizable_iff",
+    "RLTHyperbolicity.isothermal_euler_3d.z_diagonalizable_of_valid",
+    "RLTHyperbolicity.isothermal_euler_3d.all_directions_diagonalizable"
+   ],
+   "result": "Valid suffices; exact criterion vt != 0 for rho != 0; listed speeds are eigenvalues for every rho != 0"
+  }
+ ],
+ "additional_derivative_obligations": [
+  {
+   "model": "compressible_euler_2d",
+   "direction": "x",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_2d.x_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "compressible_euler_2d",
+   "direction": "y",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_2d.y_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "compressible_euler_3d",
+   "direction": "x",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_3d.x_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "compressible_euler_3d",
+   "direction": "y",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_3d.y_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "compressible_euler_3d",
+   "direction": "z",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.compressible_euler_3d.z_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "isothermal_euler_2d",
+   "direction": "x",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_2d.x_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "isothermal_euler_2d",
+   "direction": "y",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_2d.y_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "isothermal_euler_3d",
+   "direction": "x",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_3d.x_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "isothermal_euler_3d",
+   "direction": "y",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_3d.y_hasFDerivAt"
+   ]
+  },
+  {
+   "model": "isothermal_euler_3d",
+   "direction": "z",
+   "statement": "published Jacobian = Fréchet derivative of published flux",
+   "status": "PROVED",
+   "hypotheses": [
+    "rho != 0"
+   ],
+   "theorems": [
+    "RLTHyperbolicity.isothermal_euler_3d.z_hasFDerivAt"
+   ]
+  }
+ ],
+ "properties": {
+  "compressible_euler_2d": {
+   "x": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_hasFDerivAt",
+      "RLTHyperbolicity.compressible_euler_2d.x_hasFDerivAt_state",
+      "RLTHyperbolicity.compressible_euler_2d.x_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_roots",
+      "RLTHyperbolicity.compressible_euler_2d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand >= 0 (iff)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_det",
+      "RLTHyperbolicity.compressible_euler_2d.x_det_eq_prod_iff"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand > 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_diagonalization",
+      "RLTHyperbolicity.compressible_euler_2d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> radicand > 0; under Valid <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_diagonalizable_iff",
+      "RLTHyperbolicity.compressible_euler_2d.x_diagonalizable_iff_pressure_pos",
+      "RLTHyperbolicity.compressible_euler_2d.x_valid_not_diagonalizable",
+      "RLTHyperbolicity.compressible_euler_2d.x_valid_zero_pressure_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_lambda_eq",
+      "RLTHyperbolicity.compressible_euler_2d.x_mu_eq_lambda",
+      "RLTHyperbolicity.compressible_euler_2d.x_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "statement": "lambda1 < lambda2 and lambda_{n-1} < lambda_n <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.x_acoustic_separated_iff"
+     ],
+     "status": "PASS"
+    }
+   },
+   "y": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_hasFDerivAt",
+      "RLTHyperbolicity.compressible_euler_2d.y_hasFDerivAt_state",
+      "RLTHyperbolicity.compressible_euler_2d.y_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_roots",
+      "RLTHyperbolicity.compressible_euler_2d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand >= 0 (iff)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_det",
+      "RLTHyperbolicity.compressible_euler_2d.y_det_eq_prod_iff"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand > 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_diagonalization",
+      "RLTHyperbolicity.compressible_euler_2d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> radicand > 0; under Valid <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_diagonalizable_iff",
+      "RLTHyperbolicity.compressible_euler_2d.y_diagonalizable_iff_pressure_pos",
+      "RLTHyperbolicity.compressible_euler_2d.y_valid_not_diagonalizable",
+      "RLTHyperbolicity.compressible_euler_2d.y_valid_zero_pressure_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_lambda_eq",
+      "RLTHyperbolicity.compressible_euler_2d.y_mu_eq_lambda",
+      "RLTHyperbolicity.compressible_euler_2d.y_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "statement": "lambda1 < lambda2 and lambda_{n-1} < lambda_n <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_2d.y_acoustic_separated_iff"
+     ],
+     "status": "PASS"
+    }
+   }
+  },
+  "compressible_euler_3d": {
+   "x": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_hasFDerivAt",
+      "RLTHyperbolicity.compressible_euler_3d.x_hasFDerivAt_state",
+      "RLTHyperbolicity.compressible_euler_3d.x_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_roots",
+      "RLTHyperbolicity.compressible_euler_3d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand >= 0 (iff)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_det",
+      "RLTHyperbolicity.compressible_euler_3d.x_det_eq_prod_iff"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand > 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_diagonalization",
+      "RLTHyperbolicity.compressible_euler_3d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> radicand > 0; under Valid <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_diagonalizable_iff",
+      "RLTHyperbolicity.compressible_euler_3d.x_diagonalizable_iff_pressure_pos",
+      "RLTHyperbolicity.compressible_euler_3d.x_valid_not_diagonalizable",
+      "RLTHyperbolicity.compressible_euler_3d.x_valid_zero_pressure_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_lambda_eq",
+      "RLTHyperbolicity.compressible_euler_3d.x_mu_eq_lambda",
+      "RLTHyperbolicity.compressible_euler_3d.x_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "statement": "lambda1 < lambda2 and lambda_{n-1} < lambda_n <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.x_acoustic_separated_iff"
+     ],
+     "status": "PASS"
+    }
+   },
+   "y": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_hasFDerivAt",
+      "RLTHyperbolicity.compressible_euler_3d.y_hasFDerivAt_state",
+      "RLTHyperbolicity.compressible_euler_3d.y_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_roots",
+      "RLTHyperbolicity.compressible_euler_3d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand >= 0 (iff)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_det",
+      "RLTHyperbolicity.compressible_euler_3d.y_det_eq_prod_iff"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand > 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_diagonalization",
+      "RLTHyperbolicity.compressible_euler_3d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> radicand > 0; under Valid <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_diagonalizable_iff",
+      "RLTHyperbolicity.compressible_euler_3d.y_diagonalizable_iff_pressure_pos",
+      "RLTHyperbolicity.compressible_euler_3d.y_valid_not_diagonalizable",
+      "RLTHyperbolicity.compressible_euler_3d.y_valid_zero_pressure_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_lambda_eq",
+      "RLTHyperbolicity.compressible_euler_3d.y_mu_eq_lambda",
+      "RLTHyperbolicity.compressible_euler_3d.y_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "statement": "lambda1 < lambda2 and lambda_{n-1} < lambda_n <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.y_acoustic_separated_iff"
+     ],
+     "status": "PASS"
+    }
+   },
+   "z": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_hasFDerivAt",
+      "RLTHyperbolicity.compressible_euler_3d.z_hasFDerivAt_state",
+      "RLTHyperbolicity.compressible_euler_3d.z_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_roots",
+      "RLTHyperbolicity.compressible_euler_3d.z_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand >= 0 (iff)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_det",
+      "RLTHyperbolicity.compressible_euler_3d.z_det_eq_prod_iff"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "radicand > 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_diagonalization",
+      "RLTHyperbolicity.compressible_euler_3d.z_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> radicand > 0; under Valid <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_diagonalizable_iff",
+      "RLTHyperbolicity.compressible_euler_3d.z_diagonalizable_iff_pressure_pos",
+      "RLTHyperbolicity.compressible_euler_3d.z_valid_not_diagonalizable",
+      "RLTHyperbolicity.compressible_euler_3d.z_valid_zero_pressure_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_lambda_eq",
+      "RLTHyperbolicity.compressible_euler_3d.z_mu_eq_lambda",
+      "RLTHyperbolicity.compressible_euler_3d.z_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "statement": "lambda1 < lambda2 and lambda_{n-1} < lambda_n <-> p > 0",
+     "theorems": [
+      "RLTHyperbolicity.compressible_euler_3d.z_acoustic_separated_iff"
+     ],
+     "status": "PASS"
+    }
+   }
+  },
+  "isothermal_euler_2d": {
+   "x": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_hasFDerivAt",
+      "RLTHyperbolicity.isothermal_euler_2d.x_hasFDerivAt_state",
+      "RLTHyperbolicity.isothermal_euler_2d.x_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_roots",
+      "RLTHyperbolicity.isothermal_euler_2d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_det",
+      "RLTHyperbolicity.isothermal_euler_2d.x_det_shape"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "vt != 0 (det R = ±2 vt)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_eigen",
+      "RLTHyperbolicity.isothermal_euler_2d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> vt != 0; Valid suffices",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_diagonalizable_iff",
+      "RLTHyperbolicity.isothermal_euler_2d.x_diagonalizable_of_valid",
+      "RLTHyperbolicity.isothermal_euler_2d.x_vt_zero_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_mu_eq_lambda"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.x_ordered"
+     ],
+     "status": "PASS"
+    }
+   },
+   "y": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_hasFDerivAt",
+      "RLTHyperbolicity.isothermal_euler_2d.y_hasFDerivAt_state",
+      "RLTHyperbolicity.isothermal_euler_2d.y_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_roots",
+      "RLTHyperbolicity.isothermal_euler_2d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_det",
+      "RLTHyperbolicity.isothermal_euler_2d.y_det_shape"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "vt != 0 (det R = ±2 vt)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_eigen",
+      "RLTHyperbolicity.isothermal_euler_2d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> vt != 0; Valid suffices",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_diagonalizable_iff",
+      "RLTHyperbolicity.isothermal_euler_2d.y_diagonalizable_of_valid",
+      "RLTHyperbolicity.isothermal_euler_2d.y_vt_zero_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_mu_eq_lambda"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_2d.y_ordered"
+     ],
+     "status": "PASS"
+    }
+   }
+  },
+  "isothermal_euler_3d": {
+   "x": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_hasFDerivAt",
+      "RLTHyperbolicity.isothermal_euler_3d.x_hasFDerivAt_state",
+      "RLTHyperbolicity.isothermal_euler_3d.x_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_roots",
+      "RLTHyperbolicity.isothermal_euler_3d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_det",
+      "RLTHyperbolicity.isothermal_euler_3d.x_det_shape"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "vt != 0 (det R = ±2 vt)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_eigen",
+      "RLTHyperbolicity.isothermal_euler_3d.x_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> vt != 0; Valid suffices",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_diagonalizable_iff",
+      "RLTHyperbolicity.isothermal_euler_3d.x_diagonalizable_of_valid",
+      "RLTHyperbolicity.isothermal_euler_3d.x_vt_zero_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_mu_eq_lambda",
+      "RLTHyperbolicity.isothermal_euler_3d.x_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.x_ordered"
+     ],
+     "status": "PASS"
+    }
+   },
+   "y": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_hasFDerivAt",
+      "RLTHyperbolicity.isothermal_euler_3d.y_hasFDerivAt_state",
+      "RLTHyperbolicity.isothermal_euler_3d.y_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_roots",
+      "RLTHyperbolicity.isothermal_euler_3d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_det",
+      "RLTHyperbolicity.isothermal_euler_3d.y_det_shape"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "vt != 0 (det R = ±2 vt)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_eigen",
+      "RLTHyperbolicity.isothermal_euler_3d.y_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> vt != 0; Valid suffices",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_diagonalizable_iff",
+      "RLTHyperbolicity.isothermal_euler_3d.y_diagonalizable_of_valid",
+      "RLTHyperbolicity.isothermal_euler_3d.y_vt_zero_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_mu_eq_lambda",
+      "RLTHyperbolicity.isothermal_euler_3d.y_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.y_ordered"
+     ],
+     "status": "PASS"
+    }
+   },
+   "z": {
+    "P1_jacobian_is_frechet_derivative_of_flux": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_hasFDerivAt",
+      "RLTHyperbolicity.isothermal_euler_3d.z_hasFDerivAt_state",
+      "RLTHyperbolicity.isothermal_euler_3d.z_fderiv"
+     ],
+     "status": "PASS"
+    },
+    "P2_published_speeds_are_eigenvalues": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_roots",
+      "RLTHyperbolicity.isothermal_euler_3d.z_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P3_characteristic_polynomial_factorisation_with_multiplicity": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_det",
+      "RLTHyperbolicity.isothermal_euler_3d.z_det_shape"
+     ],
+     "status": "PASS"
+    },
+    "P4_complete_real_eigenbasis": {
+     "hypotheses": [
+      "rho != 0",
+      "vt != 0 (det R = ±2 vt)"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_eigen",
+      "RLTHyperbolicity.isothermal_euler_3d.z_eigenpairs"
+     ],
+     "status": "PASS"
+    },
+    "P5_exact_diagonalizability_criterion": {
+     "hypotheses": [
+      "rho != 0"
+     ],
+     "kind": "substantive",
+     "statement": "RealDiagonalizable J <-> vt != 0; Valid suffices",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_diagonalizable_iff",
+      "RLTHyperbolicity.isothermal_euler_3d.z_diagonalizable_of_valid",
+      "RLTHyperbolicity.isothermal_euler_3d.z_vt_zero_not_diagonalizable"
+     ],
+     "status": "PASS"
+    },
+    "D_definitional_facts": {
+     "hypotheses": [],
+     "kind": "definitional (rfl)",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_mu_eq_lambda",
+      "RLTHyperbolicity.isothermal_euler_3d.z_repeated"
+     ],
+     "status": "PASS"
+    },
+    "P6_acoustic_separation_under_Valid": {
+     "hypotheses": [
+      "Valid"
+     ],
+     "kind": "substantive",
+     "theorems": [
+      "RLTHyperbolicity.isothermal_euler_3d.z_ordered"
+     ],
+     "status": "PASS"
+    }
+   }
+  }
+ },
+ "refutations": [
+  {
+   "claim_refuted": "Valid alone gives a real eigenbasis (compressible 2D, x and y)",
+   "theorem": "RLTHyperbolicity.Refutations.C2.valid_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "Valid alone gives a real eigenbasis (compressible 3D, x, y and z)",
+   "theorem": "RLTHyperbolicity.Refutations.C3.valid_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "Valid and p >= 0 suffice (compressible 2D x)",
+   "theorem": "RLTHyperbolicity.Refutations.C2.nonneg_pressure_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "Valid and p >= 0 suffice (compressible 3D z)",
+   "theorem": "RLTHyperbolicity.Refutations.C3.nonneg_pressure_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "strict hyperbolicity (pairwise distinct listed speeds)",
+   "theorem": "RLTHyperbolicity.Refutations.C2.never_strictly_hyperbolic",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "strict hyperbolicity (compressible 3D z)",
+   "theorem": "RLTHyperbolicity.Refutations.C3.never_strictly_hyperbolic",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "strict hyperbolicity (isothermal 3D x)",
+   "theorem": "RLTHyperbolicity.Refutations.I3.never_strictly_hyperbolic",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "repeated speeds imply defective eigenvectors",
+   "theorem": "RLTHyperbolicity.Refutations.C2.diagonalizable_with_repeated_speeds",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "repeated speeds imply defective eigenvectors (compressible 3D z)",
+   "theorem": "RLTHyperbolicity.Refutations.C3.diagonalizable_with_repeated_speeds",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "factorisation over the published list holds for every rho != 0",
+   "theorem": "RLTHyperbolicity.Refutations.C2.factorisation_needs_nonneg_radicand",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "rho != 0 alone gives an eigenbasis (isothermal 2D)",
+   "theorem": "RLTHyperbolicity.Refutations.I2.rho_ne_zero_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "rho != 0 alone gives an eigenbasis (isothermal 3D)",
+   "theorem": "RLTHyperbolicity.Refutations.I3.rho_ne_zero_not_sufficient",
+   "status": "PASS"
+  }
+ ],
+ "open": [
+  {
+   "id": "OPEN-D1",
+   "class": "mathematical (additional)",
+   "statement": "necessity of rho != 0 for the derivative theorems (non-differentiability of the flux at rho = 0)"
+  },
+  {
+   "id": "OPEN-D2",
+   "class": "mathematical (additional)",
+   "statement": "hyperbolicity in an arbitrary direction n: real diagonalizability of n_x A_x + n_y A_y (+ n_z A_z); only coordinate directions are covered"
+  },
+  {
+   "id": "OPEN-D3",
+   "class": "by design",
+   "statement": "IEEE-754 / published C behaviour of Jacobians and speeds"
+  },
+  {
+   "id": "OPEN-D4",
+   "class": "by design",
+   "statement": "physical validation (entropy condition, admissible physical regimes)"
+  },
+  {
+   "id": "OPEN-D5",
+   "class": "process",
+   "statement": "independent VPS replay of 001D"
+  }
+ ],
+ "totals": {
+  "original_obligations": {
+   "PROVED": 5,
+   "REFUTED": 0,
+   "OPEN": 0
+  },
+  "additional_derivative_obligations": {
+   "PROVED": 10
+  },
+  "property_cells": {
+   "PASS": 70,
+   "FAIL": 0
+  },
+  "refutations": {
+   "PASS": 12
+  },
+  "OPEN": 5,
+  "mutations": {
+   "PASS": 9,
+   "FAIL": 0
+  }
+ },
+ "symbolic_oracle": {
+  "isothermal_euler_1d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  },
+  "isothermal_euler_2d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  },
+  "isothermal_euler_3d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "z": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  },
+  "compressible_euler_1d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  },
+  "compressible_euler_2d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  },
+  "compressible_euler_3d": {
+   "x": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "y": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   },
+   "z": {
+    "D1_jacobian_is_derivative": true,
+    "D2_charpoly_factorisation": true,
+    "D3_listed_speeds_are_roots": true,
+    "D4_alg_multiplicity_matches_list": true,
+    "D5_diagonalizable_iff_X_pos(samples)": true
+   }
+  }
+ },
+ "mutations": [
+  {
+   "name": "control-compressible-2d",
+   "model": "compressible_euler_2d",
+   "definition": null,
+   "result": "PASS",
+   "failed": []
+  },
+  {
+   "name": "jacobian-entry-c2d-x",
+   "model": "compressible_euler_2d",
+   "definition": "xFluxJacobianExprs",
+   "result": "PASS",
+   "failed": [
+    "x_det",
+    "x_det_eq_prod_iff",
+    "x_diagonalizable_iff",
+    "x_diagonalization",
+    "x_eigen_core",
+    "x_eigenpairs",
+    "x_fderiv",
+    "x_hasFDerivAt",
+    "x_hasFDerivAt_state",
+    "x_roots"
+   ]
+  },
+  {
+   "name": "flux-only-c2d-x",
+   "model": "compressible_euler_2d",
+   "definition": "xFluxExprs",
+   "result": "PASS",
+   "failed": [
+    "x_fderiv",
+    "x_hasFDerivAt",
+    "x_hasFDerivAt_state"
+   ]
+  },
+  {
+   "name": "eigenvalue-c2d-y",
+   "model": "compressible_euler_2d",
+   "definition": "yFluxJacobianEigenExprs",
+   "result": "PASS",
+   "failed": [
+    "y_det_eq_prod_iff",
+    "y_diagonalizable_iff",
+    "y_diagonalization",
+    "y_eigenpairs",
+    "y_lambda_eq",
+    "y_mu_eq_lambda",
+    "y_roots"
+   ]
+  },
+  {
+   "name": "repeated-eigenvalue-c2d-x",
+   "model": "compressible_euler_2d",
+   "definition": "xFluxJacobianEigenExprs",
+   "result": "PASS",
+   "failed": [
+    "x_det_eq_prod_iff",
+    "x_diagonalizable_iff",
+    "x_diagonalization",
+    "x_eigenpairs",
+    "x_lambda_eq",
+    "x_mu_eq_lambda",
+    "x_repeated",
+    "x_roots"
+   ]
+  },
+  {
+   "name": "wavespeed-c2d-x",
+   "model": "compressible_euler_2d",
+   "definition": "xWaveSpeedExprs",
+   "result": "PASS",
+   "failed": [
+    "x_mu_eq_lambda"
+   ]
+  },
+  {
+   "name": "jacobian-entry-c3d-z",
+   "model": "compressible_euler_3d",
+   "definition": "zFluxJacobianExprs",
+   "result": "PASS",
+   "failed": [
+    "z_det",
+    "z_det_eq_prod_iff",
+    "z_diagonalizable_iff",
+    "z_diagonalization",
+    "z_eigen_core",
+    "z_eigenpairs",
+    "z_fderiv",
+    "z_hasFDerivAt",
+    "z_hasFDerivAt_state",
+    "z_roots"
+   ]
+  },
+  {
+   "name": "jacobian-entry-i2d-y",
+   "model": "isothermal_euler_2d",
+   "definition": "yFluxJacobianExprs",
+   "result": "PASS",
+   "failed": [
+    "y_det",
+    "y_det_shape",
+    "y_diagonalizable_iff",
+    "y_eigen",
+    "y_eigenpairs",
+    "y_fderiv",
+    "y_hasFDerivAt",
+    "y_hasFDerivAt_state",
+    "y_roots"
+   ]
+  },
+  {
+   "name": "eigenvalue-i3d-x",
+   "model": "isothermal_euler_3d",
+   "definition": "xFluxJacobianEigenExprs",
+   "result": "PASS",
+   "failed": [
+    "x_det",
+    "x_det_shape",
+    "x_diagonalizable_iff",
+    "x_eigen",
+    "x_eigenpairs",
+    "x_mu_eq_lambda",
+    "x_repeated",
+    "x_roots"
+   ]
+  }
+ ]
+}
