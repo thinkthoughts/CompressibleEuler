@@ -19,4 +19,6 @@ The upstream proof file is compiled verbatim as module `compressible_euler_1d` (
 
 Run from the repository root: `bash rlt-lanyon/scripts/verify.sh`
 
+Status (2026-12-10): kernel verification PASS (32/32 declarations, standard axioms only); independent VPS replay PASS at `7fbadde` (operator-reported). Mechanical source correspondence open; physical validation outside scope.
+
 Attribution: RLT FRO (rlt-fro.now/attribution/). AI assistance: Claude (Anthropic), disclosed per that policy.

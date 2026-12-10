@@ -1,9 +1,10 @@
 # RLT-LANYON-001 — Independent Verification Intake: lanyonai/CompressibleEuler
 
-**Status:** Initial assessment (intake). Read-only. Upstream unmodified; no PRs or contact.
+**Status:** Initial assessment (intake), finalized r3 2026-12-10. Read-only with respect to upstream; no PRs or contact. Follow-on: RLT-LANYON-001A (kernel PASS, independent VPS replay PASS).
 **Revision r2 (2026-12-10):** attribution made stage-neutral. Every finding refers to the published artifacts at a named commit. This record leaves open which internal stage (specification authoring, generation, review, publication) produced any property it reports, because that pipeline is unpublished. A defect in an output is evidence about the output; it carries no inference about the generator.
 **Date:** 2026-12-09 (America/Denver)
-**Assessor:** RLT FRO, with AI assistance (Claude Opus 5.5) disclosed per rlt-fro.now/attribution/.
+**Research responsibility:** Dan Hawkley (RLT FRO) directed the research. Claude (Anthropic, Opus 5.5) assisted with repository analysis, builds, harnesses and drafting. Disclosed per rlt-fro.now/attribution/.
+**Revision r3 (2026-12-10):** statement-fidelity review. LICENSE identified exactly; the H1 and H4 wording narrowed to the checks and states actually exercised.
 **Evidence dimensions kept separate:** (K) kernel-checked mathematical property · (S) specification ↔ Lean source correspondence · (I) implementation (C) correctness · (N) numerical evidence · (P) physical correspondence.
 
 ---
@@ -20,7 +21,7 @@
 | Dependencies | Mathlib (version unstated); Racket (spec DSL; generating system unpublished); C11 + libm |
 | Build instructions | **Absent.** The README reports line/theorem counts and generation times only. |
 | Generator | Unpublished. The repo contains `.rkt` specs, `.lean` proofs, `.c` kernels and `.mov` screen captures (Git LFS). The README describes the Lean and C as produced by Lanyon from the specs; this assessment treats that as the publisher's description and evaluates only the published files. |
-| License | LICENSE file present (MIT-style, 1,070 bytes) |
+| License | MIT License, © 2026 Lanyon AI Inc (`LICENSE`, 1,070 bytes) |
 
 **Toolchain chosen for replay (assessor decision, recorded as an assumption):** Lean `v4.32.0` + Mathlib tag `v4.32.0` (`81a5d257`), the latest Mathlib release available on the artifact push date (2026-07-30). Mathlib `v4.33.0` was tagged 2026-08-10, the same day as the last commit; a sensitivity replay against it is a pending follow-up.
 
@@ -116,10 +117,10 @@ I could locate Gorard's published inventory neither through search nor on lanyon
 
 ## 7. Findings
 
-- **H1 — Real/IEEE semantic gap at an admitted state.** ρ = 1, m = 2, ε = 1, γ = 1.4 passes the published `compressible_euler_1d_state_valid`, yet p = −0.4. In C, μ₁ = μ₃ = NaN and every LF self-check returns false. In Lean, `Real.sqrt` of a negative argument is 0, so λ₁ = λ₃ = u = 2 and every theorem still holds at this state. *(Evidence: `harness_compressible_euler_1d.c`, case A.)*
+- **H1 — Real/IEEE semantic gap at an admitted state.** ρ = 1, m = 2, ε = 1, γ = 1.4 passes the published `compressible_euler_1d_state_valid`, yet p = −0.4. In C, μ₁ = μ₃ = NaN, and both LF self-checks exercised (`x_waves_consistent`, `x_fluctuations_valid` with U_L = U_R) return false. In Lean, `Real.sqrt` of a negative argument is 0, so λ₁ = λ₃ = u = 2, and every upstream theorem holds at this state (each holds at all states). *(Evidence: `harness_compressible_euler_1d.c`, case A.)*
 - **H2 — Admissibility is under-specified.** The spec and C require ε > 0; the PDE is hyperbolic with real sound speed only when p > 0 (ε > ½m²/ρ). Lanyon's own Euler page states that a real sound speed is the necessary condition. None of the six Lean files carries ρ > 0, p > 0 or γ > 1 as a hypothesis.
 - **H3 — `Hyperbolicity` and `WaveStability` are definitional.** The first asserts that each λᵢ is a real number; the second is |x| ≥ |x|. The mathematically meaningful statements (J = DF; det(J − λᵢI) = 0; real, distinct λᵢ under p > 0) hold, as checked externally with SymPy, but nothing in the kernel-checked record states them.
-- **H4 — Fixed absolute tolerance in C self-checks.** States with p > 0 at large magnitude (ρ ~ 10⁶, ε ~ 10¹²) fail `waves_valid` and `fluctuations_valid` at tolerance 1e-8 from rounding alone; Sod states pass. *(Harness cases B, C.)*
+- **H4 — Fixed absolute tolerance in C self-checks.** One tested pair of large-magnitude states with p > 0 (ρ ~ 10⁶, ε ~ 10¹²) fails `waves_valid` and `fluctuations_valid` at tolerance 1e-8; the algebraic identities hold exactly, so the residual comes from floating-point rounding. Sod states pass. *(Harness cases B, C.)*
 - **H5 — Published non-building commit.** See §3.
 - **H6 — Reproducibility metadata.** The repository pins no toolchain and records no Mathlib revision; the generating system is unpublished. Replay requires the assessor's choice of toolchain (recorded in §1).
 
