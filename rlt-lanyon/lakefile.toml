@@ -1,0 +1,17 @@
+name = "rlt_lanyon"
+defaultTargets = ["RLTLanyon"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.32.0"
+
+# Upstream Lanyon proof file, compiled verbatim from ../proofs (unmodified).
+[[lean_lib]]
+name = "LanyonUpstream"
+srcDir = "../proofs"
+roots = ["compressible_euler_1d"]
+
+# New RLT theorems (separate namespace and directory).
+[[lean_lib]]
+name = "RLTLanyon"
