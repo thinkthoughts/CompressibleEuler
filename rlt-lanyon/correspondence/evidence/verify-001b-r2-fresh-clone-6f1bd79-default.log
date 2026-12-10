@@ -1,0 +1,58 @@
+== environment
+date: 2026-12-10T17:37:56Z
+HEAD: 6f1bd791aaeb21d92abcc8128be41a5c219c5183 (rlt-lanyon-001)
+Python 3.13.18
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Linux 6.18.44-fc-v1478 x86_64
+== [S] source identity
+PASS: every upstream file byte-identical to a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+PASS: 001A Lean, scripts and evidence byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+05056a1d622ca9770ac55c1b88584ef71b9f7194c606fbd546dc89951eb80af8  specifications/compressible_euler_1d.rkt
+d2d08be76ecef449f93513f2d49904ce8379b9886a034502734d72cddff24a61  proofs/compressible_euler_1d.lean
+f1f284f550d790c88f293e1d67a91434dc9b8c6187f88caed0f776c5039cf756  implementations/compressible_euler_1d.c
+3b43882dda55f8c8b1d9528091194e258003ff916818613856b6a2c5b61cd17f  specifications/isothermal_euler_1d.rkt
+9b97f70817e0a1b731a552ecf88eb73c9e10b59c8ee541309d5169e3c0e832f4  proofs/isothermal_euler_1d.lean
+40d28b73c49e73c757f24acabea92663a5222b4daa13ab1b1b14ce59f550652f  implementations/isothermal_euler_1d.c
+b0b491f0fd9486af17984d82a77212d4061747e6e41ffb08dc97be53e190a9cd  specifications/compressible_euler_2d.rkt
+5f8a55a7dada6a79960a7f7dfbe547d8d1c0e9ce7f0b84777ecac7e21edc6fd1  proofs/compressible_euler_2d.lean
+57c04f1aedeb877363c1814a1d79aa792cd6423fc3e95b9393b179c0333393a6  implementations/compressible_euler_2d.c
+9a27d6e422da3e5a326f991371e688414ee83b7bfa25958318600bbfc4415092  specifications/isothermal_euler_2d.rkt
+f3442d7fd7bc0810b90d575911e62f9c0d43dd5b64e75ddf29035d5c5f7af74b  proofs/isothermal_euler_2d.lean
+efbf57303218a5671d175fe3769a199c96351ae719dd1a45f9825f95e5f02d62  implementations/isothermal_euler_2d.c
+1cc362e688c122e5437f674639f0277c41f8fa31533d2a6ce8f789b01a831500  specifications/compressible_euler_3d.rkt
+2d72b0a6f9c05df9e136d7c6bc3f58f8e249521dcf00572ecc4821e727a99e00  proofs/compressible_euler_3d.lean
+84c3feea3502932be588bb3009718e06086b374bf834a01c75e2a29cce79afaf  implementations/compressible_euler_3d.c
+ec468a0f30888ad60bf5f173604a2b4003692af1bc6ffb3a8639d8b789bcdea7  specifications/isothermal_euler_3d.rkt
+f5d714c32c1976c0eb433784fec40015ad344d1accb250be97045d485e363df3  proofs/isothermal_euler_3d.lean
+bcc5574119ebc791bbc759596d12479ae65a5e37fdfee46415d522be5cdfbd4d  implementations/isothermal_euler_3d.c
+== [T] parser, regression and targeted mutation tests
+Ran 18 tests in 1.317s
+
+OK
+PASS: unit tests
+== [S/I/N] correspondence checker, C differential test, systematic mutations (all six models)
+compressible_euler_1d: PARTIAL EXACT=37 NORMALIZED=46 OPEN=22 PROVED=2
+isothermal_euler_1d: PARTIAL EXACT=38 NORMALIZED=20 OPEN=24
+compressible_euler_2d: PARTIAL EXACT=102 NORMALIZED=112 OPEN=37
+isothermal_euler_2d: PARTIAL EXACT=104 NORMALIZED=60 OPEN=37
+compressible_euler_3d: PARTIAL EXACT=197 NORMALIZED=198 OPEN=50
+isothermal_euler_3d: PARTIAL EXACT=200 NORMALIZED=120 OPEN=50
+mutations: DETECTED:DETECTED=219 DETECTED:EQUIVALENT_MUTANT=3 PRESERVED:PRESERVED=36
+totals: EXACT=678 NORMALIZED=556 OPEN=220 PROVED=2
+required: R1_no_mismatch=PASS R2_no_unsupported_syntax=PASS R3_reference_c_bit_identical=PASS R4_mutants_detected=PASS R5_controls_preserved=PASS
+RESULT: PASS
+== determinism: regenerated machine-readable report identical to the committed one
+PASS: report/ reproduced byte for byte
+PASS: committed Lean correspondence files equal generator output
+-- informational, host-dependent C builds (never counted):
+  gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 | cpu_has_fma: True
+   compressible_euler_1d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 305), ('-std=gnu11 -O3 -march=native -ffast-math', 3051)]
+   compressible_euler_2d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 567), ('-std=gnu11 -O3 -march=native -ffast-math', 8271)]
+   compressible_euler_3d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 868), ('-std=gnu11 -O3 -march=native -ffast-math', 14634)]
+   isothermal_euler_1d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 288), ('-std=gnu11 -O3 -march=native -ffast-math', 622)]
+   isothermal_euler_2d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 555), ('-std=gnu11 -O3 -march=native -ffast-math', 3064)]
+   isothermal_euler_3d [('-std=c11 -O2 -march=native', 0), ('-std=gnu11 -O2', 0), ('-std=gnu11 -O2 -march=native', 856), ('-std=gnu11 -O3 -march=native -ffast-math', 6445)]
+== [K] Lean-kernel stage skipped (run with --lean). The PROVED rows cite 001A theorems whose files are
+   byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021 (checked above; independent VPS replay PASS).
+== ALL REQUIRED 001B CHECKS PASSED

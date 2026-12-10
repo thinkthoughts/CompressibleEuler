@@ -212,10 +212,16 @@ The upstream build-pin PR proposed in r1 remains a candidate for after VPS repla
 ```
 git clone https://github.com/thinkthoughts/CompressibleEuler && cd CompressibleEuler
 git checkout rlt-lanyon-001        # or the exact commit reported for this revision
-bash rlt-lanyon/scripts/verify-001b.sh          # S, T, I, N stages; needs python3, gcc, git (~2 min)
+bash rlt-lanyon/scripts/verify-001b.sh          # S, T, I, N stages; needs python3, gcc, git (~1 min)
 bash rlt-lanyon/scripts/verify-001b.sh --lean   # adds K: 392 Lean theorems (needs elan; first run builds
                                                 # the six upstream modules, ~20 min on 2 cores)
 ```
+
+**Replays of this revision (code commit `6f1bd79`, fresh GitHub clone, empty `.lake`):**
+- default mode: ALL REQUIRED CHECKS PASSED in 49 s;
+- `--lean`: ALL REQUIRED CHECKS PASSED, 392/392 theorems with standard axioms.
+
+Logs: `correspondence/evidence/verify-001b-r2-fresh-clone-6f1bd79-{default,lean}.log`. Independent VPS replay: pending.
 
 Recommended VPS procedure:
 1. Fresh clone; record `git rev-parse HEAD`.
