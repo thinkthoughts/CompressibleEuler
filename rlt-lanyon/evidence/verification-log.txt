@@ -1,0 +1,113 @@
+== environment
+date: 2026-12-10T07:23:59Z
+HEAD: c1b64aa50d51341a042af69f53bad1bcf2c8d881 (rlt-lanyon-001)
+Linux 6.18.44-fc-v1478 x86_64
+== [SRC] upstream files byte-identical to a736aa5f8b17efd225c4692404e2442361d06729 (everything outside rlt-lanyon/)
+PASS: no upstream file changed since a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+proofs/compressible_euler_1d.lean: OK
+== [K] toolchain
+leanprover/lean4:v4.32.0
+dependency mathlib 81a5d257c8e410db227a6665ed08f64fea08e997 v4.32.0
+dependency plausible e12c1910fe855cbfc38803cd4e55543906d5fa62 main
+dependency LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843 main
+dependency importGraph 7e9612bf0b9ee66db3cb5b9988a35afc706f5a12 main
+dependency proofwidgets 6e311e2a844da9b2cc3971187df2fe0066947b93 main
+dependency aesop a7dbf0c63b694e47f425f3dcddbc0e178bb432d3 master
+dependency Qq 38d591e778f100aec9762bb582f9c7f55f50e9dc master
+dependency batteries 023ce7d62a0531e22a5331e20b587817a80d49ff main
+dependency Cli 88679d088c9720c27ebdf2ba4dafe17341747f94 v4.32.0
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+== [K] forbidden tokens in RLT sources
+PASS: none of sorry/admit/axiom/native_decide/implemented_by/extern/unsafe
+== [K] build (upstream module compiled verbatim + RLT modules)
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '81a5d257c8e410db227a6665ed08f64fea08e997'
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'e12c1910fe855cbfc38803cd4e55543906d5fa62'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision 'c5d5b8fe6e5158def25cd28eb94e4141ad97c843'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '7e9612bf0b9ee66db3cb5b9988a35afc706f5a12'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '6e311e2a844da9b2cc3971187df2fe0066947b93'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision 'a7dbf0c63b694e47f425f3dcddbc0e178bb432d3'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '38d591e778f100aec9762bb582f9c7f55f50e9dc'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '023ce7d62a0531e22a5331e20b587817a80d49ff'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '88679d088c9720c27ebdf2ba4dafe17341747f94'
+✔ [1/5] Built Cache.Cli (562ms)
+✔ [2/5] Built Cache.Lean (625ms)
+✔ [6/14] Built Cache.Infra (657ms)
+✔ [8/26] Built Cache.IO (4.2s)
+✔ [9/26] Built Cache.Cli:c.o (3.8s)
+✔ [10/26] Built Cache.Lean:c.o (288ms)
+✔ [12/26] Built Cache.Infra:c.o (228ms)
+✔ [13/26] Built Cache.Hashing (1.1s)
+✔ [14/26] Built Cache.Hashing:c.o (484ms)
+✔ [15/26] Built Cache.IO:c.o (1.0s)
+✔ [16/26] Built Cache.Requests (2.6s)
+✔ [17/26] Built Cache.Marker (555ms)
+✔ [18/26] Built Cache.Marker:c.o (138ms)
+✔ [19/26] Built Cache.Query (770ms)
+✔ [20/26] Built Cache.Query:c.o (359ms)
+✔ [21/26] Built Cache.Warning (829ms)
+✔ [22/26] Built Cache.Warning:c.o (279ms)
+✔ [23/26] Built Cache.Requests:c.o (3.3s)
+✔ [24/26] Built Cache.Main (2.0s)
+✔ [25/26] Built Cache.Main:c.o (1.1s)
+✔ [26/26] Built cache:exe (8.5s)
+✔ [8658/8660] Built RLTLanyon.Counterexample (24s)
+✔ [8659/8660] Built RLTLanyon (22s)
+Build completed successfully (8660 jobs).
+PASS: build clean (no warnings)
+== [K] declaration-specific axioms
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_c1' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_c2' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_c3' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_div' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_flux_rho' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_flux_mom' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_flux_energy' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.hasFDerivAt_fluxMap' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.fderiv_fluxMap' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.jacCLM_apply_eq_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.det_jac_sub_smul' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.lambda_eq' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.mu_eq_lambda' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.Admissible.soundSpeedSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.Admissible.sqrt_pos' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.det_jac_sub_smul_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.charEq' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.charEq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.lambda_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.jac_mul_eigvec_core' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.det_eigvec_core' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.spec_assumptions_hold' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.pressure_neg' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.not_admissible' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.soundSpeedSq_neg' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.upstream_lambdas_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.upstream_theorems_hold_here' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.det_jac_sub_smul_U₀' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.charEq_iff_U₀' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.jac_U₀_ne_two_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'RLTLanyon.CompressibleEuler1D.not_real_diagonalizable_U₀' depends on axioms: [propext, Classical.choice, Quot.sound] 
+declarations audited: 32
+PASS: every declaration depends only on propext, Classical.choice, Quot.sound
+== [C] published C behaviour at the counterexample state (separate evidence class)
+A state_valid=1 p=-0.4 mu1=-nan mu3=-nan
+A waves_consistent=0 fluct_valid(U,U)=0
+B L,R valid=1,1 waves_valid=0 fluct_valid=0
+C sod waves_valid=1 fluct_valid=1
+== [X] SymPy cross-check (external, informational)
+Lean Jacobian == dF/dU : True
+det(J - lam I) == 0 : True
+det(J - lam I) == 0 : True
+det(J - lam I) == 0 : True
+== ALL CHECKS PASSED
+exit=0
