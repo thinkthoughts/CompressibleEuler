@@ -17,6 +17,8 @@ Every file outside `rlt-lanyon/` stays byte-identical to upstream commit
 | `scripts/verify-001b.sh` | 001B entry point (default: Python + gcc; `--lean` adds the kernel stage) |
 | `correspondence/gen_validity.py`, `correspondence/lean/RLTValidity/` | 001C: generated Lean validity predicates (6 models), kernel-checked correspondence and admissibility theorems |
 | `scripts/verify-001c.sh` | 001C entry point |
+| `hyperbolicity/` | 001D: `RLTHyperbolicity/` Lean modules (generic lemmas, 4×4/5×5 determinants, per-model hyperbolicity, refutations), `gen_hyperbolicity.py`, SymPy oracle, Lean mutation harness, `report/` (coverage, oracle, mutations) |
+| `scripts/verify-001d.sh` | 001D entry point (`--full-regression` also re-runs 001B and 001C) |
 
 Toolchain: Lean `v4.32.0`, Mathlib `v4.32.0` (`81a5d257`); see `lean-toolchain` and `lake-manifest.json`.
 The upstream proof file is compiled verbatim as module `compressible_euler_1d` (`srcDir = "../proofs"`).
@@ -46,3 +48,14 @@ RLT-LANYON-001C (2026-12-10): `bash rlt-lanyon/scripts/verify-001c.sh`.
 - **Coverage report:** PASS 82, FAIL 0, OPEN 17.
 
 Report: `reports/RLT-LANYON-001C.md`.
+
+RLT-LANYON-001D (2026-12-10): `bash rlt-lanyon/scripts/verify-001d.sh`.
+- **Original 001C obligations:** 5 of 5 PROVED (isothermal 1D derivative; eigenvalues, characteristic polynomial and eigenbasis for compressible and isothermal 2D/3D).
+- **Additional derivative obligations:** 10 of 10 PROVED, one per multidimensional direction.
+- **Compressible 2D/3D:** under `Valid`, every directional Jacobian is real-diagonalizable exactly when p > 0. The witnesses p = −2/5 and p = 0 show the condition is sharp.
+- **Isothermal 2D/3D:** `Valid` suffices; the exact criterion is vt ≠ 0.
+- **Theorems:** 211 kernel-checked, standard axioms only, including 12 refutations.
+- **Independent checks:** the SymPy oracle agrees on all 11 directions; mutation runs 9/9 PASS.
+- **OPEN:** 5, including arbitrary-direction hyperbolicity.
+
+Report: `reports/RLT-LANYON-001D.md`.

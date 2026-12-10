@@ -1,0 +1,91 @@
+== environment
+date: 2026-12-10T20:18:47Z
+HEAD: 51644f106249be057f6b5fe729c8a47cfd088527 (rlt-lanyon-001)
+Python 3.13.18
+sympy 1.14.0
+
+   0: backtrace::backtrace::trace::<<backtrace::capture::Backtrace>::create::{closure#0}>
+   1: <backtrace::capture::Backtrace>::create
+   2: <error_chain::backtrace::imp::InternalBacktrace>::new
+   3: <error_chain::State as core::default::Default>::default
+   4: <elan::config::Cfg>::toolchain_for_dir
+   5: elan_init::proxy_mode::main
+   6: elan_init::main
+   7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+   8: std::rt::lang_start::<()>::{closure#0}
+   9: std::rt::lang_start_internal
+  10: main
+
+== [S] source identity and regression of 001A-001C artifacts
+PASS: every upstream file byte-identical to a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+PASS: 001A Lean sources and package byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+PASS: 001B/001C sources, generated modules and reports byte-identical to 2b7d23d
+PASS: correspondence/lean/lakefile.toml extends the 2b7d23d file by appending the RLTHyperbolicity library only
+== [F] forbidden constructs in 001D Lean sources
+PASS: no sorry, admit, axiom, native_decide, implemented_by, extern or unsafe
+== [G] generated modules equal fresh generator output
+Det.lean: identical
+IsothermalEuler2D.lean: identical
+IsothermalEuler3D.lean: identical
+CompressibleEuler2D.lean: identical
+CompressibleEuler3D.lean: identical
+== [O] SymPy oracle (separate evidence class): derivative, factorisation, roots, multiplicities
+isothermal_euler_1d      PASS 
+isothermal_euler_2d      PASS 
+isothermal_euler_3d      PASS 
+compressible_euler_1d    PASS 
+compressible_euler_2d    PASS 
+compressible_euler_3d    PASS 
+PASS: oracle reproduces report/oracle-sympy.json byte for byte
+== [K] build RLTHyperbolicity; declaration-specific axiom audit
+Build completed successfully (8693 jobs).
+PASS: RLTLanyon (001A), RLTValidity (001C) and RLTHyperbolicity (001D) build without warnings or errors
+211 theorems
+PASS: 211 theorems, each depending only on propext, Classical.choice, Quot.sound
+== [R] 001B/001C Python regression (correspondence and validity tests)
+Ran 27 tests in 2.804s
+PASS: 001B/001C test suites
+== [M] mutations of published definitions: Lean must reject exactly the dependent theorems
+PASS: control-compressible-2d: failed 0/29 []
+PASS: jacobian-entry-c2d-x: failed 10/29 ['x_det', 'x_det_eq_prod_iff', 'x_diagonalizable_iff', 'x_diagonalization', 'x_eigen_core', 'x_eigenpairs', 'x_fderiv', 'x_hasFDerivAt', 'x_hasFDerivAt_state', 'x_roots']
+PASS: flux-only-c2d-x: failed 3/29 ['x_fderiv', 'x_hasFDerivAt', 'x_hasFDerivAt_state']
+PASS: eigenvalue-c2d-y: failed 7/29 ['y_det_eq_prod_iff', 'y_diagonalizable_iff', 'y_diagonalization', 'y_eigenpairs', 'y_lambda_eq', 'y_mu_eq_lambda', 'y_roots']
+PASS: repeated-eigenvalue-c2d-x: failed 8/29 ['x_det_eq_prod_iff', 'x_diagonalizable_iff', 'x_diagonalization', 'x_eigenpairs', 'x_lambda_eq', 'x_mu_eq_lambda', 'x_repeated', 'x_roots']
+PASS: wavespeed-c2d-x: failed 1/29 ['x_mu_eq_lambda']
+PASS: jacobian-entry-c3d-z: failed 10/43 ['z_det', 'z_det_eq_prod_iff', 'z_diagonalizable_iff', 'z_diagonalization', 'z_eigen_core', 'z_eigenpairs', 'z_fderiv', 'z_hasFDerivAt', 'z_hasFDerivAt_state', 'z_roots']
+PASS: jacobian-entry-i2d-y: failed 9/22 ['y_det', 'y_det_shape', 'y_diagonalizable_iff', 'y_eigen', 'y_eigenpairs', 'y_fderiv', 'y_hasFDerivAt', 'y_hasFDerivAt_state', 'y_roots']
+PASS: eigenvalue-i3d-x: failed 8/36 ['x_det', 'x_det_shape', 'x_diagonalizable_iff', 'x_eigen', 'x_eigenpairs', 'x_mu_eq_lambda', 'x_repeated', 'x_roots']
+PASS: control accepted; every mutant rejected where required and accepted where independent
+== [C] coverage report
+PASS: report/coverage-001d.json reproduced byte for byte
+  original 001C obligations:
+    001C-OPEN-M1   isothermal_euler_1d      PROVED
+    001C-OPEN-M2   compressible_euler_2d    PROVED
+    001C-OPEN-M3   compressible_euler_3d    PROVED
+    001C-OPEN-M4   isothermal_euler_2d      PROVED
+    001C-OPEN-M5   isothermal_euler_3d      PROVED
+  property matrix (P1 derivative, P2 eigenvalues, P3 charpoly, P4 eigenbasis, P5 criterion, P6 separation, D defs):
+    compressible_euler_2d    x: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    compressible_euler_2d    y: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    compressible_euler_3d    x: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    compressible_euler_3d    y: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    compressible_euler_3d    z: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    isothermal_euler_2d      x: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    isothermal_euler_2d      y: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    isothermal_euler_3d      x: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    isothermal_euler_3d      y: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+    isothermal_euler_3d      z: P1=PASS P2=PASS P3=PASS P4=PASS P5=PASS D=PASS P6=PASS
+  totals: {"original_obligations": {"PROVED": 5, "REFUTED": 0, "OPEN": 0}, "additional_derivative_obligations": {"PROVED": 10}, "property_cells": {"PASS": 70, "FAIL": 0}, "refutations": {"PASS": 12}, "OPEN": 5, "mutations": {"PASS": 9, "FAIL": 0}}
+  OPEN:
+    OPEN-D1 (mathematical (additional)): necessity of rho != 0 for the derivative theorems (non-differentiability of the flux at rho = 0)
+    OPEN-D2 (mathematical (additional)): hyperbolicity in an arbitrary direction n: real diagonalizability of n_x A_x + n_y A_y (+ n_z A_z); only coordinate directions are covered
+    OPEN-D3 (by design): IEEE-754 / published C behaviour of Jacobians and speeds
+    OPEN-D4 (by design): physical validation (entropy condition, admissible physical regimes)
+    OPEN-D5 (process): independent VPS replay of 001D
+== ALL REQUIRED 001D CHECKS PASSED
+
+real	20m12.562s
+user	20m20.130s
+sys	8m1.814s
+rc=0
