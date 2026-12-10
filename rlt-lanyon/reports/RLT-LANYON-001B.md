@@ -1,217 +1,225 @@
-# RLT-LANYON-001B — Mechanical Source Correspondence
+# RLT-LANYON-001B — Independent Mechanical Source Correspondence
 
-**Status (2026-12-10):**
-- Mechanical correspondence: **PASS** for every expression claimed: 1,142 component comparisons across all six models, each passing the documented procedure below.
-- **OPEN (12):** the specification's state and parameter assumptions have no Lean counterpart in any model.
-- **FAIL:** 0.
-- Lean-kernel corroboration of Racket → Lean: **PASS**, 346/346 theorems.
-- Floating-point behaviour: reference ISO C builds reproduce the IR **bit for bit** on all tested inputs. IEEE-754 equivalence beyond tested inputs is **OPEN**, and builds that permit FMA contraction or `-ffast-math` change results.
-- Physical validation: outside scope.
-- Replays: working tree PASS. Fresh GitHub clone of `60d52f8` with an empty `.lake` (Mathlib re-fetched, six upstream modules rebuilt): **ALL 001B CHECKS PASSED**, exit 0, started 2026-12-10T10:21:29Z. Log: `correspondence/evidence/verify_001b-fresh-clone-60d52f8.log`. Independent VPS replay: pending.
-- Upstream: no issue or PR opened; issue #5 untouched.
+**Revision r2 (2026-12-10).** This revision supersedes r1 (`60d52f8`). It adds:
+- the five-class evidence taxonomy with PROVED;
+- a reusable systematic mutation engine with negative controls;
+- edge-case numerical semantics (overflow, underflow, NaN, ∞);
+- the eigenvalue correspondence;
+- per-expression coverage rows;
+- a fast default entry point, `rlt-lanyon/scripts/verify-001b.sh`.
 
 **Research responsibility:** Dan Hawkley (RLT FRO) directed the research. Claude (Anthropic, Opus 5.5) assisted with design and implementation of the checker, tests and this report. Disclosed per rlt-fro.now/attribution/.
-**Attribution:** stage-neutral. Statements concern the published files at the pinned commit. This project builds an independent checker; it makes no attempt to reconstruct Lanyon's unpublished compiler.
+**Attribution:** stage-neutral. Every statement concerns the published files at the pinned commit. This is an independent checker; it makes no attempt to reconstruct Lanyon's unpublished compiler.
 
-## 1. Pins
+## 1. Source identity
 
 | Item | Value |
 |---|---|
-| Upstream | lanyonai/CompressibleEuler @ `a736aa5f8b17efd225c4692404e2442361d06729`; 18 files hash-pinned in `correspondence/report/summary.json` |
-| Branch | thinkthoughts/CompressibleEuler `rlt-lanyon-001` (001A record at `baee4a8`, VPS-replayed code at `7fbadde`) |
-| Checker | `rlt-lanyon/correspondence/` (Python 3 standard library only; gcc for the C differential test) |
-| Lean kernel check | Lean `v4.32.0`, Mathlib `v4.32.0` (`81a5d257`), separate Lake package `correspondence/lean/` sharing the 001A Mathlib checkout |
-| Environment of this run | Python 3.13.18, gcc 13.3.0 (Ubuntu 24.04), x86_64 with FMA |
-
-001A is preserved. `verify_001b.sh` checks that the 001A Lean files, scripts, Lake files and evidence are byte-identical to `7fbadde`.
+| Upstream pin | lanyonai/CompressibleEuler @ `a736aa5f8b17efd225c4692404e2442361d06729`. Upstream `main` is still at this commit (checked 2026-12-10) |
+| Research branch | thinkthoughts/CompressibleEuler `rlt-lanyon-001`. Start of this revision: `ec3a67e`, clean working tree |
+| Upstream files | 18 files (6 models × .rkt/.lean/.c) byte-identical to the pin; SHA-256 recorded in `correspondence/report/summary.json` |
+| 001A | Lean files, scripts, Lake files and evidence byte-identical to `7fbadde` (VPS-replayed); checked by the verify script |
+| New work | All under `rlt-lanyon/`: `correspondence/` (checker, tests, Lean correspondence package, report), `scripts/verify-001b.sh`, this file |
+| Tooling | Python 3 standard library, gcc, git. Optional Lean stage: Lean/Mathlib v4.32.0 |
 
 ## 2. Method
 
-**Front ends.** Each representation is read by its own grammar into one expression IR:
-- **Racket:** a subset evaluator for exactly the forms the specifications use (`define`, `hash`, `list`, `let`, `quote`, quasiquote/unquote). Any other form is rejected. Evaluation yields the same s-expression values Racket computes.
-- **Lean 4:** structures, `noncomputable def` binders, `let v := X.f`, structure literals, and `+ - * /`, prefix `-`, `max`, `min`, `abs`, `Real.sqrt`, numerals, `(a / b : Real)`, and references to other definitions. Precedence follows Lean 4 core.
-- **C11:** `typedef struct` field order, `static inline` straight-line bodies (`double v = X->f;`, struct locals filled by calls, `out->a.b = e;`, `return e;`), `sqrt`, `fabs`, `fmax`, `fmin`, and ISO precedence.
+**IR and front ends.** Each representation is parsed by its own grammar into one expression IR (`rltcorr/ir.py`):
+- Racket: a subset evaluator for exactly the forms the specifications use. Unsupported forms are rejected.
+- Lean 4: definitions, `let`, structure literals, arithmetic, `max`/`min`/`abs`/`Real.sqrt`, and references.
+- C11: straight-line kernels, `sqrt`/`fabs`/`fmax`/`fmin`, and calls that fill struct locals.
 
-**Normalization rules** (recorded per comparison in the JSON):
+**Normalization rules.** Every rule is recorded per comparison and covered by a test:
 
-| Rule | Content |
-|---|---|
-| N0 | Parse each language by its own grammar and precedence |
-| N1 | Binding resolution. Every identifier resolves through its binding chain to (group, side, field) and is checked against the declared structures. Racket `let`/unquote and Lean/C references to other kernels are inlined by substitution |
-| N2 | Literals compared by exact rational value; Lean `(a / b : Real)` with integer a, b read as a/b. Each literal-class change is listed |
-| N3 | Operator vocabulary mapping (`sqrt`/`Real.sqrt`/`sqrt`, `abs`/`abs`/`fabs`, `max`/`max`/`fmax`, …). The mapping is by name; numeric semantics are analysed separately (§5) |
-| N4 | Racket n-ary arithmetic folded left into binary nodes. Fires on 48 Racket components (96 comparisons), e.g. the three-term kinetic-energy sums in 3D. The left fold reproduces the left-associative grouping Lean and C use, so these still compare structurally |
+| Rule | Transformation | Test |
+|---|---|---|
+| N0 | Language-specific parsing: Lean prefix `-` binds tighter than `*` `/`, which bind tighter than `+` `-`; C ISO precedence; left associativity | `test_lean_precedence`, `test_c_left_assoc` |
+| N1 | Binding resolution and expansion of named intermediates. Each identifier resolves through its binding chain to (state / parameter / coordinate, side, field), checked against the declared structures. Racket `let`/unquote and Lean/C kernel references are inlined | `test_racket_nary_and_unquote`, UNBOUND mutants, historical `e814887` defect |
+| N2 | Numeric literals compared by exact rational value; Lean `(a / b : Real)` read as a/b. Each literal-class change is listed | `test_lean_ratio_literal`, `test_literal_normalization_recorded`, numeric-syntax controls |
+| N3 | Operator-name mapping (`Real.sqrt`/`sqrt`, `abs`/`fabs`, `max`/`fmax`, …). Numeric semantics are reported separately | function-swap mutants |
+| N4 | Racket n-ary arithmetic folded left; fires on 48 Racket components | `test_racket_nary_and_unquote` |
 
-**Excluded:** commutativity, associativity, distributivity, constant folding beyond N2, and any algebraic simplification.
+**Excluded:** commutativity, associativity, distributivity, constant folding beyond N2, and all algebraic simplification.
 
-**Classes.**
-- **EXACT** (identical IR after N0, N1, N3 and, where it fires, N4; literal classes included) → PASS.
-- **NORMALIZED** (identical after N2) → PASS.
-- **EQUIV_CANDIDATE** (structurally different, agreeing on a bounded seeded probe of 64 points including zero and negative values) → OPEN, proof required.
-- **MISMATCH** or **UNBOUND** → FAIL.
-- **MISSING** → OPEN.
+**Evidence classes.**
+- **EXACT:** identical IR after N0, N1, N3 (and N4 where it fires), literal classes included. Status PASS.
+- **NORMALIZED:** identical after N2 as well. Status PASS.
+- **PROVED:** a relation established by named, kernel-checked Lean theorems from a fixed registry. Status PASS.
+- **MISMATCH:** mechanically demonstrated disagreement. Status FAIL. Two reasons:
+  - STRUCTURAL: the IRs differ and a probe point separates them by value or by domain of definition.
+  - UNBOUND_IDENTIFIER: an identifier fails binding resolution.
+- **OPEN:** status OPEN. Reasons:
+  - UNPROVED_EQUIVALENCE
+  - PROBE_INCONCLUSIVE
+  - MISSING_COUNTERPART
+  - UNSUPPORTED_SYNTAX (a front-end rejection, never a mismatch)
+  - UNMATCHED (one-sided object)
+  - NO_FORMAL_PROOF
 
-**Pairing.** A declared table selects which kernels to compare: Racket key ↔ Lean `{d}…Exprs` ↔ C `{model}_{scheme}_{d}_…`. Components are paired by declared position (Racket list order ↔ Lean structure field order ↔ C struct field order). Field names are recorded for information only. A wrong pairing would surface as MISMATCH, and agreement is decided only by expression content.
+**The probe.** It is a deterministic, bounded search for a separating point, not a decision procedure: up to 64 signed points, then 64 physically shaped points, in exact rationals. It can demonstrate a MISMATCH. It never establishes PASS.
 
-**Assumption A1.** The Racket DSL's `_L`/`_R` suffixes denote the left and right neighbour states. Lean and C bind sides by parameter position. All 1,142 comparisons agree under that reading, which corroborates A1, though the unpublished DSL's semantics remain unconfirmed.
+**Pairing.** A declared table pairs kernels across representations. Components are paired by declared position, and field names are recorded only. A pairing error would surface as MISMATCH.
 
-## 3. Results: `compressible_euler_1d`
+**A1.** The Racket `_L`/`_R` suffixes denote neighbour states. All 1,234 PASS comparisons agree with the positional sides in Lean and C, but the DSL's semantics are unpublished.
 
-| Object | Racket → Lean | Racket → C | Lean → C |
-|---|---|---|---|
-| State variables (ρ, m, E) | PASS (order and names) | PASS | PASS |
-| Parameter γ; coordinate x | PASS | PASS | PASS |
-| Pressure `p`, `p_L`, `p_R` (named in Racket only) | Present in all 20 Lean counterparts that use it | Present in all 20 C counterparts | — |
-| Flux, 3 components | 1 EXACT, 2 NORMALIZED (`1.0`→`1`, `0.5`→`1/2`) | 3 EXACT | 1 EXACT, 2 NORMALIZED |
-| Wave speeds, 3 | 1 EXACT, 2 NORMALIZED | 3 EXACT | 1 EXACT, 2 NORMALIZED |
-| Diffusive flux, 3 | 3 EXACT | 3 EXACT | 3 EXACT |
-| Lax–Friedrichs waves (2×3), speeds (2) | 8 NORMALIZED | 8 EXACT | 8 NORMALIZED |
-| Minmod reconstruction, left and right (6) | 6 NORMALIZED | 6 EXACT | 6 NORMALIZED |
-| Fluctuations, left and right (6; Lean/C only, references inlined) | — | — | 6 NORMALIZED |
-| State validity `ρ > 0 ∧ E > 0` | **OPEN** (no Lean counterpart) | EXACT vs `compressible_euler_1d_state_valid` | — |
-| Parameter validity `γ > 1` | **OPEN** | EXACT vs `…_parameters_valid` | — |
+## 3. Results by evidence class
 
-Racket → C is EXACT everywhere: the published C spells the specification's flonum literals (`0.5`, `1.0`, `0.0`) verbatim. Every Racket → Lean and Lean → C difference is a literal-class change resolved by N2.
+| Class | Racket→Lean | Racket→C | Lean→C | Lean-internal | One-sided | Total |
+|---|---|---|---|---|---|---|
+| EXACT | 160 | 358 | 160 | — | — | 678 |
+| NORMALIZED | 232 | 0 | 324 | — | — | 556 |
+| PROVED | — | — | — | 2 | — | 2 |
+| MISMATCH | 0 | 0 | 0 | 0 | — | **0** |
+| OPEN | 12 MISSING_COUNTERPART | 0 | 0 | 22 NO_FORMAL_PROOF | 48 Lean-only + 138 C-only UNMATCHED | 220 |
 
-## 4. Coverage, all six models
+Declarations (state, parameters and coordinates, each name and order) are EXACT in all three representations for all six models (18/18). The Racket-named pressure templates appear inside every Lean and C counterpart that uses them (9/9, compressible models).
 
-R-L = Racket→Lean, R-C = Racket→C, L-C = Lean→C; counts are PASS components.
+**Expressions compared.** There are 496 published expression positions:
+- 346 are present in all three representations, and every one is EXACT or NORMALIZED in all three pairs.
+- 46 are Lean eigenvalue expressions, matched to the specified wave speeds (R-L) and the C wave speeds (L-C).
+- 92 are Lax–Friedrichs fluctuations, which have no specification counterpart (L-C).
+- 12 are validity conditions: R-C EXACT, R-L OPEN.
+
+So 484 of the 496 positions pass in every pair available to them.
+
+## 4. Coverage across the six models
+
+E EXACT, N NORMALIZED, P PROVED, O OPEN; R-L/R-C/L-C pair tags; K Lean-internal. The full matrix is `correspondence/report/coverage.md`, and every row is in `expressions.csv` (1,456 rows).
 
 | Item | comp. 1D | iso. 1D | comp. 2D | iso. 2D | comp. 3D | iso. 3D |
 |---|---|---|---|---|---|---|
-| Declarations (state, parameters, coordinates) | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
-| Flux | 3 · 3 · 3 | 2 · 2 · 2 | 8 · 8 · 8 | 6 · 6 · 6 | 15 · 15 · 15 | 12 · 12 · 12 |
-| Wave speeds | 3 · 3 · 3 | 2 · 2 · 2 | 8 · 8 · 8 | 6 · 6 · 6 | 15 · 15 · 15 | 12 · 12 · 12 |
-| Diffusive flux | 3 · 3 · 3 | 2 · 2 · 2 | 8 · 8 · 8 | 6 · 6 · 6 | 15 · 15 · 15 | 12 · 12 · 12 |
-| Waves | 6 · 6 · 6 | 4 · 4 · 4 | 16 · 16 · 16 | 12 · 12 · 12 | 30 · 30 · 30 | 24 · 24 · 24 |
-| Speeds | 2 · 2 · 2 | 2 · 2 · 2 | 4 · 4 · 4 | 4 · 4 · 4 | 6 · 6 · 6 | 6 · 6 · 6 |
-| Reconstruction, left + right | 6 · 6 · 6 | 4 · 4 · 4 | 16 · 16 · 16 | 12 · 12 · 12 | 30 · 30 · 30 | 24 · 24 · 24 |
-| Fluctuations, left + right (L-C) | 6 | 4 | 16 | 12 | 30 | 24 |
-| State / parameter validity | R-C 2; R-L 2 OPEN | same | same | same | same | same |
-| Named pressure | 3/3 | n/a | 3/3 | n/a | 3/3 | n/a |
-| **Total** (R-L · R-C · L-C) | 23 · 25 · 29 | 16 · 18 · 20 | 60 · 62 · 76 | 46 · 48 · 58 | 111 · 113 · 141 | 90 · 92 · 114 |
+| Declarations | E3 | E3 | E3 | E3 | E3 | E3 |
+| Flux · wave speed · diffusive flux (each: R-L, R-C, L-C) | 3 · 3 · 3 | 2 · 2 · 2 | 8 · 8 · 8 | 6 · 6 · 6 | 15 · 15 · 15 | 12 · 12 · 12 |
+| Eigenvalues = wave speeds (R-L, L-C) | 3 | 2 | 8 | 6 | 15 | 12 |
+| Waves, speeds, reconstructions | 14 | 10 | 36 | 28 | 66 | 54 |
+| Fluctuations (L-C) | 6 | 4 | 16 | 12 | 30 | 24 |
+| Validity conditions | R-C E2, R-L O2 | R-C E2, R-L O2 | R-C E2, R-L O2 | R-C E2, R-L O2 | R-C E2, R-L O2 | R-C E2, R-L O2 |
+| Jacobian = DF; eigenvalues = roots of char. poly. | **P1 · P1** | O1 · O1 | O2 · O2 | O2 · O2 | O3 · O3 | O3 · O3 |
+| Lean-only (jumps, sums) | O4 | O4 | O8 | O8 | O12 | O12 |
+| C-only (runtime self-checks) | O16 | O16 | O23 | O23 | O30 | O30 |
+| **Model status** | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL |
 
-Totals: **1,142 PASS** (R-L 346: 126 EXACT, 220 NORMALIZED; R-C 358: all EXACT; L-C 438: 126 EXACT, 312 NORMALIZED). **12 OPEN. 0 FAIL.** The IR of the PASS comparisons totals 83,982 nodes. One unmodified checker covers all six models; no per-model code exists. The full matrix is in `correspondence/report/coverage.md`.
+No model is counted as verified: each carries OPEN items. One unmodified checker covers all six; there is no model-specific code.
 
-**Unmatched, recorded (excluded from PASS):**
-- **Lean-only definitions:** flux Jacobians and eigenvalues per direction (related to the flux by 001A's kernel theorems for the 1D compressible model only); `StateJump`, `WaveSum`, `FluxJump`, `FluctuationSum`; and aggregator definitions that only bundle references.
-- **C-only functions:** the `*_consistent` and `*_valid` self-check predicates (absolute tolerance `1.0e-8`), `create_*` tables, and `main`. That is 17, 24 and 31 functions for 1D, 2D and 3D respectively.
+## 5. Evidence by dimension
 
-**Lean-kernel corroboration.** `gen_lean_check.py` renders each Racket-derived component as a Lean term over the upstream binders and states `(UpstreamDef binders).field = <term>`. The Lean kernel then checks it, independently of the checker's own Lean parser.
+**K: kernel-checked.**
+- **392 Lean theorems** (`correspondence/lean/Corr_*.lean`) state each Racket-derived component, rendered as a Lean term, equal to the upstream Lean definition. 254 close by `rfl`; 138 close by unfolding plus `(0.0 : ℝ) = 0` only. All use standard axioms only. They kernel-check every Racket→Lean PASS, including the 46 spec-wave-speed = Lean-eigenvalue rows.
+- **2 PROVED relations** (001A, `compressible_euler_1d`): `hasFDerivAt_fluxMap`/`fderiv_fluxMap` (Jacobian = derivative of flux) and `charEq_iff`/`lambda_strictMono`/`diagonalization` (eigenvalues are the strictly ordered real roots, with a real eigenbasis, for ρ > 0, p > 0, γ > 1).
+- The same two relations are OPEN for the other five models (22 items).
 
-| | comp. 1D | iso. 1D | comp. 2D | iso. 2D | comp. 3D | iso. 3D | Total |
-|---|---|---|---|---|---|---|---|
-| Theorems | 23 | 16 | 60 | 46 | 111 | 90 | **346** |
-| K1 `rfl` (definitional) | 14 | 10 | 36 | 28 | 66 | 54 | 208 |
-| K2 unfold + `(0.0 : ℝ) = 0` only | 9 | 6 | 24 | 18 | 45 | 36 | 138 |
+**S: source correspondence.**
+- Racket→C: EXACT everywhere (358/358), literal spelling included.
+- Racket→Lean: PASS for every expression (392), with literal normalization only.
+- Lean→C: PASS for all 484 kernel components.
+- Validity conditions: identical in Racket and C, absent from Lean definitions and theorem hypotheses (12 OPEN).
+- One-sided objects are recorded as OPEN: Lean jump/sum definitions used by upstream theorems (48), and C runtime self-check predicates with absolute tolerance `1.0e-8` (138).
+- The aggregator definitions, the `create_*` tables and the empty `main` are listed as excluded, with reasons.
 
-K2 occurs exactly where the upstream Lean spells zero as `0.0`, in the diffusive fluxes and the minmod `max 0.0`/`min 0.0`. Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+**I: implementation and floating point.** Symbolic agreement is kept separate from IEEE-754 behaviour. These are evaluations of the IR under each language's semantics; the C column is confirmed bit for bit against the compiled C:
 
-## 5. Semantic boundary
+| Case (x-direction, compressible 1D) | Lean ℝ | C binary64 | Racket flonum | `state_valid` |
+|---|---|---|---|---|
+| Negative pressure ρ=1, m=2, E=1, γ=7/5 (001A) | λ = 2, 2, 2 | λ₁, λ₃ = NaN | complex | true |
+| Zero density | flux_mom = 0.4 (x/0 = 0) | NaN | NaN | false |
+| **Overflow at an admissible state**: ρ=1, m=1.4·10¹⁵⁴, E=1.7·10³⁰⁸ (p > 0 over ℝ) | λ₁,₃ ≈ 7.65·10¹⁵³, 2.03·10¹⁵⁴ | **λ₁, λ₃ = NaN**; `mom*mom` overflows | complex | **true** |
+| Underflow: ρ=10³⁰⁰, m=10⁻²⁰⁰ | u = 10⁻⁵⁰⁰ | u = 0.0 | 0.0 | true |
+| Literal γ = 1.4 | γ − 1 = 2/5 exactly | 0.39999999999999997 | same as C | — |
+| NaN energy | not representable | NaN | NaN | false |
+| Infinite momentum | not representable | λ₁, λ₃ = NaN | complex | **true** |
 
-**Racket → Lean.** Every specified expression corresponds to the Lean definitions mechanically and in the Lean kernel. The Lean theorem hypotheses are a different matter:
-- The only hypotheses in any upstream theorem are `Speed1Nondegenerate`/`Speed2Nondegenerate` on `FluxConservative` (one per direction).
-- The specification's `state-assumptions` and `parameters-assumptions` appear in no Lean definition or hypothesis (OPEN, 12 items).
-- The specification's numeric values are flonums. Lean reads them as exact reals.
+Further results:
+- **Real.sqrt vs sqrt.** Lean's `Real.sqrt` returns 0 on negatives, C returns NaN, and Racket returns a complex number. Lean's `x / 0 = 0`; C gives ±∞ or NaN. C `fmax`/`fmin` drop NaN operands, while Racket `max`/`min` propagate them.
+- **Evaluation order and parenthesization.** The IR trees fix both. The compiled C reproduces them bit for bit under the reference builds (`-std=c11 -O0/-O2 -ffp-contract=off`): 182,700 values per build, 0 differences. The inputs include the six edge cases for every model.
+- **Build dependence.** Builds that permit contraction differ on this FMA host: GNU mode with `-march=native` changes 3,439 values, and `-ffast-math` changes 36,087. The repository records no build flags.
+- **Validity predicates.** These check ρ > 0 and E > 0 (or v_t > 0) only. They accept negative pressure, infinite momentum, and the admissible overflow state whose C wave speeds are NaN.
 
-**Racket → C.** Every published C kernel implements the specified expression tree exactly, literal spelling included, and the C validity predicates implement the specified assumptions exactly. Both sides compute in binary64, with two divergences:
-- Racket `(sqrt x)` of a negative flonum returns a complex number, where C returns NaN.
-- Racket `max`/`min` propagate NaN, where C `fmax`/`fmin` return the other operand.
+**N: numerical testing.** The C differential test (400 seeded inputs per kernel plus edge cases) and the probe are testing evidence only. They are never counted as proof.
 
-**Lean → C.** All 438 kernel components are symbolically identical after N2. Their numeric meaning differs at these hazards, present in the PASS components:
+**P: physical correspondence.** Outside scope. Reading p > 0 as physical admissibility is cited gas dynamics. Nothing in 001B validates a simulation.
 
-| Hazard | Where | Lean (ℝ) | C (IEEE-754 binary64) |
-|---|---|---|---|
-| Division by zero | 288 components divide: by ρ, ρ_L, ρ_R, and in the LF waves by max\|λ\| over both states (zero at a resting state with zero sound speed) | x / 0 = 0 | ±∞ or NaN |
-| Square root of a negative | sound-speed radicand γp/ρ (128 components; compressible models) | `Real.sqrt` = 0 | NaN |
-| Pressure positivity | not a condition anywhere; `state_valid` accepts p < 0 | expressions stay finite and real | NaN propagates |
-| `max`/`min` with NaN | 300 components | total order on ℝ | `fmax`/`fmin` drop NaN operands, so NaN can silently disappear from LF speeds |
-| Literals | `0.5`, `1.0`, `0.0`: exactly representable in binary64 | exact rationals | exact |
-| Evaluation order | IR trees fix parenthesization | — | identical under ISO C without contraction; GNU-mode builds with FMA contract `a*b ± c` |
-| Runtime validity | absent | — | `state_valid`, `parameters_valid` evaluated by the caller (no caller in the repository) |
+## 6. Adversarial testing
 
-**Negative-pressure witness** (001A: ρ = 1, m = 2, E = 1, γ = 7/5; C and Racket use the binary64 nearest 1.4):
+**Systematic mutation engine** (`rltcorr/mutate.py`):
+- Deterministic sites (seed 20261210, 2 per category per file) inside the compared kernels of all six models, applied to temporary copies.
+- Categories: arithmetic operator, sign reversal, function swap, literal value, identifier substitution, comparator `>`→`>=`, removal of a validity assumption, and swapped declaration order of two state variables.
 
-| | Lean ℝ (Lean IR) | C IEEE (C IR, and compiled C) | Racket flonum (Racket IR) |
-|---|---|---|---|
-| λ₁ | 2 | NaN | complex |
-| λ₂ | 2 | 2.0 | 2.0 |
-| λ₃ | 2 | NaN | complex |
-| Validity predicate | no Lean counterpart | `state_valid` = true | assumptions hold |
-
-**C differential test.** The parsed C IR, evaluated under C semantics, was compared with the compiled published C on 400 seeded inputs per kernel plus the witness. Inputs include ρ = 0, ρ < 0 and negative-pressure states.
-- **Reference builds** (`-std=c11 -O0 -ffp-contract=off` and `-std=c11 -O2 -ffp-contract=off`): 180,450 values per build, **0 differences** in each. These count toward PASS/FAIL.
-- **Informational builds** on this host (FMA present, gcc 13.3):
-
-| Build | Values differing from the IR evaluation (of 180,450) |
+| Outcome | Count |
 |---|---|
-| `-std=c11 -O2 -march=native` | 0 (ISO mode disables contraction) |
-| `-std=gnu11 -O2` | 0 (baseline x86-64 has no FMA) |
-| `-std=gnu11 -O2 -march=native` | 3,561 (FMA contraction) |
-| `-std=gnu11 -O3 -march=native -ffast-math` | 36,297 |
+| Defect mutants | 222 (Racket 75, Lean 66, C 81) |
+| DETECTED (≥ 1 MISMATCH) | **219** |
+| EQUIVALENT_MUTANT (OPEN, registered with justification) | 3 |
+| SURVIVED (false negative) | 0 |
+| PARSE_FAILURE (never counted as detection) | 0 |
+| Negative controls PRESERVED (whitespace; `5e-1`, `1.`, `(0.5 : Real)` spellings) | 36/36 |
 
-So the published C computes the published expression tree only under builds that forbid contraction. That constraint is recorded nowhere in the repository. Test agreement shows nothing about IEEE-754 equivalence beyond the tested inputs.
+By category, DETECTED: arithmetic 35 (+1 equivalent), sign reversal 36, function 36, identifier 36, literal 34 (+2 equivalent), comparator 24, assumption removal 6, state order 12.
 
-## 6. Tests
+**The three equivalent mutants** are in isothermal 1D/3D C fluctuations:
+- Flipping the sign of `wave₂·fmin(speed₂, 0.0)` changes nothing, because `speed₂ = max|λ| ≥ 0` makes the term identically 0.
+- Changing `0.0` to `1.0` in `fmin(speed₁, 0.0)` changes nothing, because `speed₁ = −max|λ| ≤ 0`.
 
-`python3 -I -m unittest discover -s tests` runs 17 tests, all passing:
-- **Parser tests:** Lean and C precedence and associativity; Lean ratio literals; Racket n-ary folding and unquote; rejection of unsupported Racket forms.
-- **Regression:** baseline counts, validity OPEN, N2 recording, inlined pressure.
-- **Negative-pressure witness:** under all three semantics.
-- **Historical defect:** commit `e814887`, where `isothermal_euler_3d` used `mom_L` for `momz_L` consistently in all three files, is rejected as **UNBOUND**. A defect replicated identically across the three representations is caught by binding resolution, not by cross-comparison.
-- **Upstream hashes:** identical before and after the suite.
+OPEN is the correct verdict for them.
 
-Mutations are applied to copies in temporary directories:
+**What the engine exposed during development:** 8 OPEN_ONLY outcomes. Five were probe-coverage gaps inside `max|λ|`: sound speeds undefined at signed samples, or the mutated term not attaining the maximum. Adding domain-of-definition separation and a physically shaped sampling phase turned all five into DETECTED. The other three are the equivalent mutants above.
 
-| Mutation (file) | Expected | Observed |
-|---|---|---|
-| `0.5` → `0.25` in flux (C) | FAIL MISMATCH | ✓ |
-| `fmax` → `fmin` in LF wave (C) | FAIL MISMATCH | ✓ |
-| `energy > 0.0` → `>=` in `state_valid` (C) | FAIL MISMATCH | ✓ |
-| `mom_R - mom_L` → `mom_L - mom_R` (C) | FAIL MISMATCH | ✓ |
-| `double mom = U->mom` → `U->energy` (C) | FAIL MISMATCH | ✓ |
-| `U->mom` → `U->momentum` (C) | FAIL UNBOUND | ✓ |
-| `(m·m)/ρ` → `m·(m/ρ)` (C; equal over ℝ) | OPEN EQUIV_CANDIDATE | ✓ |
-| `γ·p` → `p·γ` in sound speed (C; equal over ℝ) | OPEN EQUIV_CANDIDATE | ✓ |
-| `1.0` → `1` (C; semantics-preserving) | PASS NORMALIZED | ✓ |
-| `(1 / 2 : Real)` → `(1 / 3 : Real)` (Lean) | FAIL MISMATCH | ✓ |
-| `Real.sqrt` → `abs` (Lean) | FAIL MISMATCH | ✓ |
-| `let mom := U.mom` → `U.rho` (Lean) | FAIL MISMATCH | ✓ |
-| `let mom := U.mom` → `U.momx` (Lean) | FAIL UNBOUND | ✓ |
-| `(- gas_gamma 1.0)` → `2.0` in `p` (Racket) | FAIL MISMATCH | ✓ |
-| Added `(> mom 0.0)` assumption (Racket) | FAIL MISMATCH | ✓ |
-| `rho` → `rho_L` in a wave speed (Racket) | FAIL MISMATCH | ✓ |
-| Swapped state struct field order (C) | declaration FAIL | ✓ |
-| Renamed output field (C) | parse error (counts as FAIL); components MISSING | ✓ |
+**Targeted unit tests:** 18, all passing. They cover 16 hand-written mutations, a parse-failure test asserting that a front-end rejection yields OPEN:UNSUPPORTED_SYNTAX (not MISMATCH), negative controls, the negative-pressure witness, and the historical `e814887` defect. That defect is rejected as MISMATCH:UNBOUND_IDENTIFIER even though it was identical in all three files.
 
-During development the probe first sampled only positive values. It then classified the `>=` and added-assumption mutants as OPEN rather than FAIL. Adding zero and negative values made them FAIL, and the test suite now pins that behaviour.
+## 7. Research conclusions
 
-## 7. Limitations
+1. **Which expressions correspond mechanically across Racket, Lean and C?** State, parameter and coordinate declarations. Every flux, wave speed and diffusive flux. Every Lax–Friedrichs wave and speed, and every minmod reconstruction: 346 positions, three ways, in all six models. The Lean eigenvalue expressions equal the specified wave speeds (46). The Lean and C fluctuations agree (92). The specified validity conditions equal the C validity predicates (12).
+2. **What is established by Lean proofs, and what only by normalization?**
+   - By Lean proof: all 392 Racket→Lean correspondences (kernel-checked equalities). For compressible 1D only, the Jacobian is the derivative of the flux and the eigenvalues are the ordered characteristic speeds with a real eigenbasis (001A).
+   - By normalization only: Racket→C (358) and Lean→C (484).
+3. **Which remain unmatched or unsupported?** Nothing is unsupported: zero syntax rejections on the published files. Unmatched:
+   - the validity conditions in Lean (12);
+   - Jacobian and eigenvalue relations outside compressible 1D (22);
+   - Lean jump/sum definitions (48);
+   - C runtime self-checks (138).
+4. **Is the negative-pressure discrepancy a source mismatch, a semantic mismatch, or both?** Both, and neither is an expression mismatch.
+   - **Source gap:** the admissibility conditions exist in Racket and C but have no Lean counterpart (MISSING_COUNTERPART), and all three representations omit p > 0.
+   - **Semantic mismatch:** at that state the identical expressions evaluate to 2 (Lean ℝ), NaN (C) and a complex number (Racket).
+   - 001B adds a third face: in C, an admissible state with p > 0 can still yield NaN wave speeds through intermediate overflow.
+5. **How reliably does the checker detect controlled defects?** All 219 non-equivalent defect mutants are detected, with 0 survivors, 0 parse failures and 36/36 controls preserved, plus 16/16 targeted mutations and the real historical defect. The rate is measured on this mutation sample; it is not a guarantee.
+6. **Does the checker generalize across the six model triples?** Yes. One unmodified checker parses every kernel of all six triples, with zero unsupported syntax, and covers each model at the same granularity.
+7. **What is the strongest defensible statement?** At commit `a736aa5`, every mathematical expression that the published Racket specification shares with the published Lean definitions and C kernels is identical across the three representations. The match is exact or differs only in literal spelling, in all six models. The Lean kernel confirms each Racket↔Lean equality. The compiled C evaluates exactly these expression trees under ISO C without contraction on all tested inputs. The correspondence is symbolic. The Lean theorems omit the specified validity conditions. The C numeric behaviour diverges from the real-valued Lean semantics at zero density, negative pressure, overflow and non-finite inputs, and it depends on build flags.
 
-- **What PASS means.** PASS is symbolic identity under rules N0–N4. It establishes neither IEEE-754 equivalence nor physical validity.
-- **Parser scope.** The three front ends cover exactly the constructs the published files use. Anything else raises an error, which is recorded and never silently passed.
-- **Lean kernel check scope.** The 346 Lean theorems cover Racket → Lean. Lean → C and Racket → C rest on the Python checker plus the C differential test.
-- **Lean-only definitions.** Jacobians and eigenvalues are outside mechanical correspondence. 001A relates them to the flux for `compressible_euler_1d` only.
-- **Racket semantics** are emulated; no Racket interpreter ran. The specification's evaluator is exercised by reproducing its values, and A1 is an interpretation.
-- **Probe.** The probe separates candidates from mismatches; it never establishes equivalence.
-- **C self-checks.** The C self-check predicates and their tolerance remain unmatched.
+## 8. Discovered correspondence defects and boundaries
 
-## 8. Recommendation: next narrowly scoped contribution
+- **Correspondence defects in the published expressions:** none (0 MISMATCH).
+- **Missing correspondence:** the specified validity conditions are absent from Lean in all six models.
+- **Implementation findings (I):**
+  - overflow-induced NaN wave speeds at an admissible state;
+  - validity predicates that accept p < 0 and non-finite momentum;
+  - build-flag-dependent results.
+- **Boundaries:**
+  - PASS is symbolic identity under N0–N4.
+  - The probe is bounded.
+  - A1 is an interpretation.
+  - Racket semantics are emulated.
+  - The C differential test is testing, not proof.
+  - Lean→C has no kernel proof.
+  - Physical validation lies outside scope.
 
-**One upstream PR to pin reproducible builds**, after operator review and VPS replay of 001B:
-1. Add `lean-toolchain` + `lakefile.toml` (Lean/Mathlib v4.32.0, verified for all six proof files).
-2. Add one README line stating that the C kernels are meant to be compiled without floating-point contraction (`-std=c11` or `-ffp-contract=off`), citing the 3,561 / 36,297 differing values above as the reason.
+## 9. Recommended next contribution
 
-This addition changes no generated file, carries no claim about the generator, and makes the published Lean and C reproducible as published.
+**RLT-LANYON-001C: Lean hypotheses for the specified validity conditions.** Generate (mechanically, from the specification's `state-assumptions`/`parameters-assumptions`) a Lean `Valid P U` predicate checked against the Racket IR by the existing checker. Then prove, for compressible 1D, the strongest statements that hold under it. This includes the formal counterpart of the gap: `Valid P U` together with `p ≤ 0` is satisfiable, and `Valid P U ∧ 0 < p` implies 001A's `Admissible`. This closes the only Racket→Lean OPEN class with checked evidence instead of a report.
 
-The correspondence checker itself could later be offered as a CI check. Hypotheses for the validity conditions are already covered by issue #5.
+The upstream build-pin PR proposed in r1 remains a candidate for after VPS replay. No issue or PR is opened here.
 
-## 9. Reproduction
+## 10. Reproduction and independent VPS replay
 
 ```
 git clone https://github.com/thinkthoughts/CompressibleEuler && cd CompressibleEuler
-git checkout rlt-lanyon-001
-bash rlt-lanyon/correspondence/verify_001b.sh
+git checkout rlt-lanyon-001        # or the exact commit reported for this revision
+bash rlt-lanyon/scripts/verify-001b.sh          # S, T, I, N stages; needs python3, gcc, git (~2 min)
+bash rlt-lanyon/scripts/verify-001b.sh --lean   # adds K: 392 Lean theorems (needs elan; first run builds
+                                                # the six upstream modules, ~20 min on 2 cores)
 ```
 
-The script runs all checks in §1–§6 and prints PASS per stage. Its determinism stage regenerates the reports and requires byte identity with `correspondence/report/`. Host-dependent C builds are printed for information only. The Python-only checks take about a minute; the Lean stage needs the six upstream modules built, about 20 minutes on 2 cores on first run.
+Recommended VPS procedure:
+1. Fresh clone; record `git rev-parse HEAD`.
+2. Run the default mode and keep the full log.
+3. Confirm the final line `== ALL REQUIRED 001B CHECKS PASSED`, `RESULT: PASS`, the five `required:` entries, and `PASS: report/ reproduced byte for byte`.
+4. If resources allow, run `--lean`, keeping the per-model theorem counts (26, 18, 68, 52, 126, 102).
+5. Record the informational host-dependent line (CPU FMA, gcc version). It may differ from this report without affecting PASS.

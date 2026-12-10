@@ -92,12 +92,14 @@ class Baseline(unittest.TestCase):
         self.assertEqual(self.rep['errors'], [])
 
     def test_counts(self):
-        s = self.rep['summary']
-        self.assertEqual((s['racket->lean:PASS'], s['racket->c:PASS'], s['lean->c:PASS'], s['racket->lean:OPEN']), (23, 25, 29, 2))
+        s = self.rep['summary']['by_class']
+        self.assertEqual((s.get('EXACT'), s.get('NORMALIZED'), s.get('MISMATCH', 0)), (37, 46, 0))
+        self.assertEqual(self.rep['model_status'], 'PARTIAL')
 
     def test_validity_open_in_lean(self):
         for key in ('state-assumptions', 'parameters-assumptions'):
-            self.assertEqual(find(self.rep, key, 'racket->lean')[0]['status'], 'OPEN')
+            r = find(self.rep, key, 'racket->lean')[0]
+            self.assertEqual((r['class'], r['reason']), ('OPEN', 'MISSING_COUNTERPART'))
             self.assertEqual(find(self.rep, key, 'racket->c')[0]['class'], 'EXACT')
 
     def test_literal_normalization_recorded(self):
@@ -130,22 +132,22 @@ class NegativePressureWitness(unittest.TestCase):
 
 # (file, anchor, replacement, occurrence, item, pair, component, expected status, expected class)
 MUTATIONS = [
-    ('c', '(energy - (0.5 * ((mom * mom) / rho)))', '(energy - (0.25 * ((mom * mom) / rho)))', 1, 'flux[x]', 'lean->c', [1], 'FAIL', 'MISMATCH'),
-    ('c', 'fmax(fmax(', 'fmin(fmax(', 1, 'waves[x]', 'racket->c', [0, 0], 'FAIL', 'MISMATCH'),
-    ('c', 'return (rho > 0.0 && energy > 0.0);', 'return (rho > 0.0 && energy >= 0.0);', 1, 'state-assumptions', 'racket->c', [], 'FAIL', 'MISMATCH'),
-    ('c', '((rho_R - rho_L) - ((mom_R - mom_L)', '((rho_R - rho_L) - ((mom_L - mom_R)', 1, 'waves[x]', 'lean->c', [0, 0], 'FAIL', 'MISMATCH'),
-    ('c', 'double mom = U->mom;', 'double mom = U->energy;', 2, 'flux[x]', 'racket->c', [0], 'FAIL', 'MISMATCH'),
-    ('c', 'double mom = U->mom;', 'double mom = U->momentum;', 2, 'flux[x]', 'racket->c', [0], 'FAIL', 'UNBOUND'),
-    ('c', '(((mom * mom) / rho) + ((gas_gamma - 1.0)', '((mom * (mom / rho)) + ((gas_gamma - 1.0)', 1, 'flux[x]', 'racket->c', [1], 'OPEN', 'EQUIV_CANDIDATE'),
-    ('c', '((gas_gamma * ((gas_gamma - 1.0) * (energy - (0.5 * ((mom * mom) / rho))))) /\n    rho)', '((((gas_gamma - 1.0) * (energy - (0.5 * ((mom * mom) / rho)))) * gas_gamma) /\n    rho)', 1, 'wavespeed[x]', 'lean->c', [0], 'OPEN', 'EQUIV_CANDIDATE'),
+    ('c', '(energy - (0.5 * ((mom * mom) / rho)))', '(energy - (0.25 * ((mom * mom) / rho)))', 1, 'flux[x]', 'lean->c', [1], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('c', 'fmax(fmax(', 'fmin(fmax(', 1, 'waves[x]', 'racket->c', [0, 0], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('c', 'return (rho > 0.0 && energy > 0.0);', 'return (rho > 0.0 && energy >= 0.0);', 1, 'state-assumptions', 'racket->c', [], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('c', '((rho_R - rho_L) - ((mom_R - mom_L)', '((rho_R - rho_L) - ((mom_L - mom_R)', 1, 'waves[x]', 'lean->c', [0, 0], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('c', 'double mom = U->mom;', 'double mom = U->energy;', 2, 'flux[x]', 'racket->c', [0], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('c', 'double mom = U->mom;', 'double mom = U->momentum;', 2, 'flux[x]', 'racket->c', [0], 'FAIL', 'MISMATCH:UNBOUND_IDENTIFIER'),
+    ('c', '(((mom * mom) / rho) + ((gas_gamma - 1.0)', '((mom * (mom / rho)) + ((gas_gamma - 1.0)', 1, 'flux[x]', 'racket->c', [1], 'OPEN', 'OPEN:UNPROVED_EQUIVALENCE'),
+    ('c', '((gas_gamma * ((gas_gamma - 1.0) * (energy - (0.5 * ((mom * mom) / rho))))) /\n    rho)', '((((gas_gamma - 1.0) * (energy - (0.5 * ((mom * mom) / rho)))) * gas_gamma) /\n    rho)', 1, 'wavespeed[x]', 'lean->c', [0], 'OPEN', 'OPEN:UNPROVED_EQUIVALENCE'),
     ('c', 'flux->flux_mom = (((mom * mom) / rho) + ((gas_gamma - 1.0)', 'flux->flux_mom = (((mom * mom) / rho) + ((gas_gamma - 1)', 1, 'flux[x]', 'racket->c', [1], 'PASS', 'NORMALIZED'),
-    ('lean', 'flux_mom := (((mom * mom) / rho) + ((gas_gamma - 1) * (energy - ((1 / 2 : Real)', 'flux_mom := (((mom * mom) / rho) + ((gas_gamma - 1) * (energy - ((1 / 3 : Real)', 1, 'flux[x]', 'racket->lean', [1], 'FAIL', 'MISMATCH'),
-    ('lean', 'mu1 := ((mom / rho) - (Real.sqrt', 'mu1 := ((mom / rho) - (abs', 1, 'wavespeed[x]', 'racket->lean', [0], 'FAIL', 'MISMATCH'),
-    ('lean', 'let mom := U.mom', 'let mom := U.rho', 1, 'flux[x]', 'racket->lean', [0], 'FAIL', 'MISMATCH'),
-    ('lean', 'let mom := U.mom', 'let mom := U.momx', 1, 'flux[x]', 'racket->lean', [0], 'FAIL', 'UNBOUND'),
-    ('rkt', "'fluxes (let ([p `(* (- gas_gamma 1.0)", "'fluxes (let ([p `(* (- gas_gamma 2.0)", 1, 'flux[x]', 'racket->c', [1], 'FAIL', 'MISMATCH'),
-    ('rkt', "'state-assumptions (list `(> rho 0.0) `(> energy 0.0))", "'state-assumptions (list `(> rho 0.0) `(> energy 0.0) `(> mom 0.0))", 1, 'state-assumptions', 'racket->c', [], 'FAIL', 'MISMATCH'),
-    ('rkt', '`(+ (/ mom rho) (sqrt (/ (* gas_gamma ,p) rho)))', '`(+ (/ mom rho) (sqrt (/ (* gas_gamma ,p) rho_L)))', 1, 'wavespeed[x]', 'racket->lean', [2], 'FAIL', 'MISMATCH'),
+    ('lean', 'flux_mom := (((mom * mom) / rho) + ((gas_gamma - 1) * (energy - ((1 / 2 : Real)', 'flux_mom := (((mom * mom) / rho) + ((gas_gamma - 1) * (energy - ((1 / 3 : Real)', 1, 'flux[x]', 'racket->lean', [1], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('lean', 'mu1 := ((mom / rho) - (Real.sqrt', 'mu1 := ((mom / rho) - (abs', 1, 'wavespeed[x]', 'racket->lean', [0], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('lean', 'let mom := U.mom', 'let mom := U.rho', 1, 'flux[x]', 'racket->lean', [0], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('lean', 'let mom := U.mom', 'let mom := U.momx', 1, 'flux[x]', 'racket->lean', [0], 'FAIL', 'MISMATCH:UNBOUND_IDENTIFIER'),
+    ('rkt', "'fluxes (let ([p `(* (- gas_gamma 1.0)", "'fluxes (let ([p `(* (- gas_gamma 2.0)", 1, 'flux[x]', 'racket->c', [1], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('rkt', "'state-assumptions (list `(> rho 0.0) `(> energy 0.0))", "'state-assumptions (list `(> rho 0.0) `(> energy 0.0) `(> mom 0.0))", 1, 'state-assumptions', 'racket->c', [], 'FAIL', 'MISMATCH:STRUCTURAL'),
+    ('rkt', '`(+ (/ mom rho) (sqrt (/ (* gas_gamma ,p) rho)))', '`(+ (/ mom rho) (sqrt (/ (* gas_gamma ,p) rho_L)))', 1, 'wavespeed[x]', 'racket->lean', [2], 'FAIL', 'MISMATCH:STRUCTURAL'),
 ]
 
 
@@ -155,9 +157,11 @@ class Mutations(unittest.TestCase):
         for (kind, old, new, occ, item, pair, compo, status, cls) in MUTATIONS:
             rep = build(mutate(kind, old, new, occ))
             got = find(rep, item, pair, compo)[0]
-            results.append((kind, old[:40], got['status'], got['class']))
+            label = got['class'] + (':' + got['reason'] if got.get('reason') else '')
+            results.append((kind, old[:40], got['status'], label))
             with self.subTest(mutation=old[:50]):
-                self.assertEqual((got['status'], got['class']), (status, cls))
+                self.assertEqual(rep['errors'], [])          # a detection must never be a parse failure
+                self.assertEqual((got['status'], label), (status, cls))
                 if status != 'PASS':
                     self.assertGreater(sum(1 for c in rep['comparisons'] if c['status'] != 'PASS'), 2)
 
@@ -165,10 +169,23 @@ class Mutations(unittest.TestCase):
         rep = build(mutate('c', '  double mom;\n  double energy;\n} compressible_euler_1d_state;', '  double energy;\n  double mom;\n} compressible_euler_1d_state;'))
         self.assertEqual([d['status'] for d in rep['declarations'] if d['item'] == 'state'], ['FAIL'])
 
-    def test_missing_output(self):
-        f = mutate('c', '  flux->flux_energy = ', '  flux->unused_energy = ')
-        rep = build(f)
-        self.assertTrue(rep['errors'] or any(c['class'] == 'MISSING' for c in rep['comparisons'] if c['item'] == 'flux[x]'))
+    def test_parse_failure_is_not_detection(self):
+        # writing to a field absent from the declared output struct is rejected by the front end:
+        # the comparisons become OPEN:UNSUPPORTED_SYNTAX, never MISMATCH
+        rep = build(mutate('c', '  flux->flux_energy = ', '  flux->unused_energy = '))
+        self.assertTrue(rep['errors'])
+        flux = [c for c in rep['comparisons'] if c['item'] == 'flux[x]' and c['pair'] != 'racket->lean']
+        self.assertTrue(flux and all(c['class'] == 'OPEN' and c['reason'] == 'UNSUPPORTED_SYNTAX' for c in flux))
+        self.assertEqual(rep['model_status'], 'INCOMPLETE (unsupported syntax)')
+
+    def test_negative_controls(self):
+        base = {(c['item'], tuple(c['component']), c['pair']): c['status'] for c in build(SRC)['comparisons']}
+        for kind, old, new in (('c', '0.5 *', '5e-1 *'), ('c', ' + ', '  +\n     '), ('lean', '(1 / 2 : Real)', '(0.5 : Real)'),
+                               ('rkt', ' 1.0)', ' 1.)'), ('rkt', '(+ ', '(+\n   ')):
+            rep = build(mutate(kind, old, new))
+            with self.subTest(control=(kind, old)):
+                self.assertEqual(rep['errors'], [])
+                self.assertEqual({(c['item'], tuple(c['component']), c['pair']): c['status'] for c in rep['comparisons']}, base)
 
 
 class HistoricalDefect(unittest.TestCase):
@@ -181,7 +198,7 @@ class HistoricalDefect(unittest.TestCase):
             txt = subprocess.run(['git', '-C', ROOT, 'show', f'e814887:{path}'], capture_output=True, text=True, check=True).stdout
             files[k] = os.path.join(d, os.path.basename(path)); open(files[k], 'w').write(txt)
         rep = report.build('isothermal_euler_3d', files['rkt'], files['lean'], files['c'])
-        bad = [c for c in rep['comparisons'] if c['class'] == 'UNBOUND']
+        bad = [c for c in rep['comparisons'] if c.get('reason') == 'UNBOUND_IDENTIFIER']
         self.assertTrue(bad)
         self.assertTrue(all('mom_L' in ' '.join(c['unbound']) for c in bad))
         self.assertGreater(rep['summary']['fail'], 0)

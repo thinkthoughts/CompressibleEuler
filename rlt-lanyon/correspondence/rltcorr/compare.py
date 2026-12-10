@@ -1,21 +1,23 @@
 """Pairwise classification of IR expressions.
 
-Classes (status in brackets):
-  EXACT              [PASS]  identical IR, literal classes included
-  NORMALIZED         [PASS]  identical after rule N2 (literals compared by exact value)
-  EQUIV_CANDIDATE    [OPEN]  structurally different; agreement on a bounded seeded
-                             probe; mathematical equivalence requires proof
-  MISMATCH           [FAIL]  structurally different and the probe separates them
-  UNBOUND            [FAIL]  an identifier fails binding resolution
-  MISSING            [OPEN]  present in one representation only
+Evidence classes (status in brackets):
+  EXACT       [PASS]  identical IR after N0, N1, N3 (and N4 where it fires), literal classes included
+  NORMALIZED  [PASS]  identical after the literal rule N2 as well
+  PROVED      [PASS]  relation established by a separately identified, kernel-checked formal proof
+                      (assigned by report.py from a fixed registry, never by this module)
+  MISMATCH    [FAIL]  mechanically demonstrated disagreement:
+                        STRUCTURAL          IRs differ and the bounded probe exhibits a separating point
+                        UNBOUND_IDENTIFIER  an identifier fails binding resolution against the declared structures
+  OPEN        [OPEN]  UNPROVED_EQUIVALENCE (IRs differ, probe finds no separating point),
+                      PROBE_INCONCLUSIVE (no evaluable probe point), MISSING_COUNTERPART,
+                      UNSUPPORTED_SYNTAX (a front end rejected the source), UNMATCHED (one-sided object)
 """
 import math, random
 from fractions import Fraction
 from .ir import normalized, walk, first_difference, show
 
-PASS_CLASSES = {'EXACT', 'NORMALIZED'}
-STATUS = {'EXACT': 'PASS', 'NORMALIZED': 'PASS', 'EQUIV_CANDIDATE': 'OPEN', 'MISSING': 'OPEN',
-          'MISMATCH': 'FAIL', 'UNBOUND': 'FAIL'}
+PASS_CLASSES = {'EXACT', 'NORMALIZED', 'PROVED'}
+STATUS = {'EXACT': 'PASS', 'NORMALIZED': 'PASS', 'PROVED': 'PASS', 'MISMATCH': 'FAIL', 'OPEN': 'OPEN'}
 PROBE_POINTS = 64
 PROBE_SEED = 20261210
 
@@ -91,37 +93,76 @@ def _eval(e, env):
 
 
 def probe(a, b):
-    """Bounded seeded probe: exact rationals except sqrt (float, tolerance 1e-9)."""
+    """Bounded seeded probe over real partial functions.
+
+    Two deterministic phases of up to 64 evaluable points each: signed values including zero
+    (boundaries), then physically shaped values (rho > 0, large energy, 1 < gamma <= 2) so that
+    square roots are defined and terms inside max/min can attain the extremum. Exact rationals
+    (sqrt via binary64, tolerance 1e-9). A point separates the expressions when both are defined
+    and differ ('value'), or when exactly one is defined ('domain': division by zero or the
+    square root of a negative on one side only). Points where neither is defined are skipped.
+    Agreement on every tested point never yields PASS (only OPEN).
+    """
     vars_ = sorted({m[1:] for e in (a, b) for m in walk_any(e) if m[0] == 'bvar'})
     rng = random.Random(PROBE_SEED)
     has_sqrt = any(m[0] == 'sqrt' for e in (a, b) for m in walk_any(e))
-    agree = tested = 0
-    for _ in range(PROBE_POINTS * 4):
-        if tested >= PROBE_POINTS:
-            break
-        # values drawn from {0, ±small integers, ±rationals}: boundary points separate > from >=
-        env = {v: rng.choice([Fraction(0), Fraction(rng.randint(-3, 3)),
-                              Fraction(rng.randint(-4000, 4000), rng.randint(1, 97)),
-                              Fraction(rng.randint(1, 4000), rng.randint(1, 97))]) for v in vars_}
+
+    def signed():
+        return {v: rng.choice([Fraction(0), Fraction(rng.randint(-3, 3)),
+                               Fraction(rng.randint(-4000, 4000), rng.randint(1, 97)),
+                               Fraction(rng.randint(1, 4000), rng.randint(1, 97))]) for v in vars_}
+
+    def shaped():
+        env = {}
+        for v in vars_:
+            f = v[2]
+            if f in ('rho', 'vt'):
+                env[v] = Fraction(rng.randint(1, 400), rng.randint(1, 40))
+            elif f == 'energy':
+                env[v] = Fraction(rng.randint(2000, 90000), rng.randint(1, 7))
+            elif f == 'gas_gamma':
+                env[v] = 1 + Fraction(rng.randint(1, 100), 100)
+            else:
+                env[v] = Fraction(rng.randint(-400, 400), rng.randint(1, 40))
+        return env
+
+    def value(e, env):
         try:
-            x, y = _eval(a, env), _eval(b, env)
+            return _eval(e, env)
         except ArithmeticError:
-            continue
-        tested += 1
-        same = (abs(float(x) - float(y)) <= 1e-9 * max(1.0, abs(float(x)))) if has_sqrt else (x == y)
-        if not same:
-            return {'tested': tested, 'agree': agree, 'separated': True,
-                    'witness': {'/'.join(v): str(env[v]) for v in vars_}}
-        agree += 1
+            return None
+
+    agree = tested = 0
+    for phase, gen in (('signed', signed), ('shaped', shaped)):
+        phase_tested = 0
+        for _ in range(PROBE_POINTS * 4):
+            if phase_tested >= PROBE_POINTS:
+                break
+            env = gen()
+            xa, xb = value(a, env), value(b, env)
+            if xa is None and xb is None:
+                continue
+            witness = {'/'.join(v): str(env[v]) for v in vars_}
+            if (xa is None) != (xb is None):
+                return {'tested': tested + 1, 'agree': agree, 'separated': True, 'kind': 'domain',
+                        'phase': phase, 'witness': witness}
+            tested += 1; phase_tested += 1
+            same = (abs(float(xa) - float(xb)) <= 1e-9 * max(1.0, abs(float(xa)))) if has_sqrt else (xa == xb)
+            if not same:
+                return {'tested': tested, 'agree': agree, 'separated': True, 'kind': 'value',
+                        'phase': phase, 'witness': witness}
+            agree += 1
     return {'tested': tested, 'agree': agree, 'separated': False}
 
 
-def classify(a, b):
+def classify(a, b, a_unsupported=False, b_unsupported=False):
+    if a_unsupported or b_unsupported:
+        return {'class': 'OPEN', 'reason': 'UNSUPPORTED_SYNTAX', 'status': 'OPEN'}
     if a is None or b is None:
-        return {'class': 'MISSING', 'status': 'OPEN'}
+        return {'class': 'OPEN', 'reason': 'MISSING_COUNTERPART', 'status': 'OPEN'}
     ub = unbound_names(a) + unbound_names(b)
     if ub:
-        return {'class': 'UNBOUND', 'status': 'FAIL', 'unbound': sorted(set(ub))}
+        return {'class': 'MISMATCH', 'reason': 'UNBOUND_IDENTIFIER', 'status': 'FAIL', 'unbound': sorted(set(ub))}
     if a == b:
         return {'class': 'EXACT', 'status': 'PASS', 'rules': ['N0', 'N1', 'N3']}
     if normalized(a) == normalized(b):
@@ -129,9 +170,11 @@ def classify(a, b):
                 'literal_normalizations': literal_diffs(a, b)}
     pr = probe(a, b)
     diff = first_difference(normalized(a), normalized(b))
-    if pr['separated'] or pr['tested'] == 0:
-        return {'class': 'MISMATCH', 'status': 'FAIL', 'first_difference': diff, 'probe': pr}
-    return {'class': 'EQUIV_CANDIDATE', 'status': 'OPEN', 'first_difference': diff, 'probe': pr}
+    if pr['separated']:
+        return {'class': 'MISMATCH', 'reason': 'STRUCTURAL', 'status': 'FAIL', 'first_difference': diff, 'probe': pr}
+    if pr['tested'] == 0:
+        return {'class': 'OPEN', 'reason': 'PROBE_INCONCLUSIVE', 'status': 'OPEN', 'first_difference': diff, 'probe': pr}
+    return {'class': 'OPEN', 'reason': 'UNPROVED_EQUIVALENCE', 'status': 'OPEN', 'first_difference': diff, 'probe': pr}
 
 
 def hazards(e):

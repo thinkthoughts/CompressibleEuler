@@ -1,0 +1,3601 @@
+{
+ "equivalent_mutant_registry": {
+  "isothermal_euler_1d | c | 293 | + -> -": "flips the sign of wave2_rho * fmin(speed2, 0.0), which is identically 0 because speed2 = max|lambda| >= 0",
+  "isothermal_euler_1d | c | 293 | 0.0 -> 1.0": "fmin(speed1, 1.0) = fmin(speed1, 0.0) = speed1 because speed1 = -max|lambda| <= 0",
+  "isothermal_euler_3d | c | 874 | 0.0 -> 1.0": "fmin(speed1, 1.0) = fmin(speed1, 0.0) = speed1 because speed1 = -max|lambda| <= 0"
+ },
+ "k_per_category": 2,
+ "mutants": [
+  {
+   "category": "arith_op",
+   "detail": [
+    "eigenvalues[x][2] racket->lean: NORMALIZED->MISMATCH",
+    "wavespeed[x][2] racket->c: EXACT->MISMATCH",
+    "wavespeed[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 22,
+   "model": "compressible_euler_1d",
+   "mutation": "(/ -> (*",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "eigenvalues[x][0] racket->lean: NORMALIZED->MISMATCH",
+    "eigenvalues[x][2] racket->lean: NORMALIZED->MISMATCH",
+    "wavespeed[x][0] racket->c: EXACT->MISMATCH",
+    "wavespeed[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 18,
+   "model": "compressible_euler_1d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "compressible_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 69,
+   "model": "compressible_euler_1d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][2] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 70,
+   "model": "compressible_euler_1d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[x][0, 0] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 0] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 41,
+   "model": "compressible_euler_1d",
+   "mutation": "rho_L -> mom_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 48,
+   "model": "compressible_euler_1d",
+   "mutation": "mom_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "waves[x][0, 0] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 0] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 34,
+   "model": "compressible_euler_1d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 48,
+   "model": "compressible_euler_1d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_1d",
+   "mutation": "drop `(> rho 0.0) from state-assumptions",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][0] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 75,
+   "model": "compressible_euler_1d",
+   "mutation": "(- rho rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 69,
+   "model": "compressible_euler_1d",
+   "mutation": "(- mom_R mom) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 422,
+   "model": "compressible_euler_1d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 293,
+   "model": "compressible_euler_1d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 297,
+   "model": "compressible_euler_1d",
+   "mutation": "Real.sqrt -> abs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 422,
+   "model": "compressible_euler_1d",
+   "mutation": "Real.sqrt -> abs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 738,
+   "model": "compressible_euler_1d",
+   "mutation": "rho_L -> mom_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 285,
+   "model": "compressible_euler_1d",
+   "mutation": "mom_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 716,
+   "model": "compressible_euler_1d",
+   "mutation": "2 -> 4",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 292,
+   "model": "compressible_euler_1d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 274,
+   "model": "compressible_euler_1d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "wavespeed[x][0] lean->c: NORMALIZED->MISMATCH",
+    "wavespeed[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 60,
+   "model": "compressible_euler_1d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "compressible_euler_1d",
+   "mutation": "swap declared order of rho, mom",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "flux[x][1] lean->c: NORMALIZED->EXACT",
+    "flux[x][1] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 507,
+   "model": "compressible_euler_1d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 220,
+   "model": "compressible_euler_1d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 22,
+   "model": "compressible_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 22,
+   "model": "compressible_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 209,
+   "model": "compressible_euler_1d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 112)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 317,
+   "model": "compressible_euler_1d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 535,
+   "model": "compressible_euler_1d",
+   "mutation": "energy_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 316,
+   "model": "compressible_euler_1d",
+   "mutation": "rho_R -> mom_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 228,
+   "model": "compressible_euler_1d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 505,
+   "model": "compressible_euler_1d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 22,
+   "model": "compressible_euler_1d",
+   "mutation": "drop conjunct rho > 0.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 534,
+   "model": "compressible_euler_1d",
+   "mutation": "(energy - energy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 532,
+   "model": "compressible_euler_1d",
+   "mutation": "(mom - mom_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "compressible_euler_1d",
+   "mutation": "swap declared order of rho, mom",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 30,
+   "model": "isothermal_euler_1d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 59,
+   "model": "isothermal_euler_1d",
+   "mutation": "(+ -> (-",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "isothermal_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "isothermal_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 53,
+   "model": "isothermal_euler_1d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 54,
+   "model": "isothermal_euler_1d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 59,
+   "model": "isothermal_euler_1d",
+   "mutation": "mom -> rho",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 35,
+   "model": "isothermal_euler_1d",
+   "mutation": "mom_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "right_reconstruction[x][0] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 58,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 54,
+   "model": "isothermal_euler_1d",
+   "mutation": "(- mom mom_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 59,
+   "model": "isothermal_euler_1d",
+   "mutation": "(- mom mom_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "flux[x][1] lean->c: EXACT->MISMATCH",
+    "flux[x][1] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 33,
+   "model": "isothermal_euler_1d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 207,
+   "model": "isothermal_euler_1d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 501,
+   "model": "isothermal_euler_1d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 520,
+   "model": "isothermal_euler_1d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 215,
+   "model": "isothermal_euler_1d",
+   "mutation": "rho_L -> mom_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 212,
+   "model": "isothermal_euler_1d",
+   "mutation": "mom_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "diffusive_flux[x][1] lean->c: EXACT->MISMATCH",
+    "diffusive_flux[x][1] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 153,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 356,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 518,
+   "model": "isothermal_euler_1d",
+   "mutation": "(rho_R - rho) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 502,
+   "model": "isothermal_euler_1d",
+   "mutation": "(mom_R - mom) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "isothermal_euler_1d",
+   "mutation": "swap declared order of rho, mom",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "waves[x][0, 0] lean->c: NORMALIZED->EXACT",
+    "waves[x][0, 0] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 257,
+   "model": "isothermal_euler_1d",
+   "mutation": "+ -> -",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "justification": "flips the sign of wave2_rho * fmin(speed2, 0.0), which is identically 0 because speed2 = max|lambda| >= 0",
+   "line": 293,
+   "model": "isothermal_euler_1d",
+   "mutation": "+ -> -",
+   "ok": true,
+   "outcome": "EQUIVALENT_MUTANT"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 20,
+   "model": "isothermal_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 32,
+   "model": "isothermal_euler_1d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 421,
+   "model": "isothermal_euler_1d",
+   "mutation": "fmin -> fmax",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 176,
+   "model": "isothermal_euler_1d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 178,
+   "model": "isothermal_euler_1d",
+   "mutation": "rho_R -> mom_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 177,
+   "model": "isothermal_euler_1d",
+   "mutation": "mom_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 419,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "justification": "fmin(speed1, 1.0) = fmin(speed1, 0.0) = speed1 because speed1 = -max|lambda| <= 0",
+   "line": 293,
+   "model": "isothermal_euler_1d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "EQUIVALENT_MUTANT"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 420,
+   "model": "isothermal_euler_1d",
+   "mutation": "(rho_R - rho) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 420,
+   "model": "isothermal_euler_1d",
+   "mutation": "(rho - rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "isothermal_euler_1d",
+   "mutation": "swap declared order of rho, mom",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_1d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_1d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[y][1, 2] racket->c: EXACT->MISMATCH",
+    "waves[y][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 87,
+   "model": "compressible_euler_2d",
+   "mutation": "(+ -> (-",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[y][1, 3] racket->c: EXACT->MISMATCH",
+    "waves[y][1, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 88,
+   "model": "compressible_euler_2d",
+   "mutation": "(/ -> (*",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "compressible_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][3] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 123,
+   "model": "compressible_euler_2d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "eigenvalues[x][3] racket->lean: NORMALIZED->MISMATCH",
+    "wavespeed[x][3] racket->c: EXACT->MISMATCH",
+    "wavespeed[x][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 28,
+   "model": "compressible_euler_2d",
+   "mutation": "sqrt -> abs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[y][0, 0] racket->c: EXACT->MISMATCH",
+    "waves[y][0, 0] racket->lean: NORMALIZED->MISMATCH",
+    "waves[y][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[y][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 69,
+   "model": "compressible_euler_2d",
+   "mutation": "rho_R -> momx_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "speeds[y][0] racket->c: EXACT->MISMATCH",
+    "speeds[y][0] racket->lean: NORMALIZED->MISMATCH",
+    "speeds[y][1] racket->c: EXACT->MISMATCH",
+    "speeds[y][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 101,
+   "model": "compressible_euler_2d",
+   "mutation": "rho_L -> momx_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][3] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 115,
+   "model": "compressible_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "diffusive_flux[y][2] racket->c: EXACT->MISMATCH",
+    "diffusive_flux[y][2] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 36,
+   "model": "compressible_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_2d",
+   "mutation": "drop `(> rho 0.0) from state-assumptions",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 113,
+   "model": "compressible_euler_2d",
+   "mutation": "(- momx momx_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "waves[x][1, 2] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 63,
+   "model": "compressible_euler_2d",
+   "mutation": "(- momy_R momy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 545,
+   "model": "compressible_euler_2d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "right_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 661,
+   "model": "compressible_euler_2d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1613,
+   "model": "compressible_euler_2d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "waves[x][0, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 533,
+   "model": "compressible_euler_2d",
+   "mutation": "Real.sqrt -> abs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[y][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "right_fluctuation[y][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 664,
+   "model": "compressible_euler_2d",
+   "mutation": "momy_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "eigenvalues[y][0] lean->c: NORMALIZED->MISMATCH",
+    "eigenvalues[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 270,
+   "model": "compressible_euler_2d",
+   "mutation": "momx -> rho",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "wavespeed[y][3] lean->c: NORMALIZED->MISMATCH",
+    "wavespeed[y][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 112,
+   "model": "compressible_euler_2d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][3] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1583,
+   "model": "compressible_euler_2d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[y][3] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 632,
+   "model": "compressible_euler_2d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 646,
+   "model": "compressible_euler_2d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "compressible_euler_2d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "flux[x][1] lean->c: NORMALIZED->EXACT",
+    "flux[x][1] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 726,
+   "model": "compressible_euler_2d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 395,
+   "model": "compressible_euler_2d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 25,
+   "model": "compressible_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 25,
+   "model": "compressible_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "left_fluctuation[y][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "left_fluctuation[y][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "left_fluctuation[y][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 648,
+   "model": "compressible_euler_2d",
+   "mutation": "sqrt -> fabs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 352,
+   "model": "compressible_euler_2d",
+   "mutation": "sqrt -> fabs",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 306,
+   "model": "compressible_euler_2d",
+   "mutation": "rho_L -> momx_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[y][1] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[y][3] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 643,
+   "model": "compressible_euler_2d",
+   "mutation": "momx_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 440,
+   "model": "compressible_euler_2d",
+   "mutation": "1.0 -> 2.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1022,
+   "model": "compressible_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 25,
+   "model": "compressible_euler_2d",
+   "mutation": "drop conjunct rho > 0.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 105)",
+    "waves[x][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 298,
+   "model": "compressible_euler_2d",
+   "mutation": "(rho_R - rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][3] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][3] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 989,
+   "model": "compressible_euler_2d",
+   "mutation": "(energy_R - energy) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "compressible_euler_2d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "speeds[x][0] racket->c: EXACT->MISMATCH",
+    "speeds[x][0] racket->lean: EXACT->MISMATCH",
+    "speeds[x][1] racket->c: EXACT->MISMATCH",
+    "speeds[x][1] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 72,
+   "model": "isothermal_euler_2d",
+   "mutation": "(/ -> (*",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[y][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[y][0, 1] racket->lean: NORMALIZED->MISMATCH",
+    "waves[y][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[y][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 56,
+   "model": "isothermal_euler_2d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "isothermal_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "isothermal_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 92,
+   "model": "isothermal_euler_2d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 93,
+   "model": "isothermal_euler_2d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][2] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 101,
+   "model": "isothermal_euler_2d",
+   "mutation": "momy_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 100,
+   "model": "isothermal_euler_2d",
+   "mutation": "momx_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 46,
+   "model": "isothermal_euler_2d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 92,
+   "model": "isothermal_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "waves[x][0, 2] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 47,
+   "model": "isothermal_euler_2d",
+   "mutation": "(- momy_R momy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[y][0] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 105,
+   "model": "isothermal_euler_2d",
+   "mutation": "(- rho rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 450,
+   "model": "isothermal_euler_2d",
+   "mutation": "+ -> -",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[x][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 406,
+   "model": "isothermal_euler_2d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 412,
+   "model": "isothermal_euler_2d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1052,
+   "model": "isothermal_euler_2d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 654,
+   "model": "isothermal_euler_2d",
+   "mutation": "rho_L -> momx_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "eigenvalues[x][0] lean->c: EXACT->MISMATCH",
+    "eigenvalues[x][0] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 196,
+   "model": "isothermal_euler_2d",
+   "mutation": "momx -> rho",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[y][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 438,
+   "model": "isothermal_euler_2d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1052,
+   "model": "isothermal_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[x][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 405,
+   "model": "isothermal_euler_2d",
+   "mutation": "(momy_R - momy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1051,
+   "model": "isothermal_euler_2d",
+   "mutation": "(momx_R - momx) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "isothermal_euler_2d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "waves[x][0, 0] lean->c: NORMALIZED->EXACT",
+    "waves[x][0, 0] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[y][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 301,
+   "model": "isothermal_euler_2d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 314,
+   "model": "isothermal_euler_2d",
+   "mutation": "+ -> -",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 23,
+   "model": "isothermal_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 35,
+   "model": "isothermal_euler_2d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[y][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[y][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 476,
+   "model": "isothermal_euler_2d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][0] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 778,
+   "model": "isothermal_euler_2d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[x][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 264,
+   "model": "isothermal_euler_2d",
+   "mutation": "momx_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_reconstruction[x][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 782,
+   "model": "isothermal_euler_2d",
+   "mutation": "momy_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 811,
+   "model": "isothermal_euler_2d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 519,
+   "model": "isothermal_euler_2d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[y][1] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[y][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 870,
+   "model": "isothermal_euler_2d",
+   "mutation": "(momx - momx_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 273,
+   "model": "isothermal_euler_2d",
+   "mutation": "(rho_R - rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "isothermal_euler_2d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_2d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_2d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[z][0, 4] racket->c: EXACT->MISMATCH",
+    "waves[z][0, 4] racket->lean: NORMALIZED->MISMATCH",
+    "waves[z][1, 4] racket->c: EXACT->MISMATCH",
+    "waves[z][1, 4] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 123,
+   "model": "compressible_euler_3d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 64,
+   "model": "compressible_euler_3d",
+   "mutation": "(/ -> (*",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "compressible_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 173,
+   "model": "compressible_euler_3d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[x][4] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][4] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 198,
+   "model": "compressible_euler_3d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[z][0, 0] racket->c: EXACT->MISMATCH",
+    "waves[z][0, 0] racket->lean: NORMALIZED->MISMATCH",
+    "waves[z][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[z][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 125,
+   "model": "compressible_euler_3d",
+   "mutation": "momz_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "waves[x][0, 0] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 0] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 60,
+   "model": "compressible_euler_3d",
+   "mutation": "rho_R -> momx_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[y][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 174,
+   "model": "compressible_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "right_reconstruction[y][0] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[y][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 204,
+   "model": "compressible_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "compressible_euler_3d",
+   "mutation": "drop `(> rho 0.0) from state-assumptions",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[y][2] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[y][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 206,
+   "model": "compressible_euler_3d",
+   "mutation": "(- momy_R momy) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][3] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 197,
+   "model": "compressible_euler_3d",
+   "mutation": "(- momz_R momz) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "compressible_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 117)",
+    "waves[x][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 887,
+   "model": "compressible_euler_3d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 887,
+   "model": "compressible_euler_3d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 2826,
+   "model": "compressible_euler_3d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 919,
+   "model": "compressible_euler_3d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[z][0] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[z][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 2905,
+   "model": "compressible_euler_3d",
+   "mutation": "rho_R -> momx_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1019,
+   "model": "compressible_euler_3d",
+   "mutation": "rho_L -> momx_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 952,
+   "model": "compressible_euler_3d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "right_reconstruction[y][2] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[y][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 2868,
+   "model": "compressible_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 880,
+   "model": "compressible_euler_3d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[x][4] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][4] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 117)",
+    "waves[x][0, 4] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 4] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 904,
+   "model": "compressible_euler_3d",
+   "mutation": "(gas_gamma - 1) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "compressible_euler_3d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "flux[x][1] lean->c: NORMALIZED->EXACT",
+    "flux[x][1] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "compressible_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 3] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 470,
+   "model": "compressible_euler_3d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[z][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[z][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 115)",
+    "waves[z][0, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[z][0, 2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 701,
+   "model": "compressible_euler_3d",
+   "mutation": "+ -> -",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 28,
+   "model": "compressible_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 28,
+   "model": "compressible_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1277,
+   "model": "compressible_euler_3d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_fluctuation[x][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 117)",
+    "right_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 517,
+   "model": "compressible_euler_3d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][4] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 117)",
+    "right_fluctuation[x][4] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 4] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 4] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 530,
+   "model": "compressible_euler_3d",
+   "mutation": "momx_L -> rho_L",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][4] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[x][4] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 4] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][0, 4] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 478,
+   "model": "compressible_euler_3d",
+   "mutation": "rho_R -> momx_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 608,
+   "model": "compressible_euler_3d",
+   "mutation": "1.0 -> 2.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[y][4] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][4] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 4] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 4] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 651,
+   "model": "compressible_euler_3d",
+   "mutation": "0.5 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "remove_assumption",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 28,
+   "model": "compressible_euler_3d",
+   "mutation": "drop conjunct rho > 0.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[y][4] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 113)",
+    "right_fluctuation[y][4] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 4] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 4] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 642,
+   "model": "compressible_euler_3d",
+   "mutation": "(energy_R - energy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[x][1] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1742,
+   "model": "compressible_euler_3d",
+   "mutation": "(momx - momx_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "compressible_euler_3d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "compressible_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 51,
+   "model": "isothermal_euler_3d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "waves[x][0, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][0, 1] racket->lean: NORMALIZED->MISMATCH",
+    "waves[x][1, 1] racket->c: EXACT->MISMATCH",
+    "waves[x][1, 1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 51,
+   "model": "isothermal_euler_3d",
+   "mutation": "(* -> (/",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 9,
+   "model": "isothermal_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 11,
+   "model": "isothermal_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[z][2] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[z][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 174,
+   "model": "isothermal_euler_3d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 131,
+   "model": "isothermal_euler_3d",
+   "mutation": "max -> min",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "eigenvalues[z][3] racket->lean: EXACT->MISMATCH",
+    "wavespeed[z][3] racket->c: EXACT->MISMATCH",
+    "wavespeed[z][3] racket->lean: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 37,
+   "model": "isothermal_euler_3d",
+   "mutation": "rho -> momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "right_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 157,
+   "model": "isothermal_euler_3d",
+   "mutation": "momx_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][1] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 132,
+   "model": "isothermal_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[z][3] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[z][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 150,
+   "model": "isothermal_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "right_reconstruction[y][1] racket->c: EXACT->MISMATCH",
+    "right_reconstruction[y][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 165,
+   "model": "isothermal_euler_3d",
+   "mutation": "(- momx_R momx) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[x][0] racket->c: EXACT->MISMATCH",
+    "left_reconstruction[x][0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "rkt",
+   "line": 131,
+   "model": "isothermal_euler_3d",
+   "mutation": "(- rho rho_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "rkt",
+   "model": "isothermal_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 763,
+   "model": "isothermal_euler_3d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[z][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[z][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[z][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[z][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1194,
+   "model": "isothermal_euler_3d",
+   "mutation": "- -> +",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][2] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1874,
+   "model": "isothermal_euler_3d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "left_reconstruction[y][3] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1876,
+   "model": "isothermal_euler_3d",
+   "mutation": "min -> max",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[y][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 744,
+   "model": "isothermal_euler_3d",
+   "mutation": "momy_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 2] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 715,
+   "model": "isothermal_euler_3d",
+   "mutation": "momx_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[z][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[z][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[z][1, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[z][1, 3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 814,
+   "model": "isothermal_euler_3d",
+   "mutation": "1 -> 2",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[y][3] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][3] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1876,
+   "model": "isothermal_euler_3d",
+   "mutation": "2 -> 4",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[y][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 0] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 744,
+   "model": "isothermal_euler_3d",
+   "mutation": "(momy_R - momy_L) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[z][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[z][1] racket->lean: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "line": 1908,
+   "model": "isothermal_euler_3d",
+   "mutation": "(momx_R - momx) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "lean",
+   "model": "isothermal_euler_3d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [
+    "waves[x][0, 0] lean->c: NORMALIZED->EXACT",
+    "waves[x][0, 0] racket->lean: NORMALIZED->EXACT"
+   ],
+   "expect": "PRESERVED",
+   "file": "lean",
+   "model": "isothermal_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][1] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 823,
+   "model": "isothermal_euler_3d",
+   "mutation": "* -> /",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "arith_op",
+   "detail": [
+    "left_fluctuation[x][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[x][1] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[x][2] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "left_fluctuation[x][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 717,
+   "model": "isothermal_euler_3d",
+   "mutation": "/ -> *",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "state-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 26,
+   "model": "isothermal_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "comparator",
+   "detail": [
+    "parameters-assumptions[] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 38,
+   "model": "isothermal_euler_3d",
+   "mutation": "> -> >=",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_fluctuation[z][1] lean->c: NORMALIZED->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 963,
+   "model": "isothermal_euler_3d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "function",
+   "detail": [
+    "right_reconstruction[y][2] lean->c: NORMALIZED->MISMATCH",
+    "right_reconstruction[y][2] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1388,
+   "model": "isothermal_euler_3d",
+   "mutation": "fmax -> fmin",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[y][0] lean->c: NORMALIZED->MISMATCH",
+    "right_fluctuation[y][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "waves[y][0, 0] lean->c: NORMALIZED->MISMATCH",
+    "waves[y][0, 0] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 438,
+   "model": "isothermal_euler_3d",
+   "mutation": "momy_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "identifier",
+   "detail": [
+    "left_fluctuation[x][3] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)",
+    "right_fluctuation[x][3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] lean->c: NORMALIZED->MISMATCH",
+    "waves[x][1, 3] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 412,
+   "model": "isothermal_euler_3d",
+   "mutation": "momz_R -> rho_R",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_fluctuation[z][0] lean->c: NORMALIZED->OPEN:UNPROVED_EQUIVALENCE(probe 128)"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "justification": "fmin(speed1, 1.0) = fmin(speed1, 0.0) = speed1 because speed1 = -max|lambda| <= 0",
+   "line": 874,
+   "model": "isothermal_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "EQUIVALENT_MUTANT"
+  },
+  {
+   "category": "literal",
+   "detail": [
+    "left_reconstruction[x][3] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[x][3] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1238,
+   "model": "isothermal_euler_3d",
+   "mutation": "0.0 -> 1.0",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[y][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[y][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1271,
+   "model": "isothermal_euler_3d",
+   "mutation": "(momx_R - momx) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "sign_reversal",
+   "detail": [
+    "left_reconstruction[z][1] lean->c: NORMALIZED->MISMATCH",
+    "left_reconstruction[z][1] racket->c: EXACT->MISMATCH"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "line": 1309,
+   "model": "isothermal_euler_3d",
+   "mutation": "(momx_R - momx) reversed",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "state_order",
+   "detail": [
+    "decl:state[] all: PASS->FAIL"
+   ],
+   "expect": "DETECTED",
+   "file": "c",
+   "model": "isothermal_euler_3d",
+   "mutation": "swap declared order of rho, momx",
+   "ok": true,
+   "outcome": "DETECTED"
+  },
+  {
+   "category": "control:whitespace",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_3d",
+   "mutation": "whitespace",
+   "ok": true,
+   "outcome": "PRESERVED"
+  },
+  {
+   "category": "control:numeric_syntax",
+   "detail": [],
+   "expect": "PRESERVED",
+   "file": "c",
+   "model": "isothermal_euler_3d",
+   "mutation": "numeric_syntax",
+   "ok": true,
+   "outcome": "PRESERVED"
+  }
+ ],
+ "seed": 20261210
+}

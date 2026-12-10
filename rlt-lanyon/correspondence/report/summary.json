@@ -1,1224 +1,19 @@
 {
  "checker_version": "001B.1",
+ "classes": [
+  "EXACT",
+  "NORMALIZED",
+  "PROVED",
+  "MISMATCH",
+  "OPEN"
+ ],
  "coverage": {
-  "compressible_euler_1d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->lean": [
-     3,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->lean": [
-     3,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->lean": [
-     3,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->lean": [
-     3,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->c": [
-     3,
-     0,
-     0
-    ],
-    "racket->lean": [
-     3,
-     0,
-     0
-    ]
-   }
-  },
-  "compressible_euler_2d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->lean": [
-     8,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->lean": [
-     8,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->lean": [
-     8,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->lean": [
-     8,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->lean": [
-     4,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     16,
-     0,
-     0
-    ],
-    "racket->c": [
-     16,
-     0,
-     0
-    ],
-    "racket->lean": [
-     16,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->c": [
-     8,
-     0,
-     0
-    ],
-    "racket->lean": [
-     8,
-     0,
-     0
-    ]
-   }
-  },
-  "compressible_euler_3d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->lean": [
-     15,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->lean": [
-     15,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->lean": [
-     15,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->lean": [
-     15,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     30,
-     0,
-     0
-    ],
-    "racket->c": [
-     30,
-     0,
-     0
-    ],
-    "racket->lean": [
-     30,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->c": [
-     15,
-     0,
-     0
-    ],
-    "racket->lean": [
-     15,
-     0,
-     0
-    ]
-   }
-  },
-  "isothermal_euler_1d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->lean": [
-     4,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->c": [
-     2,
-     0,
-     0
-    ],
-    "racket->lean": [
-     2,
-     0,
-     0
-    ]
-   }
-  },
-  "isothermal_euler_2d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->c": [
-     4,
-     0,
-     0
-    ],
-    "racket->lean": [
-     4,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   }
-  },
-  "isothermal_euler_3d": {
-   "declarations": {
-    "all": [
-     3,
-     0,
-     0
-    ]
-   },
-   "diffusive_flux": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   },
-   "flux": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   },
-   "left_fluctuation": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "left_reconstruction": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   },
-   "parameters-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "pressure": {
-    "all": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_fluctuation": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     0,
-     0
-    ]
-   },
-   "right_reconstruction": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   },
-   "speeds": {
-    "lean->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->c": [
-     6,
-     0,
-     0
-    ],
-    "racket->lean": [
-     6,
-     0,
-     0
-    ]
-   },
-   "state-assumptions": {
-    "lean->c": [
-     0,
-     0,
-     0
-    ],
-    "racket->c": [
-     1,
-     0,
-     0
-    ],
-    "racket->lean": [
-     0,
-     1,
-     0
-    ]
-   },
-   "waves": {
-    "lean->c": [
-     24,
-     0,
-     0
-    ],
-    "racket->c": [
-     24,
-     0,
-     0
-    ],
-    "racket->lean": [
-     24,
-     0,
-     0
-    ]
-   },
-   "wavespeed": {
-    "lean->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->c": [
-     12,
-     0,
-     0
-    ],
-    "racket->lean": [
-     12,
-     0,
-     0
-    ]
-   }
-  }
+  "compressible_euler_1d": "PARTIAL",
+  "compressible_euler_2d": "PARTIAL",
+  "compressible_euler_3d": "PARTIAL",
+  "isothermal_euler_1d": "PARTIAL",
+  "isothermal_euler_2d": "PARTIAL",
+  "isothermal_euler_3d": "PARTIAL"
  },
  "excluded_normalizations": [
   "commutativity",
@@ -1229,6 +24,23 @@
  ],
  "models": {
   "compressible_euler_1d": {
+   "by_class": {
+    "EXACT": 37,
+    "NORMALIZED": 46,
+    "OPEN": 22,
+    "PROVED": 2
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 16,
+    "lean->c:EXACT": 6,
+    "lean->c:NORMALIZED": 26,
+    "lean-internal:PROVED": 2,
+    "lean-only:OPEN:UNMATCHED": 4,
+    "racket->c:EXACT": 25,
+    "racket->lean:EXACT": 6,
+    "racket->lean:NORMALIZED": 20,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1236,7 +48,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     12431,
+     12586,
      0
     ],
     [
@@ -1245,22 +57,11 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     12431,
+     12586,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 29,
-   "racket->c:PASS": 25,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 23,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "f1f284f550d790c88f293e1d67a91434dc9b8c6187f88caed0f776c5039cf756",
     "lean": "d2d08be76ecef449f93513f2d49904ce8379b9886a034502734d72cddff24a61",
@@ -1268,6 +69,22 @@
    }
   },
   "compressible_euler_2d": {
+   "by_class": {
+    "EXACT": 102,
+    "NORMALIZED": 112,
+    "OPEN": 37
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 23,
+    "lean->c:EXACT": 20,
+    "lean->c:NORMALIZED": 64,
+    "lean-internal:OPEN:NO_FORMAL_PROOF": 4,
+    "lean-only:OPEN:UNMATCHED": 8,
+    "racket->c:EXACT": 62,
+    "racket->lean:EXACT": 20,
+    "racket->lean:NORMALIZED": 48,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1275,7 +92,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     31278,
+     31668,
      0
     ],
     [
@@ -1284,22 +101,11 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     31278,
+     31668,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 76,
-   "racket->c:PASS": 62,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 60,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "57c04f1aedeb877363c1814a1d79aa792cd6423fc3e95b9393b179c0333393a6",
     "lean": "5f8a55a7dada6a79960a7f7dfbe547d8d1c0e9ce7f0b84777ecac7e21edc6fd1",
@@ -1307,6 +113,22 @@
    }
   },
   "compressible_euler_3d": {
+   "by_class": {
+    "EXACT": 197,
+    "NORMALIZED": 198,
+    "OPEN": 50
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 30,
+    "lean->c:EXACT": 42,
+    "lean->c:NORMALIZED": 114,
+    "lean-internal:OPEN:NO_FORMAL_PROOF": 6,
+    "lean-only:OPEN:UNMATCHED": 12,
+    "racket->c:EXACT": 113,
+    "racket->lean:EXACT": 42,
+    "racket->lean:NORMALIZED": 84,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1314,7 +136,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     57343,
+     58058,
      0
     ],
     [
@@ -1323,22 +145,11 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     57343,
+     58058,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 141,
-   "racket->c:PASS": 113,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 111,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "84c3feea3502932be588bb3009718e06086b374bf834a01c75e2a29cce79afaf",
     "lean": "2d72b0a6f9c05df9e136d7c6bc3f58f8e249521dcf00572ecc4821e727a99e00",
@@ -1346,6 +157,22 @@
    }
   },
   "isothermal_euler_1d": {
+   "by_class": {
+    "EXACT": 38,
+    "NORMALIZED": 20,
+    "OPEN": 24
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 16,
+    "lean->c:EXACT": 10,
+    "lean->c:NORMALIZED": 12,
+    "lean-internal:OPEN:NO_FORMAL_PROOF": 2,
+    "lean-only:OPEN:UNMATCHED": 4,
+    "racket->c:EXACT": 18,
+    "racket->lean:EXACT": 10,
+    "racket->lean:NORMALIZED": 8,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1353,7 +180,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     8822,
+     8932,
      0
     ],
     [
@@ -1362,22 +189,11 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     8822,
+     8932,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 20,
-   "racket->c:PASS": 18,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 16,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "40d28b73c49e73c757f24acabea92663a5222b4daa13ab1b1b14ce59f550652f",
     "lean": "9b97f70817e0a1b731a552ecf88eb73c9e10b59c8ee541309d5169e3c0e832f4",
@@ -1385,6 +201,22 @@
    }
   },
   "isothermal_euler_2d": {
+   "by_class": {
+    "EXACT": 104,
+    "NORMALIZED": 60,
+    "OPEN": 37
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 23,
+    "lean->c:EXACT": 28,
+    "lean->c:NORMALIZED": 36,
+    "lean-internal:OPEN:NO_FORMAL_PROOF": 4,
+    "lean-only:OPEN:UNMATCHED": 8,
+    "racket->c:EXACT": 48,
+    "racket->lean:EXACT": 28,
+    "racket->lean:NORMALIZED": 24,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1392,7 +224,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     24060,
+     24360,
      0
     ],
     [
@@ -1401,22 +233,11 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     24060,
+     24360,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 58,
-   "racket->c:PASS": 48,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 46,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "efbf57303218a5671d175fe3769a199c96351ae719dd1a45f9825f95e5f02d62",
     "lean": "f3442d7fd7bc0810b90d575911e62f9c0d43dd5b64e75ddf29035d5c5f7af74b",
@@ -1424,6 +245,22 @@
    }
   },
   "isothermal_euler_3d": {
+   "by_class": {
+    "EXACT": 200,
+    "NORMALIZED": 120,
+    "OPEN": 50
+   },
+   "by_pair": {
+    "c-only:OPEN:UNMATCHED": 30,
+    "lean->c:EXACT": 54,
+    "lean->c:NORMALIZED": 72,
+    "lean-internal:OPEN:NO_FORMAL_PROOF": 6,
+    "lean-only:OPEN:UNMATCHED": 12,
+    "racket->c:EXACT": 92,
+    "racket->lean:EXACT": 54,
+    "racket->lean:NORMALIZED": 48,
+    "racket->lean:OPEN:MISSING_COUNTERPART": 2
+   },
    "c_differential_reference": [
     [
      [
@@ -1431,7 +268,7 @@
       "-O0",
       "-ffp-contract=off"
      ],
-     46516,
+     47096,
      0
     ],
     [
@@ -1440,28 +277,29 @@
       "-O2",
       "-ffp-contract=off"
      ],
-     46516,
+     47096,
      0
     ]
    ],
-   "declarations": {
-    "coordinates": "PASS",
-    "parameters": "PASS",
-    "state": "PASS"
-   },
-   "errors": 0,
-   "fail": 0,
-   "fail_including_differential": 0,
-   "lean->c:PASS": 114,
-   "racket->c:PASS": 92,
-   "racket->lean:OPEN": 2,
-   "racket->lean:PASS": 90,
+   "model_status": "PARTIAL",
    "sources": {
     "c": "bcc5574119ebc791bbc759596d12479ae65a5e37fdfee46415d522be5cdfbd4d",
     "lean": "f5d714c32c1976c0eb433784fec40015ad344d1accb250be97045d485e363df3",
     "racket": "ec468a0f30888ad60bf5f173604a2b4003692af1bc6ffb3a8639d8b789bcdea7"
    }
   }
+ },
+ "mutations": {
+  "DETECTED:DETECTED": 219,
+  "DETECTED:EQUIVALENT_MUTANT": 3,
+  "PRESERVED:PRESERVED": 36
+ },
+ "required": {
+  "R1_no_mismatch": true,
+  "R2_no_unsupported_syntax": true,
+  "R3_reference_c_bit_identical": true,
+  "R4_mutants_detected": true,
+  "R5_controls_preserved": true
  },
  "rules": {
   "N0": "Parse each language by its own grammar and precedence (Racket: subset evaluator; Lean 4: prefix - > * / > + -, left-assoc; C11: ISO precedence, left-assoc).",
@@ -1470,5 +308,10 @@
   "N3": "Operator vocabulary: Racket + - * / sqrt abs max min > ; Lean + - * / Real.sqrt abs max min ; C + - * / sqrt fabs fmax fmin > && map to one IR operator each. Mapping is by name; numeric semantics are reported separately and never inferred from the mapping.",
   "N4": "Racket n-ary arithmetic folded left into binary nodes (records when it fires)."
  },
- "total_fail": 0
+ "totals_by_class": {
+  "EXACT": 678,
+  "NORMALIZED": 556,
+  "OPEN": 220,
+  "PROVED": 2
+ }
 }

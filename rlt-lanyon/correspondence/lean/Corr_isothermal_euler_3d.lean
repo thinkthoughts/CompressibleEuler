@@ -148,6 +148,78 @@ theorem rlt_corr_wavespeed_z_3 (C : isothermal_euler_3d.Coordinates) (P : isothe
       ((U.momz / U.rho) + P.vt) := by
   rfl
 
+-- eigenvalues[x] component [0] -> xFluxJacobianEigenExprs.lambda1
+theorem rlt_corr_eigenvalues_x_0 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.xFluxJacobianEigenExprs C P U).lambda1 =
+      ((U.momx / U.rho) - P.vt) := by
+  rfl
+
+-- eigenvalues[x] component [1] -> xFluxJacobianEigenExprs.lambda2
+theorem rlt_corr_eigenvalues_x_1 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.xFluxJacobianEigenExprs C P U).lambda2 =
+      (U.momx / U.rho) := by
+  rfl
+
+-- eigenvalues[x] component [2] -> xFluxJacobianEigenExprs.lambda3
+theorem rlt_corr_eigenvalues_x_2 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.xFluxJacobianEigenExprs C P U).lambda3 =
+      (U.momx / U.rho) := by
+  rfl
+
+-- eigenvalues[x] component [3] -> xFluxJacobianEigenExprs.lambda4
+theorem rlt_corr_eigenvalues_x_3 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.xFluxJacobianEigenExprs C P U).lambda4 =
+      ((U.momx / U.rho) + P.vt) := by
+  rfl
+
+-- eigenvalues[y] component [0] -> yFluxJacobianEigenExprs.lambda1
+theorem rlt_corr_eigenvalues_y_0 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.yFluxJacobianEigenExprs C P U).lambda1 =
+      ((U.momy / U.rho) - P.vt) := by
+  rfl
+
+-- eigenvalues[y] component [1] -> yFluxJacobianEigenExprs.lambda2
+theorem rlt_corr_eigenvalues_y_1 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.yFluxJacobianEigenExprs C P U).lambda2 =
+      (U.momy / U.rho) := by
+  rfl
+
+-- eigenvalues[y] component [2] -> yFluxJacobianEigenExprs.lambda3
+theorem rlt_corr_eigenvalues_y_2 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.yFluxJacobianEigenExprs C P U).lambda3 =
+      (U.momy / U.rho) := by
+  rfl
+
+-- eigenvalues[y] component [3] -> yFluxJacobianEigenExprs.lambda4
+theorem rlt_corr_eigenvalues_y_3 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.yFluxJacobianEigenExprs C P U).lambda4 =
+      ((U.momy / U.rho) + P.vt) := by
+  rfl
+
+-- eigenvalues[z] component [0] -> zFluxJacobianEigenExprs.lambda1
+theorem rlt_corr_eigenvalues_z_0 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.zFluxJacobianEigenExprs C P U).lambda1 =
+      ((U.momz / U.rho) - P.vt) := by
+  rfl
+
+-- eigenvalues[z] component [1] -> zFluxJacobianEigenExprs.lambda2
+theorem rlt_corr_eigenvalues_z_1 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.zFluxJacobianEigenExprs C P U).lambda2 =
+      (U.momz / U.rho) := by
+  rfl
+
+-- eigenvalues[z] component [2] -> zFluxJacobianEigenExprs.lambda3
+theorem rlt_corr_eigenvalues_z_2 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.zFluxJacobianEigenExprs C P U).lambda3 =
+      (U.momz / U.rho) := by
+  rfl
+
+-- eigenvalues[z] component [3] -> zFluxJacobianEigenExprs.lambda4
+theorem rlt_corr_eigenvalues_z_3 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) :
+    (isothermal_euler_3d.zFluxJacobianEigenExprs C P U).lambda4 =
+      ((U.momz / U.rho) + P.vt) := by
+  rfl
+
 -- diffusive_flux[x] component [0] -> xDiffusiveFluxExprs.diffusive_flux_rho
 theorem rlt_corr_diffusive_flux_x_0 (C : isothermal_euler_3d.Coordinates) (P : isothermal_euler_3d.Parameters) (U : isothermal_euler_3d.State) (DU : isothermal_euler_3d.SpatialGradient) :
     (isothermal_euler_3d.xDiffusiveFluxExprs C P U DU).diffusive_flux_rho =
@@ -569,6 +641,18 @@ theorem rlt_corr_right_reconstruction_z_3 (CL : isothermal_euler_3d.Coordinates)
 #print axioms rlt_corr_wavespeed_z_1
 #print axioms rlt_corr_wavespeed_z_2
 #print axioms rlt_corr_wavespeed_z_3
+#print axioms rlt_corr_eigenvalues_x_0
+#print axioms rlt_corr_eigenvalues_x_1
+#print axioms rlt_corr_eigenvalues_x_2
+#print axioms rlt_corr_eigenvalues_x_3
+#print axioms rlt_corr_eigenvalues_y_0
+#print axioms rlt_corr_eigenvalues_y_1
+#print axioms rlt_corr_eigenvalues_y_2
+#print axioms rlt_corr_eigenvalues_y_3
+#print axioms rlt_corr_eigenvalues_z_0
+#print axioms rlt_corr_eigenvalues_z_1
+#print axioms rlt_corr_eigenvalues_z_2
+#print axioms rlt_corr_eigenvalues_z_3
 #print axioms rlt_corr_diffusive_flux_x_0
 #print axioms rlt_corr_diffusive_flux_x_1
 #print axioms rlt_corr_diffusive_flux_x_2

@@ -40,6 +40,24 @@ theorem rlt_corr_wavespeed_x_2 (C : compressible_euler_1d.Coordinates) (P : comp
       ((U.mom / U.rho) + (Real.sqrt ((P.gas_gamma * ((P.gas_gamma - (1 : ℝ)) * (U.energy - (((1 : ℝ) / (2 : ℝ)) * ((U.mom * U.mom) / U.rho))))) / U.rho))) := by
   rfl
 
+-- eigenvalues[x] component [0] -> xFluxJacobianEigenExprs.lambda1
+theorem rlt_corr_eigenvalues_x_0 (C : compressible_euler_1d.Coordinates) (P : compressible_euler_1d.Parameters) (U : compressible_euler_1d.State) :
+    (compressible_euler_1d.xFluxJacobianEigenExprs C P U).lambda1 =
+      ((U.mom / U.rho) - (Real.sqrt ((P.gas_gamma * ((P.gas_gamma - (1 : ℝ)) * (U.energy - (((1 : ℝ) / (2 : ℝ)) * ((U.mom * U.mom) / U.rho))))) / U.rho))) := by
+  rfl
+
+-- eigenvalues[x] component [1] -> xFluxJacobianEigenExprs.lambda2
+theorem rlt_corr_eigenvalues_x_1 (C : compressible_euler_1d.Coordinates) (P : compressible_euler_1d.Parameters) (U : compressible_euler_1d.State) :
+    (compressible_euler_1d.xFluxJacobianEigenExprs C P U).lambda2 =
+      (U.mom / U.rho) := by
+  rfl
+
+-- eigenvalues[x] component [2] -> xFluxJacobianEigenExprs.lambda3
+theorem rlt_corr_eigenvalues_x_2 (C : compressible_euler_1d.Coordinates) (P : compressible_euler_1d.Parameters) (U : compressible_euler_1d.State) :
+    (compressible_euler_1d.xFluxJacobianEigenExprs C P U).lambda3 =
+      ((U.mom / U.rho) + (Real.sqrt ((P.gas_gamma * ((P.gas_gamma - (1 : ℝ)) * (U.energy - (((1 : ℝ) / (2 : ℝ)) * ((U.mom * U.mom) / U.rho))))) / U.rho))) := by
+  rfl
+
 -- diffusive_flux[x] component [0] -> xDiffusiveFluxExprs.diffusive_flux_rho
 theorem rlt_corr_diffusive_flux_x_0 (C : compressible_euler_1d.Coordinates) (P : compressible_euler_1d.Parameters) (U : compressible_euler_1d.State) (DU : compressible_euler_1d.SpatialGradient) :
     (compressible_euler_1d.xDiffusiveFluxExprs C P U DU).diffusive_flux_rho =
@@ -149,6 +167,9 @@ theorem rlt_corr_right_reconstruction_x_2 (CL : compressible_euler_1d.Coordinate
 #print axioms rlt_corr_wavespeed_x_0
 #print axioms rlt_corr_wavespeed_x_1
 #print axioms rlt_corr_wavespeed_x_2
+#print axioms rlt_corr_eigenvalues_x_0
+#print axioms rlt_corr_eigenvalues_x_1
+#print axioms rlt_corr_eigenvalues_x_2
 #print axioms rlt_corr_diffusive_flux_x_0
 #print axioms rlt_corr_diffusive_flux_x_1
 #print axioms rlt_corr_diffusive_flux_x_2

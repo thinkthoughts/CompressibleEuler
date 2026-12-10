@@ -12,6 +12,9 @@ C_GROUP = {'_state': 'U', '_parameters': 'P', '_coordinates': 'C', '_gradient': 
 KINDS = [
     ('flux', 'physics', 'fluxes', '{d}FluxExprs', '{m}_{d}_flux'),
     ('wavespeed', 'physics', 'wavespeeds', '{d}WaveSpeedExprs', '{m}_{d}_wavespeed'),
+    # Lean names these 'eigenvalues of the flux Jacobian'; the specification and C name them wave
+    # speeds. Compared Racket->Lean and Lean->C only (Racket->C is the wavespeed row above).
+    ('eigenvalues', 'physics', 'wavespeeds', '{d}FluxJacobianEigenExprs', '{m}_{d}_wavespeed'),
     ('diffusive_flux', 'physics', 'diffusive-fluxes', '{d}DiffusiveFluxExprs', '{m}_{d}_diffusive_flux'),
     ('waves', 'scheme', 'waves', '{d}WaveFamilyExprs', '{m}_{s}_{d}_wave_family'),
     ('speeds', 'scheme', 'speeds', '{d}SpeedFamilyExprs', '{m}_{s}_{d}_speed_family'),

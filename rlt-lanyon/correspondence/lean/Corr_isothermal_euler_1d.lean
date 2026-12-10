@@ -28,6 +28,18 @@ theorem rlt_corr_wavespeed_x_1 (C : isothermal_euler_1d.Coordinates) (P : isothe
       ((U.mom / U.rho) + P.vt) := by
   rfl
 
+-- eigenvalues[x] component [0] -> xFluxJacobianEigenExprs.lambda1
+theorem rlt_corr_eigenvalues_x_0 (C : isothermal_euler_1d.Coordinates) (P : isothermal_euler_1d.Parameters) (U : isothermal_euler_1d.State) :
+    (isothermal_euler_1d.xFluxJacobianEigenExprs C P U).lambda1 =
+      ((U.mom / U.rho) - P.vt) := by
+  rfl
+
+-- eigenvalues[x] component [1] -> xFluxJacobianEigenExprs.lambda2
+theorem rlt_corr_eigenvalues_x_1 (C : isothermal_euler_1d.Coordinates) (P : isothermal_euler_1d.Parameters) (U : isothermal_euler_1d.State) :
+    (isothermal_euler_1d.xFluxJacobianEigenExprs C P U).lambda2 =
+      ((U.mom / U.rho) + P.vt) := by
+  rfl
+
 -- diffusive_flux[x] component [0] -> xDiffusiveFluxExprs.diffusive_flux_rho
 theorem rlt_corr_diffusive_flux_x_0 (C : isothermal_euler_1d.Coordinates) (P : isothermal_euler_1d.Parameters) (U : isothermal_euler_1d.State) (DU : isothermal_euler_1d.SpatialGradient) :
     (isothermal_euler_1d.xDiffusiveFluxExprs C P U DU).diffusive_flux_rho =
@@ -105,6 +117,8 @@ theorem rlt_corr_right_reconstruction_x_1 (CL : isothermal_euler_1d.Coordinates)
 #print axioms rlt_corr_flux_x_1
 #print axioms rlt_corr_wavespeed_x_0
 #print axioms rlt_corr_wavespeed_x_1
+#print axioms rlt_corr_eigenvalues_x_0
+#print axioms rlt_corr_eigenvalues_x_1
 #print axioms rlt_corr_diffusive_flux_x_0
 #print axioms rlt_corr_diffusive_flux_x_1
 #print axioms rlt_corr_waves_x_0_0

@@ -1,7 +1,7 @@
 {
  "c_differential": [
   {
-   "cases_per_kernel": 401,
+   "cases_per_kernel": 406,
    "flags": [
     "-std=c11",
     "-O0",
@@ -10,12 +10,12 @@
    "kernels": 29,
    "mismatch_examples": [],
    "mismatches": 0,
-   "nan_values": 1338,
+   "nan_values": 1510,
    "seed": 20261210,
-   "values_compared": 46516
+   "values_compared": 47096
   },
   {
-   "cases_per_kernel": 401,
+   "cases_per_kernel": 406,
    "flags": [
     "-std=c11",
     "-O2",
@@ -24,10 +24,18 @@
    "kernels": 29,
    "mismatch_examples": [],
    "mismatches": 0,
-   "nan_values": 1338,
+   "nan_values": 1510,
    "seed": 20261210,
-   "values_compared": 46516
+   "values_compared": 47096
   }
+ ],
+ "c_differential_edge_cases": [
+  "negative_pressure",
+  "zero_density",
+  "overflow",
+  "underflow",
+  "nan_input",
+  "inf_input"
  ],
  "comparisons": [
   {
@@ -38,6 +46,7 @@
    ],
    "ir_size": 1,
    "item": "flux[x]",
+   "kernel_theorem": "rlt_corr_flux_x_0",
    "lean_field": "flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -89,6 +98,7 @@
    ],
    "ir_size": 11,
    "item": "flux[x]",
+   "kernel_theorem": "rlt_corr_flux_x_1",
    "lean_field": "flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -140,6 +150,7 @@
    ],
    "ir_size": 5,
    "item": "flux[x]",
+   "kernel_theorem": "rlt_corr_flux_x_2",
    "lean_field": "flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -191,6 +202,7 @@
    ],
    "ir_size": 5,
    "item": "flux[x]",
+   "kernel_theorem": "rlt_corr_flux_x_3",
    "lean_field": "flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -242,6 +254,7 @@
    ],
    "ir_size": 1,
    "item": "flux[y]",
+   "kernel_theorem": "rlt_corr_flux_y_0",
    "lean_field": "flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -293,6 +306,7 @@
    ],
    "ir_size": 5,
    "item": "flux[y]",
+   "kernel_theorem": "rlt_corr_flux_y_1",
    "lean_field": "flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -344,6 +358,7 @@
    ],
    "ir_size": 11,
    "item": "flux[y]",
+   "kernel_theorem": "rlt_corr_flux_y_2",
    "lean_field": "flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -395,6 +410,7 @@
    ],
    "ir_size": 5,
    "item": "flux[y]",
+   "kernel_theorem": "rlt_corr_flux_y_3",
    "lean_field": "flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -446,6 +462,7 @@
    ],
    "ir_size": 1,
    "item": "flux[z]",
+   "kernel_theorem": "rlt_corr_flux_z_0",
    "lean_field": "flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -497,6 +514,7 @@
    ],
    "ir_size": 5,
    "item": "flux[z]",
+   "kernel_theorem": "rlt_corr_flux_z_1",
    "lean_field": "flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -548,6 +566,7 @@
    ],
    "ir_size": 5,
    "item": "flux[z]",
+   "kernel_theorem": "rlt_corr_flux_z_2",
    "lean_field": "flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -599,6 +618,7 @@
    ],
    "ir_size": 11,
    "item": "flux[z]",
+   "kernel_theorem": "rlt_corr_flux_z_3",
    "lean_field": "flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -650,6 +670,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[x]",
+   "kernel_theorem": "rlt_corr_wavespeed_x_0",
    "lean_field": "mu1",
    "pair": "racket->lean",
    "rules": [
@@ -701,6 +722,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[x]",
+   "kernel_theorem": "rlt_corr_wavespeed_x_1",
    "lean_field": "mu2",
    "pair": "racket->lean",
    "rules": [
@@ -752,6 +774,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[x]",
+   "kernel_theorem": "rlt_corr_wavespeed_x_2",
    "lean_field": "mu3",
    "pair": "racket->lean",
    "rules": [
@@ -803,6 +826,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[x]",
+   "kernel_theorem": "rlt_corr_wavespeed_x_3",
    "lean_field": "mu4",
    "pair": "racket->lean",
    "rules": [
@@ -854,6 +878,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[y]",
+   "kernel_theorem": "rlt_corr_wavespeed_y_0",
    "lean_field": "mu1",
    "pair": "racket->lean",
    "rules": [
@@ -905,6 +930,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[y]",
+   "kernel_theorem": "rlt_corr_wavespeed_y_1",
    "lean_field": "mu2",
    "pair": "racket->lean",
    "rules": [
@@ -956,6 +982,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[y]",
+   "kernel_theorem": "rlt_corr_wavespeed_y_2",
    "lean_field": "mu3",
    "pair": "racket->lean",
    "rules": [
@@ -1007,6 +1034,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[y]",
+   "kernel_theorem": "rlt_corr_wavespeed_y_3",
    "lean_field": "mu4",
    "pair": "racket->lean",
    "rules": [
@@ -1058,6 +1086,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[z]",
+   "kernel_theorem": "rlt_corr_wavespeed_z_0",
    "lean_field": "mu1",
    "pair": "racket->lean",
    "rules": [
@@ -1109,6 +1138,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[z]",
+   "kernel_theorem": "rlt_corr_wavespeed_z_1",
    "lean_field": "mu2",
    "pair": "racket->lean",
    "rules": [
@@ -1160,6 +1190,7 @@
    ],
    "ir_size": 3,
    "item": "wavespeed[z]",
+   "kernel_theorem": "rlt_corr_wavespeed_z_2",
    "lean_field": "mu3",
    "pair": "racket->lean",
    "rules": [
@@ -1211,6 +1242,7 @@
    ],
    "ir_size": 5,
    "item": "wavespeed[z]",
+   "kernel_theorem": "rlt_corr_wavespeed_z_3",
    "lean_field": "mu4",
    "pair": "racket->lean",
    "rules": [
@@ -1246,6 +1278,426 @@
    "ir_size": 5,
    "item": "wavespeed[z]",
    "lean_field": "mu4",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[x]",
+   "kernel_theorem": "rlt_corr_eigenvalues_x_0",
+   "lean_field": "lambda1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[x]",
+   "lean_field": "lambda1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[x]",
+   "kernel_theorem": "rlt_corr_eigenvalues_x_1",
+   "lean_field": "lambda2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[x]",
+   "lean_field": "lambda2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[x]",
+   "kernel_theorem": "rlt_corr_eigenvalues_x_2",
+   "lean_field": "lambda3",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[x]",
+   "lean_field": "lambda3",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[x]",
+   "kernel_theorem": "rlt_corr_eigenvalues_x_3",
+   "lean_field": "lambda4",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[x]",
+   "lean_field": "lambda4",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[y]",
+   "kernel_theorem": "rlt_corr_eigenvalues_y_0",
+   "lean_field": "lambda1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[y]",
+   "lean_field": "lambda1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[y]",
+   "kernel_theorem": "rlt_corr_eigenvalues_y_1",
+   "lean_field": "lambda2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[y]",
+   "lean_field": "lambda2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[y]",
+   "kernel_theorem": "rlt_corr_eigenvalues_y_2",
+   "lean_field": "lambda3",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[y]",
+   "lean_field": "lambda3",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[y]",
+   "kernel_theorem": "rlt_corr_eigenvalues_y_3",
+   "lean_field": "lambda4",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[y]",
+   "lean_field": "lambda4",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[z]",
+   "kernel_theorem": "rlt_corr_eigenvalues_z_0",
+   "lean_field": "lambda1",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu1",
+   "class": "EXACT",
+   "component": [
+    0
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[z]",
+   "lean_field": "lambda1",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[z]",
+   "kernel_theorem": "rlt_corr_eigenvalues_z_1",
+   "lean_field": "lambda2",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu2",
+   "class": "EXACT",
+   "component": [
+    1
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[z]",
+   "lean_field": "lambda2",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[z]",
+   "kernel_theorem": "rlt_corr_eigenvalues_z_2",
+   "lean_field": "lambda3",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu3",
+   "class": "EXACT",
+   "component": [
+    2
+   ],
+   "ir_size": 3,
+   "item": "eigenvalues[z]",
+   "lean_field": "lambda3",
+   "pair": "lean->c",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[z]",
+   "kernel_theorem": "rlt_corr_eigenvalues_z_3",
+   "lean_field": "lambda4",
+   "pair": "racket->lean",
+   "rules": [
+    "N0",
+    "N1",
+    "N3"
+   ],
+   "status": "PASS"
+  },
+  {
+   "c_field": "mu4",
+   "class": "EXACT",
+   "component": [
+    3
+   ],
+   "ir_size": 5,
+   "item": "eigenvalues[z]",
+   "lean_field": "lambda4",
    "pair": "lean->c",
    "rules": [
     "N0",
@@ -1262,6 +1714,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[x]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_x_0",
    "lean_field": "diffusive_flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -1313,6 +1766,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[x]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_x_1",
    "lean_field": "diffusive_flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -1364,6 +1818,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[x]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_x_2",
    "lean_field": "diffusive_flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -1415,6 +1870,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[x]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_x_3",
    "lean_field": "diffusive_flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -1466,6 +1922,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[y]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_y_0",
    "lean_field": "diffusive_flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -1517,6 +1974,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[y]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_y_1",
    "lean_field": "diffusive_flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -1568,6 +2026,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[y]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_y_2",
    "lean_field": "diffusive_flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -1619,6 +2078,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[y]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_y_3",
    "lean_field": "diffusive_flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -1670,6 +2130,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[z]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_z_0",
    "lean_field": "diffusive_flux_rho",
    "pair": "racket->lean",
    "rules": [
@@ -1721,6 +2182,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[z]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_z_1",
    "lean_field": "diffusive_flux_momx",
    "pair": "racket->lean",
    "rules": [
@@ -1772,6 +2234,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[z]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_z_2",
    "lean_field": "diffusive_flux_momy",
    "pair": "racket->lean",
    "rules": [
@@ -1823,6 +2286,7 @@
    ],
    "ir_size": 1,
    "item": "diffusive_flux[z]",
+   "kernel_theorem": "rlt_corr_diffusive_flux_z_3",
    "lean_field": "diffusive_flux_momz",
    "pair": "racket->lean",
    "rules": [
@@ -1875,6 +2339,7 @@
    ],
    "ir_size": 37,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_0_0",
    "lean_field": "wave1.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -1937,6 +2402,7 @@
    ],
    "ir_size": 57,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_0_1",
    "lean_field": "wave1.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -1999,6 +2465,7 @@
    ],
    "ir_size": 45,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_0_2",
    "lean_field": "wave1.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2061,6 +2528,7 @@
    ],
    "ir_size": 45,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_0_3",
    "lean_field": "wave1.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2123,6 +2591,7 @@
    ],
    "ir_size": 37,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_1_0",
    "lean_field": "wave2.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2185,6 +2654,7 @@
    ],
    "ir_size": 57,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_1_1",
    "lean_field": "wave2.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2247,6 +2717,7 @@
    ],
    "ir_size": 45,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_1_2",
    "lean_field": "wave2.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2309,6 +2780,7 @@
    ],
    "ir_size": 45,
    "item": "waves[x]",
+   "kernel_theorem": "rlt_corr_waves_x_1_3",
    "lean_field": "wave2.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2371,6 +2843,7 @@
    ],
    "ir_size": 37,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_0_0",
    "lean_field": "wave1.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2433,6 +2906,7 @@
    ],
    "ir_size": 45,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_0_1",
    "lean_field": "wave1.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2495,6 +2969,7 @@
    ],
    "ir_size": 57,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_0_2",
    "lean_field": "wave1.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2557,6 +3032,7 @@
    ],
    "ir_size": 45,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_0_3",
    "lean_field": "wave1.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2619,6 +3095,7 @@
    ],
    "ir_size": 37,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_1_0",
    "lean_field": "wave2.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2681,6 +3158,7 @@
    ],
    "ir_size": 45,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_1_1",
    "lean_field": "wave2.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2743,6 +3221,7 @@
    ],
    "ir_size": 57,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_1_2",
    "lean_field": "wave2.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2805,6 +3284,7 @@
    ],
    "ir_size": 45,
    "item": "waves[y]",
+   "kernel_theorem": "rlt_corr_waves_y_1_3",
    "lean_field": "wave2.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2867,6 +3347,7 @@
    ],
    "ir_size": 37,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_0_0",
    "lean_field": "wave1.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2929,6 +3410,7 @@
    ],
    "ir_size": 45,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_0_1",
    "lean_field": "wave1.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -2991,6 +3473,7 @@
    ],
    "ir_size": 45,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_0_2",
    "lean_field": "wave1.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3053,6 +3536,7 @@
    ],
    "ir_size": 57,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_0_3",
    "lean_field": "wave1.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3115,6 +3599,7 @@
    ],
    "ir_size": 37,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_1_0",
    "lean_field": "wave2.wave_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3177,6 +3662,7 @@
    ],
    "ir_size": 45,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_1_1",
    "lean_field": "wave2.wave_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3239,6 +3725,7 @@
    ],
    "ir_size": 45,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_1_2",
    "lean_field": "wave2.wave_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3301,6 +3788,7 @@
    ],
    "ir_size": 57,
    "item": "waves[z]",
+   "kernel_theorem": "rlt_corr_waves_z_1_3",
    "lean_field": "wave2.wave_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3362,6 +3850,7 @@
    ],
    "ir_size": 28,
    "item": "speeds[x]",
+   "kernel_theorem": "rlt_corr_speeds_x_0",
    "lean_field": "speed1",
    "pair": "racket->lean",
    "rules": [
@@ -3413,6 +3902,7 @@
    ],
    "ir_size": 27,
    "item": "speeds[x]",
+   "kernel_theorem": "rlt_corr_speeds_x_1",
    "lean_field": "speed2",
    "pair": "racket->lean",
    "rules": [
@@ -3464,6 +3954,7 @@
    ],
    "ir_size": 28,
    "item": "speeds[y]",
+   "kernel_theorem": "rlt_corr_speeds_y_0",
    "lean_field": "speed1",
    "pair": "racket->lean",
    "rules": [
@@ -3515,6 +4006,7 @@
    ],
    "ir_size": 27,
    "item": "speeds[y]",
+   "kernel_theorem": "rlt_corr_speeds_y_1",
    "lean_field": "speed2",
    "pair": "racket->lean",
    "rules": [
@@ -3566,6 +4058,7 @@
    ],
    "ir_size": 28,
    "item": "speeds[z]",
+   "kernel_theorem": "rlt_corr_speeds_z_0",
    "lean_field": "speed1",
    "pair": "racket->lean",
    "rules": [
@@ -3617,6 +4110,7 @@
    ],
    "ir_size": 27,
    "item": "speeds[z]",
+   "kernel_theorem": "rlt_corr_speeds_z_1",
    "lean_field": "speed2",
    "pair": "racket->lean",
    "rules": [
@@ -3668,6 +4162,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_x_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3727,6 +4222,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_x_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3786,6 +4282,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_x_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3845,6 +4342,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_x_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3904,6 +4402,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_y_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -3963,6 +4462,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_y_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4022,6 +4522,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_y_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4081,6 +4582,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_y_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4140,6 +4642,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_z_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4199,6 +4702,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_z_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4258,6 +4762,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_z_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4317,6 +4822,7 @@
    ],
    "ir_size": 23,
    "item": "left_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_left_reconstruction_z_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4376,6 +4882,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_x_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4435,6 +4942,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_x_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4494,6 +5002,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_x_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4553,6 +5062,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[x]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_x_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4612,6 +5122,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_y_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4671,6 +5182,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_y_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4730,6 +5242,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_y_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4789,6 +5302,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[y]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_y_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4848,6 +5362,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_z_0",
    "lean_field": "reconstruction_rho",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4907,6 +5422,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_z_1",
    "lean_field": "reconstruction_momx",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -4966,6 +5482,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_z_2",
    "lean_field": "reconstruction_momy",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -5025,6 +5542,7 @@
    ],
    "ir_size": 23,
    "item": "right_reconstruction[z]",
+   "kernel_theorem": "rlt_corr_right_reconstruction_z_3",
    "lean_field": "reconstruction_momz",
    "literal_normalizations": [
     "1/2:dec~ratio"
@@ -5594,11 +6112,12 @@
    "status": "PASS"
   },
   {
-   "class": "MISSING",
+   "class": "OPEN",
    "component": [],
    "item": "state-assumptions",
    "note": "no Lean definition or theorem hypothesis carries this condition",
    "pair": "racket->lean",
+   "reason": "MISSING_COUNTERPART",
    "status": "OPEN"
   },
   {
@@ -5615,11 +6134,444 @@
    "status": "PASS"
   },
   {
-   "class": "MISSING",
+   "class": "OPEN",
    "component": [],
    "item": "parameters-assumptions",
    "note": "no Lean definition or theorem hypothesis carries this condition",
    "pair": "racket->lean",
+   "reason": "MISSING_COUNTERPART",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[x]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[y]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[z]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[x]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[y]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[z]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "xFluctuationSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "xFluxJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "xStateJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "xWaveSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "yFluctuationSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "yFluxJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "yStateJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "yWaveSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "zFluctuationSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "zFluxJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "zStateJumpExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "zWaveSumExprs",
+   "note": "Lean definition used by upstream theorems; no specification or C counterpart",
+   "pair": "lean-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_diffusive_fluxes",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_fluxes",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_left_fluctuations",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_left_reconstruction",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_right_fluctuations",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_right_reconstruction",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_speeds",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_waves",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "create_wavespeeds",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_x_fluctuations_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_x_left_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_x_right_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_x_waves_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_x_waves_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_y_fluctuations_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_y_left_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_y_right_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_y_waves_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_y_waves_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_z_fluctuations_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_z_left_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_z_right_fluctuations_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_z_waves_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_lax_friedrichs_z_waves_valid",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_x_left_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_x_right_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_y_left_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_y_right_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_z_left_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "isothermal_euler_3d_minmod_z_right_reconstruction_consistent",
+   "note": "C runtime self-check (absolute tolerance); counterpart is an upstream Lean theorem, not an expression",
+   "pair": "c-only",
+   "reason": "UNMATCHED",
    "status": "OPEN"
   }
  ],
@@ -5698,9 +6650,619 @@
   }
  ],
  "errors": [],
+ "excluded": {
+  "c_non_expression": [
+   "main"
+  ],
+  "lean_aggregators": [
+   "isothermal_euler_3d.diffusiveFluxes",
+   "isothermal_euler_3d.fluxJacobianEigenvalues",
+   "isothermal_euler_3d.fluxJacobians",
+   "isothermal_euler_3d.fluxes",
+   "isothermal_euler_3d.wavespeeds",
+   "isothermal_euler_3d_lax_friedrichs.fluctuationSums",
+   "isothermal_euler_3d_lax_friedrichs.fluxJumps",
+   "isothermal_euler_3d_lax_friedrichs.leftFluctuations",
+   "isothermal_euler_3d_lax_friedrichs.rightFluctuations",
+   "isothermal_euler_3d_lax_friedrichs.speeds",
+   "isothermal_euler_3d_lax_friedrichs.stateJumps",
+   "isothermal_euler_3d_lax_friedrichs.waveSums",
+   "isothermal_euler_3d_lax_friedrichs.waves",
+   "isothermal_euler_3d_minmod.leftReconstruction",
+   "isothermal_euler_3d_minmod.rightReconstruction"
+  ],
+  "reason": "aggregators only bundle references to compared kernels; create_* fill dispatch tables; main is an empty driver"
+ },
  "label": "isothermal_euler_3d",
  "model": "isothermal_euler_3d",
+ "model_status": "PARTIAL",
  "pressure": [],
+ "proved": [
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[x]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[y]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "flux_jacobian[z]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "flux Jacobian vs derivative of flux",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[x]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[y]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  },
+  {
+   "class": "OPEN",
+   "component": [],
+   "item": "characteristic_speeds[z]",
+   "pair": "lean-internal",
+   "reason": "NO_FORMAL_PROOF",
+   "relation": "eigenvalue expressions vs roots of the Jacobian characteristic polynomial",
+   "status": "OPEN"
+  }
+ ],
+ "semantic_cases": [
+  {
+   "c_ieee": "2.0",
+   "case": "negative_pressure",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "2",
+   "racket_flonum": "2.0"
+  },
+  {
+   "c_ieee": "5.0",
+   "case": "negative_pressure",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "5",
+   "racket_flonum": "5.0"
+  },
+  {
+   "c_ieee": "4.0",
+   "case": "negative_pressure",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "4",
+   "racket_flonum": "4.0"
+  },
+  {
+   "c_ieee": "4.0",
+   "case": "negative_pressure",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "4",
+   "racket_flonum": "4.0"
+  },
+  {
+   "c_ieee": "1.0",
+   "case": "negative_pressure",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1",
+   "racket_flonum": "1.0"
+  },
+  {
+   "c_ieee": "2.0",
+   "case": "negative_pressure",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "2",
+   "racket_flonum": "2.0"
+  },
+  {
+   "c_ieee": "2.0",
+   "case": "negative_pressure",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "2",
+   "racket_flonum": "2.0"
+  },
+  {
+   "c_ieee": "3.0",
+   "case": "negative_pressure",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "3",
+   "racket_flonum": "3.0"
+  },
+  {
+   "c_ieee": "true",
+   "case": "negative_pressure",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "true"
+  },
+  {
+   "c_ieee": "1.0",
+   "case": "zero_density",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "1",
+   "racket_flonum": "1.0"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "0",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "0",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "0",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "-1",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "0",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "0",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "zero_density",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "false",
+   "case": "zero_density",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "false"
+  },
+  {
+   "c_ieee": "1.4e+154",
+   "case": "overflow",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.400000E+154",
+   "racket_flonum": "1.4e+154"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "overflow",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.960000E+308",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "overflow",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.960000E+308",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "overflow",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.960000E+308",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "1.4e+154",
+   "case": "overflow",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.400000E+154",
+   "racket_flonum": "1.4e+154"
+  },
+  {
+   "c_ieee": "1.4e+154",
+   "case": "overflow",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.400000E+154",
+   "racket_flonum": "1.4e+154"
+  },
+  {
+   "c_ieee": "1.4e+154",
+   "case": "overflow",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.400000E+154",
+   "racket_flonum": "1.4e+154"
+  },
+  {
+   "c_ieee": "1.4e+154",
+   "case": "overflow",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.400000E+154",
+   "racket_flonum": "1.4e+154"
+  },
+  {
+   "c_ieee": "true",
+   "case": "overflow",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "true"
+  },
+  {
+   "c_ieee": "1e-200",
+   "case": "underflow",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.000000E-200",
+   "racket_flonum": "1e-200"
+  },
+  {
+   "c_ieee": "1e+300",
+   "case": "underflow",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.000000E+300",
+   "racket_flonum": "1e+300"
+  },
+  {
+   "c_ieee": "0.0",
+   "case": "underflow",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.000000E-700",
+   "racket_flonum": "0.0"
+  },
+  {
+   "c_ieee": "0.0",
+   "case": "underflow",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.000000E-700",
+   "racket_flonum": "0.0"
+  },
+  {
+   "c_ieee": "-1.0",
+   "case": "underflow",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "-1",
+   "racket_flonum": "-1.0"
+  },
+  {
+   "c_ieee": "0.0",
+   "case": "underflow",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.000000E-500",
+   "racket_flonum": "0.0"
+  },
+  {
+   "c_ieee": "0.0",
+   "case": "underflow",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.000000E-500",
+   "racket_flonum": "0.0"
+  },
+  {
+   "c_ieee": "1.0",
+   "case": "underflow",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1",
+   "racket_flonum": "1.0"
+  },
+  {
+   "c_ieee": "true",
+   "case": "underflow",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "true"
+  },
+  {
+   "c_ieee": "0.5",
+   "case": "nan_input",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "0.5",
+   "racket_flonum": "0.5"
+  },
+  {
+   "c_ieee": "1.25",
+   "case": "nan_input",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "1.25",
+   "racket_flonum": "1.25"
+  },
+  {
+   "c_ieee": "0.25",
+   "case": "nan_input",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "0.25",
+   "racket_flonum": "0.25"
+  },
+  {
+   "c_ieee": "0.25",
+   "case": "nan_input",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "0.25",
+   "racket_flonum": "0.25"
+  },
+  {
+   "c_ieee": "-0.5",
+   "case": "nan_input",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "-0.5",
+   "racket_flonum": "-0.5"
+  },
+  {
+   "c_ieee": "0.5",
+   "case": "nan_input",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "0.5",
+   "racket_flonum": "0.5"
+  },
+  {
+   "c_ieee": "0.5",
+   "case": "nan_input",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "0.5",
+   "racket_flonum": "0.5"
+  },
+  {
+   "c_ieee": "1.5",
+   "case": "nan_input",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "1.5",
+   "racket_flonum": "1.5"
+  },
+  {
+   "c_ieee": "true",
+   "case": "nan_input",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "true"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    0
+   ],
+   "item": "flux[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    1
+   ],
+   "item": "flux[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    2
+   ],
+   "item": "flux[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    3
+   ],
+   "item": "flux[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    0
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    1
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    2
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "inf",
+   "case": "inf_input",
+   "component": [
+    3
+   ],
+   "item": "wavespeed[x]",
+   "lean_real": "not representable (\u211d has no NaN/\u221e)",
+   "racket_flonum": "inf"
+  },
+  {
+   "c_ieee": "true",
+   "case": "inf_input",
+   "component": [],
+   "item": "state_valid",
+   "lean_real": "no Lean counterpart",
+   "racket_flonum": "true"
+  }
+ ],
  "semantics": [
   {
    "component": [
@@ -6102,6 +7664,210 @@
    },
    "ieee754_equivalence": "OPEN",
    "item": "wavespeed[z]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    3
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[x]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    3
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[y]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    0
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[z]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    1
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[z]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    2
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[z]",
+   "symbolic": "PASS"
+  },
+  {
+   "component": [
+    3
+   ],
+   "hazards": {
+    "abs": 0,
+    "comparison": 0,
+    "division": [
+     "rho"
+    ],
+    "max_min": 0,
+    "sqrt": []
+   },
+   "ieee754_equivalence": "OPEN",
+   "item": "eigenvalues[z]",
    "symbolic": "PASS"
   },
   {
@@ -7704,6 +9470,12 @@
   }
  },
  "summary": {
+  "by_class": {
+   "EXACT": 200,
+   "NORMALIZED": 120,
+   "OPEN": 50
+  },
+  "c-only:OPEN:UNMATCHED": 30,
   "declarations": {
    "coordinates": "PASS",
    "parameters": "PASS",
@@ -7711,83 +9483,16 @@
   },
   "errors": 0,
   "fail": 0,
-  "fail_including_differential": 0,
-  "lean->c:PASS": 114,
-  "racket->c:PASS": 92,
-  "racket->lean:OPEN": 2,
-  "racket->lean:PASS": 90
- },
- "unmatched": {
-  "c_only": [
-   "create_diffusive_fluxes",
-   "create_fluxes",
-   "create_left_fluctuations",
-   "create_left_reconstruction",
-   "create_right_fluctuations",
-   "create_right_reconstruction",
-   "create_speeds",
-   "create_waves",
-   "create_wavespeeds",
-   "isothermal_euler_3d_lax_friedrichs_x_fluctuations_valid",
-   "isothermal_euler_3d_lax_friedrichs_x_left_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_x_right_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_x_waves_consistent",
-   "isothermal_euler_3d_lax_friedrichs_x_waves_valid",
-   "isothermal_euler_3d_lax_friedrichs_y_fluctuations_valid",
-   "isothermal_euler_3d_lax_friedrichs_y_left_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_y_right_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_y_waves_consistent",
-   "isothermal_euler_3d_lax_friedrichs_y_waves_valid",
-   "isothermal_euler_3d_lax_friedrichs_z_fluctuations_valid",
-   "isothermal_euler_3d_lax_friedrichs_z_left_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_z_right_fluctuations_consistent",
-   "isothermal_euler_3d_lax_friedrichs_z_waves_consistent",
-   "isothermal_euler_3d_lax_friedrichs_z_waves_valid",
-   "isothermal_euler_3d_minmod_x_left_reconstruction_consistent",
-   "isothermal_euler_3d_minmod_x_right_reconstruction_consistent",
-   "isothermal_euler_3d_minmod_y_left_reconstruction_consistent",
-   "isothermal_euler_3d_minmod_y_right_reconstruction_consistent",
-   "isothermal_euler_3d_minmod_z_left_reconstruction_consistent",
-   "isothermal_euler_3d_minmod_z_right_reconstruction_consistent",
-   "main"
-  ],
-  "lean_aggregators": [
-   "isothermal_euler_3d.diffusiveFluxes",
-   "isothermal_euler_3d.fluxJacobianEigenvalues",
-   "isothermal_euler_3d.fluxJacobians",
-   "isothermal_euler_3d.fluxes",
-   "isothermal_euler_3d.wavespeeds",
-   "isothermal_euler_3d_lax_friedrichs.fluctuationSums",
-   "isothermal_euler_3d_lax_friedrichs.fluxJumps",
-   "isothermal_euler_3d_lax_friedrichs.leftFluctuations",
-   "isothermal_euler_3d_lax_friedrichs.rightFluctuations",
-   "isothermal_euler_3d_lax_friedrichs.speeds",
-   "isothermal_euler_3d_lax_friedrichs.stateJumps",
-   "isothermal_euler_3d_lax_friedrichs.waveSums",
-   "isothermal_euler_3d_lax_friedrichs.waves",
-   "isothermal_euler_3d_minmod.leftReconstruction",
-   "isothermal_euler_3d_minmod.rightReconstruction"
-  ],
-  "lean_only": [
-   "isothermal_euler_3d.xFluxJacobianEigenExprs",
-   "isothermal_euler_3d.xFluxJacobianExprs",
-   "isothermal_euler_3d.yFluxJacobianEigenExprs",
-   "isothermal_euler_3d.yFluxJacobianExprs",
-   "isothermal_euler_3d.zFluxJacobianEigenExprs",
-   "isothermal_euler_3d.zFluxJacobianExprs",
-   "isothermal_euler_3d_lax_friedrichs.xFluctuationSumExprs",
-   "isothermal_euler_3d_lax_friedrichs.xFluxJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.xStateJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.xWaveSumExprs",
-   "isothermal_euler_3d_lax_friedrichs.yFluctuationSumExprs",
-   "isothermal_euler_3d_lax_friedrichs.yFluxJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.yStateJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.yWaveSumExprs",
-   "isothermal_euler_3d_lax_friedrichs.zFluctuationSumExprs",
-   "isothermal_euler_3d_lax_friedrichs.zFluxJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.zStateJumpExprs",
-   "isothermal_euler_3d_lax_friedrichs.zWaveSumExprs"
-  ]
+  "lean->c:EXACT": 54,
+  "lean->c:NORMALIZED": 72,
+  "lean-internal:OPEN:NO_FORMAL_PROOF": 6,
+  "lean-only:OPEN:UNMATCHED": 12,
+  "model_status": "PARTIAL",
+  "racket->c:EXACT": 92,
+  "racket->lean:EXACT": 54,
+  "racket->lean:NORMALIZED": 48,
+  "racket->lean:OPEN:MISSING_COUNTERPART": 2,
+  "unsupported": 0
  },
  "validity": {
   "lean_theorem_hypotheses": {
@@ -7813,6 +9518,5 @@
    "c": "(rho > 0)",
    "racket": "(rho > 0)"
   }
- },
- "witness": null
+ }
 }

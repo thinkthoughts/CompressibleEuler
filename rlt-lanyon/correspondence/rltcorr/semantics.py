@@ -47,7 +47,10 @@ def lean_real(e, env, flags):
         if ex is not None:
             return ex
         flags.add('approx')
-        return math.sqrt(float(a))
+        # 20-significant-digit rational approximation via integer square root (no float overflow)
+        n, d = a.numerator, a.denominator
+        scale = 10 ** 40
+        return Fraction(math.isqrt(n * d * scale), d * 10 ** 20)
     b = lean_real(e[2], env, flags)
     if isinstance(a, float) or isinstance(b, float):
         a, b = float(a), float(b)
