@@ -1,0 +1,166 @@
+== environment
+date: 2026-12-10T18:33:53Z
+HEAD: f96f0175c395a0a5727fe2e8b80d6d19f80557e4 (rlt-lanyon-001)
+Python 3.13.18
+
+   0: backtrace::backtrace::trace::<<backtrace::capture::Backtrace>::create::{closure#0}>
+   1: <backtrace::capture::Backtrace>::create
+   2: <error_chain::backtrace::imp::InternalBacktrace>::new
+   3: <error_chain::State as core::default::Default>::default
+   4: <elan::config::Cfg>::toolchain_for_dir
+   5: elan_init::proxy_mode::main
+   6: elan_init::main
+   7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+   8: std::rt::lang_start::<()>::{closure#0}
+   9: std::rt::lang_start_internal
+  10: main
+
+== [S] source identity
+PASS: every upstream file byte-identical to a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+PASS: 001A Lean sources and package byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+05056a1d622ca9770ac55c1b88584ef71b9f7194c606fbd546dc89951eb80af8  specifications/compressible_euler_1d.rkt
+3b43882dda55f8c8b1d9528091194e258003ff916818613856b6a2c5b61cd17f  specifications/isothermal_euler_1d.rkt
+b0b491f0fd9486af17984d82a77212d4061747e6e41ffb08dc97be53e190a9cd  specifications/compressible_euler_2d.rkt
+9a27d6e422da3e5a326f991371e688414ee83b7bfa25958318600bbfc4415092  specifications/isothermal_euler_2d.rkt
+1cc362e688c122e5437f674639f0277c41f8fa31533d2a6ce8f789b01a831500  specifications/compressible_euler_3d.rkt
+ec468a0f30888ad60bf5f173604a2b4003692af1bc6ffb3a8639d8b789bcdea7  specifications/isothermal_euler_3d.rkt
+== [G] generate Lean validity predicates; compare with the committed modules
+compressible_euler_1d: StateValid: U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ); ParametersValid: P.gas_gamma > (1 : ℝ)
+isothermal_euler_1d: StateValid: U.rho > (0 : ℝ); ParametersValid: P.vt > (0 : ℝ)
+compressible_euler_2d: StateValid: U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ); ParametersValid: P.gas_gamma > (1 : ℝ)
+isothermal_euler_2d: StateValid: U.rho > (0 : ℝ); ParametersValid: P.vt > (0 : ℝ)
+compressible_euler_3d: StateValid: U.rho > (0 : ℝ) ∧ U.energy > (0 : ℝ); ParametersValid: P.gas_gamma > (1 : ℝ)
+isothermal_euler_3d: StateValid: U.rho > (0 : ℝ); ParametersValid: P.vt > (0 : ℝ)
+PASS: 6 committed generated modules equal fresh generator output
+== [T] oracle, three-way correspondence (Racket / generated Lean / published C), mutations, shared defects
+ok
+test_assumption_mutations (test_validity.Mutations.test_assumption_mutations) ... ok
+test_stale_rejections_are_mismatches (test_validity.Mutations.test_stale_rejections_are_mismatches) ... ok
+test_oracle_rejects_unsupported (test_validity.SharedDefects.test_oracle_rejects_unsupported) ... ok
+test_reader_defect (test_validity.SharedDefects.test_reader_defect) ... ok
+test_reader_rejects_foreign_predicate (test_validity.SharedDefects.test_reader_rejects_foreign_predicate) ... ok
+test_renderer_defect (test_validity.SharedDefects.test_renderer_defect) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.596s
+
+OK
+PASS: validity tests
+== [R] machine-readable coverage report
+validity coverage: PASS=82 FAIL=0 OPEN=17
+PASS: report/validity-coverage.json reproduced byte for byte
+== [K] build the 001C Lean library (generated predicates, correspondence and implication theorems)
+Build completed successfully (8681 jobs).
+PASS: RLTValidity builds without warnings or errors
+51
+  RLTValidity.Admissibility.CompressibleEuler1D.Valid.energy_pos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.Valid.gamma_gt_one: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.Valid.rho_pos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.admissible_iff_valid_and_pressure_pos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.det_jac_sub_smul_general: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.diag_entry_is_root: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.diagonalizable_iff_pressure_pos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.energy_pos_of_admissible: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.jac_ne_smul_one: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.jacobian_is_derivative_of_valid: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.not_diagonalizable_of_radicand_nonpos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.root_eq_u_of_radicand_nonpos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.soundSpeedSq_pos_iff: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.strictly_ordered_iff_pressure_pos: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_and_pressure_pos_imp_admissible: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_iff: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_not_sufficient_diagonalizable: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_not_sufficient_strict: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_witness: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.valid_zero_pressure_witness: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.CompressibleEuler1D.witness_outside_admissible: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.IsothermalEuler1D.charEq_iff: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.IsothermalEuler1D.det_jac_sub_smul: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.IsothermalEuler1D.diagonalization: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.IsothermalEuler1D.strictly_ordered: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.IsothermalEuler1D.valid_iff: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.compressible_2d_repeated: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.compressible_2d_valid_acoustic_collapse: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.compressible_3d_repeated: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.compressible_3d_valid_acoustic_collapse: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.isothermal_2d_ordered: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.isothermal_3d_ordered: [propext, Classical.choice, Quot.sound]
+  RLTValidity.Admissibility.MultiD.isothermal_3d_repeated: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_1d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_1d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_1d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_2d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_2d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_2d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_3d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_3d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.compressible_euler_3d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_1d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_1d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_1d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_2d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_2d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_2d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_3d.ParametersValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_3d.StateValid_iff_spec: [propext, Classical.choice, Quot.sound]
+  RLTValidity.isothermal_euler_3d.Valid_iff_spec: [propext, Classical.choice, Quot.sound]
+PASS: 51 declarations, each depending only on propext, Classical.choice, Quot.sound
+== [M] Lean kernel tracks specification changes (stale predicates rejected, regenerated modules accepted)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> mom)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  compressible_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 1.0 -> 2.0)
+  compressible_euler_1d: PASS: 7 regenerated mutant modules check cleanly
+  compressible_euler_1d: RESULT: PASS
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> mom)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  isothermal_euler_1d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 0.0 -> 1.0)
+  isothermal_euler_1d: PASS: 7 regenerated mutant modules check cleanly
+  isothermal_euler_1d: RESULT: PASS
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> momx)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  compressible_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 1.0 -> 2.0)
+  compressible_euler_2d: PASS: 7 regenerated mutant modules check cleanly
+  compressible_euler_2d: RESULT: PASS
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> momx)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  isothermal_euler_2d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 0.0 -> 1.0)
+  isothermal_euler_2d: PASS: 7 regenerated mutant modules check cleanly
+  isothermal_euler_2d: RESULT: PASS
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> momx)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  compressible_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 1.0 -> 2.0)
+  compressible_euler_3d: PASS: 7 regenerated mutant modules check cleanly
+  compressible_euler_3d: RESULT: PASS
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_0 (state: strict -> non-strict)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_1 (parameters: strict -> non-strict)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_2 (state: first assumption removed)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_3 (parameters: assumption removed)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_4 (state: rho -> momx)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_5 (state: constant 0.0 -> 1.0)
+  isothermal_euler_3d: PASS: stale predicate rejected by Lean inside theorem stale_6 (parameters: constant 0.0 -> 1.0)
+  isothermal_euler_3d: PASS: 7 regenerated mutant modules check cleanly
+  isothermal_euler_3d: RESULT: PASS
+PASS: all stale predicates rejected by Lean; all regenerated mutant modules check
+== ALL REQUIRED 001C CHECKS PASSED
+exit=0 secs=876

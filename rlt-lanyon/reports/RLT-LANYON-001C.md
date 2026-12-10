@@ -4,6 +4,7 @@
 - Generated predicates: 18 (`StateValid`, `ParametersValid`, `Valid` × 6 models), each corresponding to the specification. Two independent paths agree, checked by the Lean kernel, an independent oracle, and the published C.
 - Kernel-checked declarations: 51, standard axioms only.
 - Coverage report: PASS 82, FAIL 0, OPEN 17.
+- Fresh GitHub clone of `f96f017` with an empty `.lake`: ALL REQUIRED 001C CHECKS PASSED in 876 s; log in `correspondence/evidence/verify-001c-fresh-clone-f96f017.log`.
 - Independent VPS replay: pending.
 - Upstream: no issue or PR.
 
@@ -131,7 +132,7 @@ The script runs these stages:
 - **[K]** build `RLTValidity` (no warnings), then audit the axioms of all 51 declarations;
 - **[M]** Lean stale/fresh checks for all six models.
 
-It takes about 5 minutes once the upstream modules are built, and about 25 minutes from an empty `.lake` on 2 cores. 001B's `verify-001b.sh` still passes unchanged; its unit-test discovery now also runs the 9 validity tests.
+It takes about 5 minutes once the upstream modules are built, and about 15 minutes from an empty `.lake` on 2 cores (876 s measured). 001B's `verify-001b.sh` still passes unchanged; its unit-test discovery now also runs the 9 validity tests.
 
 ## 8. Recommended next stage
 
