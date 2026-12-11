@@ -1,0 +1,2649 @@
+{
+ "F1": {
+  "compressible_euler_2d": {
+   "gamma=0": {
+    "agree": true,
+    "expected": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "gamma=1": {
+    "agree": true,
+    "expected": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "p=0 (E = rho|u|^2/2), gamma symbolic": {
+    "agree": true,
+    "expected": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     2,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "compressible_euler_3d": {
+   "gamma=0": {
+    "agree": true,
+    "expected": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "gamma=1": {
+    "agree": true,
+    "expected": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "p=0 (E = rho|u|^2/2), gamma symbolic": {
+    "agree": true,
+    "expected": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "isothermal_euler_2d": {
+   "vt=0": {
+    "agree": true,
+    "expected": [
+     1,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "isothermal_euler_3d": {
+   "vt=0": {
+    "agree": true,
+    "expected": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "ranks_of_powers": [
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "F2": [
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    2,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    2,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    2,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    2,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "V",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "isothermal_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "vt": "0"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    2,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 2,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "1",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3/5",
+    "4/5"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    3,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "7/5"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "3"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "-1/2"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "A",
+   "expected (rank, nullity, index)": [
+    2,
+    3,
+    3
+   ],
+   "index": 3,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 3,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "0"
+   },
+   "rank": 2
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "5",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "0",
+    "0"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1/3",
+    "2/3",
+    "2/3"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  },
+  {
+   "agree": true,
+   "case": "B",
+   "expected (rank, nullity, index)": [
+    1,
+    4,
+    2
+   ],
+   "index": 2,
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "2",
+    "-1"
+   ],
+   "nullity": 4,
+   "params": {
+    "energy": "7/2",
+    "gas_gamma": "1"
+   },
+   "rank": 1
+  }
+ ],
+ "F3": [
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "75",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "None",
+   "m": [
+    "4",
+    "3"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 2,
+    "curve": "(t^2, m + t n)",
+    "limit": "8",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "None",
+   "m": [
+    "-2",
+    "0"
+   ],
+   "model": "isothermal_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "9",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0",
+    "0"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "None",
+   "m": [
+    "-2",
+    "-1",
+    "0"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t^2, m + t n)",
+    "limit": "-27",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0",
+    "0"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "None",
+   "m": [
+    "1",
+    "0",
+    "0"
+   ],
+   "model": "isothermal_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "303/5",
+    "value_at_rho_0": "3/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "3/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "3",
+   "m": [
+    "6",
+    "-8"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "gamma = 3, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "3",
+    "-4"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "gamma = 1, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "-3/2"
+   },
+   "gamma": "0",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "gamma = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "4",
+    "3"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "gamma = 1, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "3"
+   },
+   "gamma": "3",
+   "m": [
+    "4",
+    "3"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "3",
+    "-4"
+   ],
+   "state": "gamma = 3, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 2,
+    "curve": "(t^2, m + t n)",
+    "limit": "34/5",
+    "value_at_rho_0": "2/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "3",
+   "m": [
+    "0",
+    "4"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "gamma = 3, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 2,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "0",
+    "2"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "gamma = 1, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "0",
+   "m": [
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "gamma = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "-2",
+    "0"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "gamma = 1, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 2,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "2"
+   },
+   "gamma": "3",
+   "m": [
+    "-2",
+    "0"
+   ],
+   "model": "compressible_euler_2d",
+   "n": [
+    "0",
+    "2"
+   ],
+   "state": "gamma = 3, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "37/5",
+    "value_at_rho_0": "1/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "1/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 4,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "3",
+   "m": [
+    "2",
+    "-4",
+    "4"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "gamma = 3, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "gamma = 1, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "-1/2"
+   },
+   "gamma": "0",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "gamma = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "-2",
+    "-1",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "gamma = 1, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "1"
+   },
+   "gamma": "3",
+   "m": [
+    "-2",
+    "-1",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "1",
+    "-2",
+    "2"
+   ],
+   "state": "gamma = 3, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t^2, m + t n)",
+    "limit": "-111/5",
+    "value_at_rho_0": "-3/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0",
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 4,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "3",
+   "m": [
+    "0",
+    "0",
+    "-6"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "gamma = 3, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "gamma = 1, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "0",
+   "m": [
+    "1",
+    "1",
+    "1"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "gamma = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "1",
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "gamma = 1, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 3,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "-3"
+   },
+   "gamma": "3",
+   "m": [
+    "1",
+    "0",
+    "0"
+   ],
+   "model": "compressible_euler_3d",
+   "n": [
+    "0",
+    "0",
+    "-3"
+   ],
+   "state": "gamma = 3, n.m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "1",
+    "value_at_rho_0": "1/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0"
+   ],
+   "model": "compressible_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "1/5"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1"
+   ],
+   "model": "compressible_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "generic"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 2,
+    "curve": "(t, m)",
+    "limit": "-oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "3",
+   "m": [
+    "2"
+   ],
+   "model": "compressible_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "gamma = 3, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "1",
+   "m": [
+    "1"
+   ],
+   "model": "compressible_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "gamma = 1, m parallel n"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "-1/2"
+   },
+   "gamma": "0",
+   "m": [
+    "1"
+   ],
+   "model": "compressible_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "gamma = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t^2, m + t n)",
+    "limit": "1",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "0"
+   ],
+   "model": "isothermal_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "m = 0"
+  },
+  {
+   "agree": true,
+   "discontinuity": {
+    "component": 1,
+    "curve": "(t, m)",
+    "limit": "oo",
+    "value_at_rho_0": "0"
+   },
+   "gamma": "7/5",
+   "m": [
+    "1"
+   ],
+   "model": "isothermal_euler_1d",
+   "n": [
+    "1"
+   ],
+   "state": "generic"
+  }
+ ]
+}

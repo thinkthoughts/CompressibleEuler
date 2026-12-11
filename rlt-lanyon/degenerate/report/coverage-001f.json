@@ -1,0 +1,408 @@
+{
+ "stage": "RLT-LANYON-001F",
+ "upstream": "a736aa5f8b17efd225c4692404e2442361d06729",
+ "starting_research_commit": "e9c3502f75ec2a4370879e12946e3bf297283f82",
+ "evidence_classes": {
+  "lean": "kernel-checked; axioms audited by verify-001f.sh",
+  "symbolic_oracle": "SymPy (oracle_degenerate.py), separate from Lean",
+  "mutation": "Lean rejection of mutated 001F text (mutation_check.py)"
+ },
+ "degenerate_eigenstructure": [
+  {
+   "model": "isothermal_euler_2d",
+   "case": "V",
+   "hypotheses": "rho != 0, n != 0, vt = 0",
+   "m": 3,
+   "algebraic_multiplicity": 3,
+   "geometric_multiplicity": 2,
+   "rank": 1,
+   "nilpotency_index": 2,
+   "jordan_type": "(2, 1)",
+   "theorems": [
+    "RLTDegenerate.isothermal_euler_2d.similarV",
+    "RLTDegenerate.isothermal_euler_2d.finrank_kerV",
+    "RLTDegenerate.isothermal_euler_2d.rankV",
+    "RLTDegenerate.isothermal_euler_2d.indexV",
+    "RLTDegenerate.isothermal_euler_2d.algebraic",
+    "RLTDegenerate.isothermal_euler_2d.kerV",
+    "RLTDegenerate.isothermal_euler_2d.jordanV",
+    "RLTDegenerate.isothermal_euler_2d.jbOfV_det"
+   ],
+   "status": "PROVED"
+  },
+  {
+   "model": "isothermal_euler_3d",
+   "case": "V",
+   "hypotheses": "rho != 0, n != 0, vt = 0",
+   "m": 4,
+   "algebraic_multiplicity": 4,
+   "geometric_multiplicity": 3,
+   "rank": 1,
+   "nilpotency_index": 2,
+   "jordan_type": "(2, 1, 1)",
+   "theorems": [
+    "RLTDegenerate.isothermal_euler_3d.similarV",
+    "RLTDegenerate.isothermal_euler_3d.finrank_kerV",
+    "RLTDegenerate.isothermal_euler_3d.rankV",
+    "RLTDegenerate.isothermal_euler_3d.indexV",
+    "RLTDegenerate.isothermal_euler_3d.algebraic",
+    "RLTDegenerate.isothermal_euler_3d.kerV0",
+    "RLTDegenerate.isothermal_euler_3d.kerV1",
+    "RLTDegenerate.isothermal_euler_3d.kerV2",
+    "RLTDegenerate.isothermal_euler_3d.jordanV0",
+    "RLTDegenerate.isothermal_euler_3d.jordanV1",
+    "RLTDegenerate.isothermal_euler_3d.jordanV2",
+    "RLTDegenerate.isothermal_euler_3d.jbOfV0_det",
+    "RLTDegenerate.isothermal_euler_3d.jbOfV1_det",
+    "RLTDegenerate.isothermal_euler_3d.jbOfV2_det"
+   ],
+   "status": "PROVED"
+  },
+  {
+   "model": "compressible_euler_2d",
+   "case": "A",
+   "hypotheses": "rho != 0, n != 0, X = 0, gamma != 1",
+   "m": 4,
+   "algebraic_multiplicity": 4,
+   "geometric_multiplicity": 2,
+   "rank": 2,
+   "nilpotency_index": 3,
+   "jordan_type": "(3, 1)",
+   "theorems": [
+    "RLTDegenerate.compressible_euler_2d.similarA",
+    "RLTDegenerate.compressible_euler_2d.finrank_kerA",
+    "RLTDegenerate.compressible_euler_2d.rankA",
+    "RLTDegenerate.compressible_euler_2d.indexA",
+    "RLTDegenerate.compressible_euler_2d.algebraic",
+    "RLTDegenerate.compressible_euler_2d.kerA",
+    "RLTDegenerate.compressible_euler_2d.jordanA",
+    "RLTDegenerate.compressible_euler_2d.jbOfA_det",
+    "RLTDegenerate.compressible_euler_2d.sq_finrank_kerA",
+    "RLTDegenerate.compressible_euler_2d.valid_zero_pressure",
+    "RLTDegenerate.compressible_euler_2d.conjecture_needs_gamma_ne_one"
+   ],
+   "status": "PROVED"
+  },
+  {
+   "model": "compressible_euler_2d",
+   "case": "B",
+   "hypotheses": "rho != 0, n != 0, gamma = 1 (X = 0)",
+   "m": 4,
+   "algebraic_multiplicity": 4,
+   "geometric_multiplicity": 3,
+   "rank": 1,
+   "nilpotency_index": 2,
+   "jordan_type": "(2, 1, 1)",
+   "theorems": [
+    "RLTDegenerate.compressible_euler_2d.similarB",
+    "RLTDegenerate.compressible_euler_2d.finrank_kerB",
+    "RLTDegenerate.compressible_euler_2d.rankB",
+    "RLTDegenerate.compressible_euler_2d.indexB",
+    "RLTDegenerate.compressible_euler_2d.algebraic",
+    "RLTDegenerate.compressible_euler_2d.kerB",
+    "RLTDegenerate.compressible_euler_2d.jordanB",
+    "RLTDegenerate.compressible_euler_2d.jbOfB_det"
+   ],
+   "status": "PROVED"
+  },
+  {
+   "model": "compressible_euler_3d",
+   "case": "A",
+   "hypotheses": "rho != 0, n != 0, X = 0, gamma != 1",
+   "m": 5,
+   "algebraic_multiplicity": 5,
+   "geometric_multiplicity": 3,
+   "rank": 2,
+   "nilpotency_index": 3,
+   "jordan_type": "(3, 1, 1)",
+   "theorems": [
+    "RLTDegenerate.compressible_euler_3d.similarA",
+    "RLTDegenerate.compressible_euler_3d.finrank_kerA",
+    "RLTDegenerate.compressible_euler_3d.rankA",
+    "RLTDegenerate.compressible_euler_3d.indexA",
+    "RLTDegenerate.compressible_euler_3d.algebraic",
+    "RLTDegenerate.compressible_euler_3d.kerA0",
+    "RLTDegenerate.compressible_euler_3d.kerA1",
+    "RLTDegenerate.compressible_euler_3d.kerA2",
+    "RLTDegenerate.compressible_euler_3d.jordanA0",
+    "RLTDegenerate.compressible_euler_3d.jordanA1",
+    "RLTDegenerate.compressible_euler_3d.jordanA2",
+    "RLTDegenerate.compressible_euler_3d.jbOfA0_det",
+    "RLTDegenerate.compressible_euler_3d.jbOfA1_det",
+    "RLTDegenerate.compressible_euler_3d.jbOfA2_det",
+    "RLTDegenerate.compressible_euler_3d.sq_finrank_kerA",
+    "RLTDegenerate.compressible_euler_3d.valid_zero_pressure",
+    "RLTDegenerate.compressible_euler_3d.conjecture_needs_gamma_ne_one"
+   ],
+   "status": "PROVED"
+  },
+  {
+   "model": "compressible_euler_3d",
+   "case": "B",
+   "hypotheses": "rho != 0, n != 0, gamma = 1 (X = 0)",
+   "m": 5,
+   "algebraic_multiplicity": 5,
+   "geometric_multiplicity": 4,
+   "rank": 1,
+   "nilpotency_index": 2,
+   "jordan_type": "(2, 1, 1, 1)",
+   "theorems": [
+    "RLTDegenerate.compressible_euler_3d.similarB",
+    "RLTDegenerate.compressible_euler_3d.finrank_kerB",
+    "RLTDegenerate.compressible_euler_3d.rankB",
+    "RLTDegenerate.compressible_euler_3d.indexB",
+    "RLTDegenerate.compressible_euler_3d.algebraic",
+    "RLTDegenerate.compressible_euler_3d.kerB0",
+    "RLTDegenerate.compressible_euler_3d.kerB1",
+    "RLTDegenerate.compressible_euler_3d.kerB2",
+    "RLTDegenerate.compressible_euler_3d.jordanB0",
+    "RLTDegenerate.compressible_euler_3d.jordanB1",
+    "RLTDegenerate.compressible_euler_3d.jordanB2",
+    "RLTDegenerate.compressible_euler_3d.jbOfB0_det",
+    "RLTDegenerate.compressible_euler_3d.jbOfB1_det",
+    "RLTDegenerate.compressible_euler_3d.jbOfB2_det"
+   ],
+   "status": "PROVED"
+  }
+ ],
+ "zero_density": [
+  {
+   "item": "OPEN-E1",
+   "statement": "for every n != 0 and every parameter, the totalised directional flux is discontinuous (hence not differentiable) at every rho = 0 state",
+   "status": "PROVED",
+   "theorems": [
+    "RLTDegenerate.isothermal_euler_2d.dir_not_continuousAt_rho_zero",
+    "RLTDegenerate.isothermal_euler_2d.dir_not_differentiableAt_rho_zero",
+    "RLTDegenerate.isothermal_euler_2d.dirFlux_mom",
+    "RLTDegenerate.isothermal_euler_3d.dir_not_continuousAt_rho_zero",
+    "RLTDegenerate.isothermal_euler_3d.dir_not_differentiableAt_rho_zero",
+    "RLTDegenerate.isothermal_euler_3d.dirFlux_mom",
+    "RLTDegenerate.compressible_euler_2d.dir_not_continuousAt_rho_zero",
+    "RLTDegenerate.compressible_euler_2d.dir_not_differentiableAt_rho_zero",
+    "RLTDegenerate.compressible_euler_2d.dirFlux_mom",
+    "RLTDegenerate.compressible_euler_3d.dir_not_continuousAt_rho_zero",
+    "RLTDegenerate.compressible_euler_3d.dir_not_differentiableAt_rho_zero",
+    "RLTDegenerate.compressible_euler_3d.dirFlux_mom",
+    "RLTDegenerate.compressible_not_continuous",
+    "RLTDegenerate.isothermal_not_continuous"
+   ]
+  },
+  {
+   "item": "OPEN-E2",
+   "statement": "for every gamma (no exceptional value), the 001A 1D flux map is discontinuous (hence not differentiable) at every rho = 0 state",
+   "status": "PROVED",
+   "theorems": [
+    "RLTDegenerate.compressible_euler_1d.fluxMap_not_continuousAt_rho_zero",
+    "RLTDegenerate.compressible_euler_1d.fluxMap_not_differentiableAt_rho_zero"
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "claim": "compressible: geometric multiplicity m-2 at X = 0, n != 0 (001E oracle, task table)",
+   "finding": "true exactly when gamma != 1; at gamma = 1 (where X = 0 for every state) it is m-1",
+   "theorem": "RLTDegenerate.compressible_euler_2d.conjecture_needs_gamma_ne_one",
+   "also": "RLTDegenerate.compressible_euler_3d.conjecture_needs_gamma_ne_one"
+  },
+  {
+   "claim": "compressible 1D zero density may need gamma != 0 or gamma != 1",
+   "finding": "no exceptional parameter: discontinuity at every rho = 0 state for every gamma"
+  }
+ ],
+ "symbolic_oracle": {
+  "F1_ranks_of_powers": {
+   "compressible_euler_2d": {
+    "gamma=0": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "gamma=1": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "p=0 (E = rho|u|^2/2), gamma symbolic": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   "compressible_euler_3d": {
+    "gamma=0": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ],
+    "gamma=1": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p=0 (E = rho|u|^2/2), gamma symbolic": [
+     2,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "isothermal_euler_2d": {
+    "vt=0": [
+     1,
+     0,
+     0
+    ]
+   },
+   "isothermal_euler_3d": {
+    "vt=0": [
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "F2_samples": {
+   "agree": 72,
+   "total": 72
+  },
+  "F3_zero_density": {
+   "agree": 47,
+   "total": 47
+  }
+ },
+ "mutations": [
+  {
+   "name": "control-c2dA",
+   "module": "CompressibleEuler2DA",
+   "result": "PASS",
+   "failed": []
+  },
+  {
+   "name": "chain-scaling-c2dA",
+   "module": "CompressibleEuler2DA",
+   "result": "PASS",
+   "failed": [
+    "colA_1",
+    "colA_2",
+    "jbOfA_det",
+    "jordanA",
+    "kerA"
+   ]
+  },
+  {
+   "name": "wrong-block-size-c2dA",
+   "module": "CompressibleEuler2DA",
+   "result": "PASS",
+   "failed": [
+    "colA_2",
+    "jordanA",
+    "kerA"
+   ]
+  },
+  {
+   "name": "wrong-kernel-columns-c2dA",
+   "module": "CompressibleEuler2DA",
+   "result": "PASS",
+   "failed": [
+    "kerA"
+   ]
+  },
+  {
+   "name": "wrong-nullity-c2d",
+   "module": "CompressibleEuler2DDegenerate",
+   "result": "PASS",
+   "failed": [
+    "conjecture_needs_gamma_ne_one",
+    "finrank_kerA",
+    "valid_zero_pressure"
+   ]
+  },
+  {
+   "name": "wrong-index-i2d",
+   "module": "IsothermalEuler2DDegenerate",
+   "result": "PASS",
+   "failed": [
+    "indexV"
+   ]
+  },
+  {
+   "name": "shear-c3dA0",
+   "module": "CompressibleEuler3DA0",
+   "result": "PASS",
+   "failed": [
+    "jbOfA0_det",
+    "jordanA0",
+    "kerA0"
+   ]
+  },
+  {
+   "name": "zero-density-pressure-coefficient",
+   "module": "ZeroDensityModels",
+   "result": "PASS",
+   "failed": [
+    "dirFlux_mom",
+    "dir_not_continuousAt_rho_zero",
+    "dir_not_differentiableAt_rho_zero"
+   ]
+  },
+  {
+   "name": "zero-density-1d-component",
+   "module": "ZeroDensityModels",
+   "result": "PASS",
+   "failed": [
+    "fluxMap_not_continuousAt_rho_zero",
+    "fluxMap_not_differentiableAt_rho_zero"
+   ]
+  }
+ ],
+ "open": [
+  {
+   "id": "OPEN-F1",
+   "class": "mathematical",
+   "statement": "degenerate Jordan structure of the 1D models (compressible at X = 0, isothermal at vt = 0); outside the multidimensional scope"
+  },
+  {
+   "id": "OPEN-F3",
+   "class": "by design",
+   "statement": "IEEE-754 / published C behaviour"
+  },
+  {
+   "id": "OPEN-F4",
+   "class": "by design",
+   "statement": "physical validation"
+  },
+  {
+   "id": "OPEN-F5",
+   "class": "process",
+   "statement": "independent VPS replay of 001F"
+  }
+ ],
+ "totals": {
+  "eigenstructure_cases": {
+   "PROVED": 6
+  },
+  "zero_density_items": {
+   "PROVED": 2
+  },
+  "corrections": 2,
+  "oracle": {
+   "F2": "72/72",
+   "F3": "47/47"
+  },
+  "mutations": {
+   "PASS": 9,
+   "FAIL": 0
+  },
+  "FAIL": 0,
+  "OPEN": 4
+ }
+}

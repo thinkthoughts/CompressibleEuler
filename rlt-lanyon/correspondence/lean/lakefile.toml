@@ -37,3 +37,9 @@ roots = ["RLTHyperbolicity"]
 name = "RLTDirectional"
 srcDir = "../../directional"
 roots = ["RLTDirectional"]
+
+# RLT-LANYON-001F: degenerate eigenstructure and zero-density boundaries (sources under ../../degenerate).
+[[lean_lib]]
+name = "RLTDegenerate"
+srcDir = "../../degenerate"
+roots = ["RLTDegenerate"]

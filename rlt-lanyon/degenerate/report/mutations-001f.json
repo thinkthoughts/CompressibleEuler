@@ -1,0 +1,196 @@
+[
+ {
+  "name": "control-c2dA",
+  "module": "CompressibleEuler2DA",
+  "rationale": "harness control",
+  "theorems_in_file": 7,
+  "failed": [],
+  "must_fail": [],
+  "must_pass": "all 7",
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "chain-scaling-c2dA",
+  "module": "CompressibleEuler2DA",
+  "rationale": "middle chain vector loses its (γ-1) factor",
+  "theorems_in_file": 7,
+  "failed": [
+   "colA_1",
+   "colA_2",
+   "jbOfA_det",
+   "jordanA",
+   "kerA"
+  ],
+  "must_fail": [
+   "colA_1",
+   "colA_2",
+   "jbOfA_det",
+   "jordanA",
+   "kerA"
+  ],
+  "must_pass": [
+   "colA_0",
+   "colA_3"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "wrong-block-size-c2dA",
+  "module": "CompressibleEuler2DA",
+  "rationale": "claims Jordan type (2,1,1) instead of (3,1) for γ ≠ 1",
+  "theorems_in_file": 7,
+  "failed": [
+   "colA_2",
+   "jordanA",
+   "kerA"
+  ],
+  "must_fail": [
+   "colA_2",
+   "jordanA",
+   "kerA"
+  ],
+  "must_pass": [
+   "colA_0",
+   "colA_1",
+   "colA_3",
+   "jbOfA_det"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "wrong-kernel-columns-c2dA",
+  "module": "CompressibleEuler2DA",
+  "rationale": "kernel claimed to be spanned by the chain bottom and middle",
+  "theorems_in_file": 7,
+  "failed": [
+   "kerA"
+  ],
+  "must_fail": [
+   "kerA"
+  ],
+  "must_pass": [
+   "jordanA",
+   "colA_0",
+   "colA_1",
+   "colA_2",
+   "colA_3",
+   "jbOfA_det"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "wrong-nullity-c2d",
+  "module": "CompressibleEuler2DDegenerate",
+  "rationale": "geometric multiplicity m-1 claimed in case γ ≠ 1",
+  "theorems_in_file": 14,
+  "failed": [
+   "conjecture_needs_gamma_ne_one",
+   "finrank_kerA",
+   "valid_zero_pressure"
+  ],
+  "must_fail": [
+   "finrank_kerA",
+   "conjecture_needs_gamma_ne_one"
+  ],
+  "must_pass": [
+   "rankA",
+   "indexA",
+   "finrank_kerB",
+   "similarA",
+   "similarB"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "wrong-index-i2d",
+  "module": "IsothermalEuler2DDegenerate",
+  "rationale": "nilpotency index 3 claimed at vt = 0",
+  "theorems_in_file": 6,
+  "failed": [
+   "indexV"
+  ],
+  "must_fail": [
+   "indexV"
+  ],
+  "must_pass": [
+   "finrank_kerV",
+   "rankV",
+   "similarV"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "shear-c3dA0",
+  "module": "CompressibleEuler3DA0",
+  "rationale": "two transverse vectors made dependent: still kernel vectors, no longer a basis",
+  "theorems_in_file": 8,
+  "failed": [
+   "jbOfA0_det",
+   "jordanA0",
+   "kerA0"
+  ],
+  "must_fail": [
+   "jbOfA0_det",
+   "jordanA0",
+   "kerA0"
+  ],
+  "must_pass": [
+   "colA0_0",
+   "colA0_1",
+   "colA0_2",
+   "colA0_3",
+   "colA0_4"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "zero-density-pressure-coefficient",
+  "module": "ZeroDensityModels",
+  "rationale": "compressible 2D/3D: Euler identity with the wrong pressure coefficient",
+  "theorems_in_file": 20,
+  "failed": [
+   "dirFlux_mom",
+   "dir_not_continuousAt_rho_zero",
+   "dir_not_differentiableAt_rho_zero"
+  ],
+  "must_fail": [
+   "dirFlux_mom",
+   "dir_not_continuousAt_rho_zero",
+   "dir_not_differentiableAt_rho_zero"
+  ],
+  "must_pass": [
+   "dirFlux_energy",
+   "emb_continuous",
+   "fluxMap_not_continuousAt_rho_zero"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "zero-density-1d-component",
+  "module": "ZeroDensityModels",
+  "rationale": "momentum functional replaced by the energy component (1D)",
+  "theorems_in_file": 20,
+  "failed": [
+   "fluxMap_not_continuousAt_rho_zero",
+   "fluxMap_not_differentiableAt_rho_zero"
+  ],
+  "must_fail": [
+   "fluxMap_not_continuousAt_rho_zero",
+   "fluxMap_not_differentiableAt_rho_zero"
+  ],
+  "must_pass": [
+   "dir_not_continuousAt_rho_zero",
+   "dirFlux_mom"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ }
+]

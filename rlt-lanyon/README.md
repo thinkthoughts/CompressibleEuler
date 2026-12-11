@@ -21,6 +21,8 @@ Every file outside `rlt-lanyon/` stays byte-identical to upstream commit
 | `scripts/verify-001d.sh` | 001D entry point (`--full-regression` also re-runs 001B and 001C) |
 | `directional/` | 001E: `RLTDirectional/` Lean modules (arbitrary-direction Jacobians, eigenbases, ρ = 0, refutations), `gen_directional.py`, SymPy oracle, mutation harness, `report/` |
 | `scripts/verify-001e.sh` | 001E entry point (`--full-regression` also re-runs 001B–001D) |
+| `degenerate/` | 001F: `RLTDegenerate/` Lean modules (Jordan bases at X = 0, kernel/rank/index transfer, zero-density theorems), `gen_degenerate.py`, SymPy oracle, mutation harness, `report/` |
+| `scripts/verify-001f.sh` | 001F entry point (`--full-regression` also re-runs 001B–001E) |
 
 Toolchain: Lean `v4.32.0`, Mathlib `v4.32.0` (`81a5d257`); see `lean-toolchain` and `lake-manifest.json`.
 The upstream proof file is compiled verbatim as module `compressible_euler_1d` (`srcDir = "../proofs"`).
@@ -74,3 +76,15 @@ RLT-LANYON-001E (2026-12-10): `bash rlt-lanyon/scripts/verify-001e.sh`.
 - **OPEN:** 6.
 
 Report: `reports/RLT-LANYON-001E.md`.
+
+RLT-LANYON-001F (2026-12-10): `bash rlt-lanyon/scripts/verify-001f.sh`.
+- **Degenerate eigenstructure** (X = 0, ρ ≠ 0, n ≠ 0): proved for all four multidimensional models, with explicit kernels, exact geometric multiplicity, rank, nilpotency index and Jordan type.
+- **Compressible:** for γ ≠ 1 (including p = 0 under `Valid`), geometric multiplicity m − 2 and Jordan type (3, 1, …).
+- **γ = 1 correction:** at γ = 1 the geometric multiplicity is m − 1, a kernel-checked correction to the earlier m − 2 prediction.
+- **Isothermal** (vt = 0): geometric multiplicity m − 1, Jordan type (2, 1, …).
+- **Zero density:** for every n ≠ 0 and every parameter, the totalised directional flux is discontinuous at every ρ = 0 state. The same holds for 001A's 1D `fluxMap` for every γ.
+- **Theorems:** 184 kernel-checked (598 audited across 001D–001F).
+- **Independent checks:** the SymPy oracle agrees (F2 72/72, F3 47/47); mutation runs 9/9 PASS.
+- **OPEN:** 4.
+
+Report: `reports/RLT-LANYON-001F.md`.
