@@ -19,6 +19,8 @@ Every file outside `rlt-lanyon/` stays byte-identical to upstream commit
 | `scripts/verify-001c.sh` | 001C entry point |
 | `hyperbolicity/` | 001D: `RLTHyperbolicity/` Lean modules (generic lemmas, 4×4/5×5 determinants, per-model hyperbolicity, refutations), `gen_hyperbolicity.py`, SymPy oracle, Lean mutation harness, `report/` (coverage, oracle, mutations) |
 | `scripts/verify-001d.sh` | 001D entry point (`--full-regression` also re-runs 001B and 001C) |
+| `directional/` | 001E: `RLTDirectional/` Lean modules (arbitrary-direction Jacobians, eigenbases, ρ = 0, refutations), `gen_directional.py`, SymPy oracle, mutation harness, `report/` |
+| `scripts/verify-001e.sh` | 001E entry point (`--full-regression` also re-runs 001B–001D) |
 
 Toolchain: Lean `v4.32.0`, Mathlib `v4.32.0` (`81a5d257`); see `lean-toolchain` and `lake-manifest.json`.
 The upstream proof file is compiled verbatim as module `compressible_euler_1d` (`srcDir = "../proofs"`).
@@ -59,3 +61,16 @@ RLT-LANYON-001D (2026-12-10): `bash rlt-lanyon/scripts/verify-001d.sh`.
 - **OPEN:** 5, including arbitrary-direction hyperbolicity.
 
 Report: `reports/RLT-LANYON-001D.md`.
+
+RLT-LANYON-001E (2026-12-10): `bash rlt-lanyon/scripts/verify-001e.sh`.
+- **Directional Jacobian:** for every direction n, `A(n) = Σ nᵢ Aᵢ` is the derivative of `F(n, ·) = Σ nᵢ Fᵢ` (ρ ≠ 0).
+- **Characteristic polynomial:** `det(A(n) − μI) = (−1)^m (μ−q)^(m−2) ((μ−q)² − (n·n)X)`, proved from the published matrices.
+- **Compressible 2D/3D:** under `Valid` and n ≠ 0, A(n) is real-diagonalizable exactly when p > 0.
+- **Isothermal 2D/3D:** for ρ ≠ 0 and n ≠ 0, exactly when vt ≠ 0; `Valid` suffices.
+- **Zero direction:** A(0) = 0, always diagonalizable.
+- **ρ = 0:** the totalised Lean flux is differentiable at no state with ρ = 0, so ρ ≠ 0 is necessary.
+- **Theorems:** 203 kernel-checked (414 audited together with 001D).
+- **Independent checks:** the SymPy oracle agrees on 70 cases; mutation runs 7/7 PASS.
+- **OPEN:** 6.
+
+Report: `reports/RLT-LANYON-001E.md`.

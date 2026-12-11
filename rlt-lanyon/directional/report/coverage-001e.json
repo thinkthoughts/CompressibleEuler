@@ -1,0 +1,739 @@
+{
+ "stage": "RLT-LANYON-001E",
+ "upstream": "a736aa5f8b17efd225c4692404e2442361d06729",
+ "starting_research_commit": "0f96e711046b35201c3caf8632a5aa2fd4e15d07",
+ "evidence_classes": {
+  "lean": "kernel-checked; axioms audited by verify-001e.sh",
+  "symbolic_oracle": "SymPy (oracle_directional.py), separate from Lean",
+  "mutation": "Lean rejection of mutated 001E definitions (mutation_check.py)"
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "question": "A(n) is the Fréchet derivative of F(n,.)",
+   "status": "PROVED",
+   "scope": "all four models, every n, rho != 0"
+  },
+  {
+   "id": "Q2",
+   "question": "det(A(n) - mu I) = (-1)^m (mu-q)^(m-2) ((mu-q)^2 - rX) (conjectured target)",
+   "status": "PROVED",
+   "scope": "all four models, every n, rho != 0; proved from the published matrices"
+  },
+  {
+   "id": "Q3",
+   "question": "compressible: Valid, n != 0 -> (RealDiagonalizable A(n) <-> p > 0)",
+   "status": "PROVED",
+   "scope": "compressible 2D and 3D"
+  },
+  {
+   "id": "Q4",
+   "question": "isothermal: rho != 0, n != 0 -> (RealDiagonalizable A(n) <-> vt != 0); Valid suffices",
+   "status": "PROVED",
+   "scope": "isothermal 2D and 3D"
+  },
+  {
+   "id": "Q5",
+   "question": "A(0) = 0 and is real-diagonalizable regardless of pressure or vt",
+   "status": "PROVED",
+   "scope": "all four models, every state"
+  },
+  {
+   "id": "Q6",
+   "question": "explicit eigenbasis for n != 0 without dividing by |n|; geometric multiplicity m-2 of q",
+   "status": "PROVED",
+   "scope": "2D: one basis; 3D: three bases, one for each nonzero component of n"
+  },
+  {
+   "id": "Q7",
+   "question": "001D OPEN-D1: rho != 0 necessary for the derivative theorems",
+   "status": "PROVED",
+   "scope": "totalised Lean coordinate fluxes of isothermal 1D and all 10 multidimensional directions: differentiable at no rho = 0 state; directional flux along each axis likewise"
+  }
+ ],
+ "properties": {
+  "isothermal_euler_2d": {
+   "E1_directional_derivative": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_hasFDerivAt",
+     "RLTDirectional.isothermal_euler_2d.dir_fderiv"
+    ],
+    "note": "composed from the 001D coordinate derivative theorems",
+    "status": "PASS"
+   },
+   "E2_characteristic_polynomial": {
+    "hyp": "rho != 0; every n",
+    "statement": "det(A(n) - mu I) = (-1)^3 (mu - q)^1 ((mu - q)^2 - (n.n) X)",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_det"
+    ],
+    "status": "PASS"
+   },
+   "E3_roots": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_roots"
+    ],
+    "status": "PASS"
+   },
+   "E4_multiplicities": {
+    "hyp": "rho != 0",
+    "statement": "split over q -+ sqrt((n.n)X) with q of multiplicity m-2 iff X >= 0 (n != 0); single root q of multiplicity m iff (n.n)X = 0; acoustic separation iff X > 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_det_split_iff",
+     "RLTDirectional.isothermal_euler_2d.dir_det_degenerate",
+     "RLTDirectional.isothermal_euler_2d.dir_acoustic_separated_iff"
+    ],
+    "status": "PASS"
+   },
+   "E5_eigenbasis": {
+    "hyp": "rho != 0, n != 0, vt != 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_diagonalization",
+     "RLTDirectional.isothermal_euler_2d.dir_advective_eigenvectors",
+     "RLTDirectional.isothermal_euler_2d.dir_eigen_core",
+     "RLTDirectional.isothermal_euler_2d.eigvecOf_det",
+     "RLTDirectional.isothermal_euler_2d.shear_orthogonal",
+     "RLTDirectional.isothermal_euler_2d.dir_col_0",
+     "RLTDirectional.isothermal_euler_2d.dir_col_1",
+     "RLTDirectional.isothermal_euler_2d.dir_col_2"
+    ],
+    "status": "PASS"
+   },
+   "E6_criterion": {
+    "hyp": "rho != 0, n != 0",
+    "statement": "RealDiagonalizable A(n) <-> vt != 0 (n != 0, rho != 0); Valid suffices",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_diagonalizable_iff",
+     "RLTDirectional.isothermal_euler_2d.dir_ne_smul_one",
+     "RLTDirectional.isothermal_euler_2d.dir_diagonalizable_of_valid"
+    ],
+    "status": "PASS"
+   },
+   "E7_zero_direction": {
+    "hyp": "none (every state, including rho = 0)",
+    "statement": "A(0) = 0, F(0, .) = 0, RealDiagonalizable A(0)",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dir_zero"
+    ],
+    "status": "PASS"
+   },
+   "E8_coordinate_axes_vs_001D": {
+    "hyp": "none",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.dirJac_single_x",
+     "RLTDirectional.isothermal_euler_2d.dirJac_single_y",
+     "RLTDirectional.isothermal_euler_2d.dirFluxMap_single_x",
+     "RLTDirectional.isothermal_euler_2d.dirFluxMap_single_y",
+     "RLTDirectional.isothermal_euler_2d.proj_single_x",
+     "RLTDirectional.isothermal_euler_2d.proj_single_y",
+     "RLTDirectional.isothermal_euler_2d.dirEigvec_single_x",
+     "RLTDirectional.isothermal_euler_2d.dirEigvec_single_y"
+    ],
+    "status": "PASS"
+   },
+   "E9_boundary_witnesses": {
+    "hyp": "explicit states",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.witness_vt_zero"
+    ],
+    "status": "PASS"
+   },
+   "E10_rho_zero_not_differentiable": {
+    "hyp": "rho = 0 (every such state, every parameter)",
+    "statement": "the totalised Lean coordinate flux (and the directional flux on each axis) is differentiable at no state with rho = 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_2d.x_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_2d.y_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_2d.dir_single_x_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_2d.dir_single_y_not_differentiableAt_rho_zero"
+    ],
+    "status": "PASS"
+   }
+  },
+  "isothermal_euler_3d": {
+   "E1_directional_derivative": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_hasFDerivAt",
+     "RLTDirectional.isothermal_euler_3d.dir_fderiv"
+    ],
+    "note": "composed from the 001D coordinate derivative theorems",
+    "status": "PASS"
+   },
+   "E2_characteristic_polynomial": {
+    "hyp": "rho != 0; every n",
+    "statement": "det(A(n) - mu I) = (-1)^4 (mu - q)^2 ((mu - q)^2 - (n.n) X)",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_det"
+    ],
+    "status": "PASS"
+   },
+   "E3_roots": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_roots"
+    ],
+    "status": "PASS"
+   },
+   "E4_multiplicities": {
+    "hyp": "rho != 0",
+    "statement": "split over q -+ sqrt((n.n)X) with q of multiplicity m-2 iff X >= 0 (n != 0); single root q of multiplicity m iff (n.n)X = 0; acoustic separation iff X > 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_det_split_iff",
+     "RLTDirectional.isothermal_euler_3d.dir_det_degenerate",
+     "RLTDirectional.isothermal_euler_3d.dir_acoustic_separated_iff"
+    ],
+    "status": "PASS"
+   },
+   "E5_eigenbasis": {
+    "hyp": "rho != 0, n != 0, vt != 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_diagonalization",
+     "RLTDirectional.isothermal_euler_3d.dir_advective_eigenvectors",
+     "RLTDirectional.isothermal_euler_3d.dir_eigen_core0",
+     "RLTDirectional.isothermal_euler_3d.dir_eigen_core1",
+     "RLTDirectional.isothermal_euler_3d.dir_eigen_core2",
+     "RLTDirectional.isothermal_euler_3d.eigvecOf0_det",
+     "RLTDirectional.isothermal_euler_3d.eigvecOf1_det",
+     "RLTDirectional.isothermal_euler_3d.eigvecOf2_det",
+     "RLTDirectional.isothermal_euler_3d.shear0_orthogonal",
+     "RLTDirectional.isothermal_euler_3d.shear1_orthogonal",
+     "RLTDirectional.isothermal_euler_3d.shear2_orthogonal",
+     "RLTDirectional.isothermal_euler_3d.dir_col0_0",
+     "RLTDirectional.isothermal_euler_3d.dir_col0_1",
+     "RLTDirectional.isothermal_euler_3d.dir_col0_2",
+     "RLTDirectional.isothermal_euler_3d.dir_col0_3",
+     "RLTDirectional.isothermal_euler_3d.dir_col1_0",
+     "RLTDirectional.isothermal_euler_3d.dir_col1_1",
+     "RLTDirectional.isothermal_euler_3d.dir_col1_2",
+     "RLTDirectional.isothermal_euler_3d.dir_col1_3",
+     "RLTDirectional.isothermal_euler_3d.dir_col2_0",
+     "RLTDirectional.isothermal_euler_3d.dir_col2_1",
+     "RLTDirectional.isothermal_euler_3d.dir_col2_2",
+     "RLTDirectional.isothermal_euler_3d.dir_col2_3"
+    ],
+    "status": "PASS"
+   },
+   "E6_criterion": {
+    "hyp": "rho != 0, n != 0",
+    "statement": "RealDiagonalizable A(n) <-> vt != 0 (n != 0, rho != 0); Valid suffices",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_diagonalizable_iff",
+     "RLTDirectional.isothermal_euler_3d.dir_ne_smul_one",
+     "RLTDirectional.isothermal_euler_3d.dir_diagonalizable_of_valid"
+    ],
+    "status": "PASS"
+   },
+   "E7_zero_direction": {
+    "hyp": "none (every state, including rho = 0)",
+    "statement": "A(0) = 0, F(0, .) = 0, RealDiagonalizable A(0)",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dir_zero"
+    ],
+    "status": "PASS"
+   },
+   "E8_coordinate_axes_vs_001D": {
+    "hyp": "none",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.dirJac_single_x",
+     "RLTDirectional.isothermal_euler_3d.dirJac_single_y",
+     "RLTDirectional.isothermal_euler_3d.dirJac_single_z",
+     "RLTDirectional.isothermal_euler_3d.dirFluxMap_single_x",
+     "RLTDirectional.isothermal_euler_3d.dirFluxMap_single_y",
+     "RLTDirectional.isothermal_euler_3d.dirFluxMap_single_z",
+     "RLTDirectional.isothermal_euler_3d.proj_single_x",
+     "RLTDirectional.isothermal_euler_3d.proj_single_y",
+     "RLTDirectional.isothermal_euler_3d.proj_single_z",
+     "RLTDirectional.isothermal_euler_3d.dirEigvec0_single_x",
+     "RLTDirectional.isothermal_euler_3d.dirEigvec1_single_y",
+     "RLTDirectional.isothermal_euler_3d.dirEigvec2_single_z"
+    ],
+    "status": "PASS"
+   },
+   "E9_boundary_witnesses": {
+    "hyp": "explicit states",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.witness_vt_zero"
+    ],
+    "status": "PASS"
+   },
+   "E10_rho_zero_not_differentiable": {
+    "hyp": "rho = 0 (every such state, every parameter)",
+    "statement": "the totalised Lean coordinate flux (and the directional flux on each axis) is differentiable at no state with rho = 0",
+    "theorems": [
+     "RLTDirectional.isothermal_euler_3d.x_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_3d.y_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_3d.z_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_3d.dir_single_x_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_3d.dir_single_y_not_differentiableAt_rho_zero",
+     "RLTDirectional.isothermal_euler_3d.dir_single_z_not_differentiableAt_rho_zero"
+    ],
+    "status": "PASS"
+   }
+  },
+  "compressible_euler_2d": {
+   "E1_directional_derivative": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_hasFDerivAt",
+     "RLTDirectional.compressible_euler_2d.dir_fderiv"
+    ],
+    "note": "composed from the 001D coordinate derivative theorems",
+    "status": "PASS"
+   },
+   "E2_characteristic_polynomial": {
+    "hyp": "rho != 0; every n",
+    "statement": "det(A(n) - mu I) = (-1)^4 (mu - q)^2 ((mu - q)^2 - (n.n) X)",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_det"
+    ],
+    "status": "PASS"
+   },
+   "E3_roots": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_roots"
+    ],
+    "status": "PASS"
+   },
+   "E4_multiplicities": {
+    "hyp": "rho != 0",
+    "statement": "split over q -+ sqrt((n.n)X) with q of multiplicity m-2 iff X >= 0 (n != 0); single root q of multiplicity m iff (n.n)X = 0; acoustic separation iff X > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_det_split_iff",
+     "RLTDirectional.compressible_euler_2d.dir_det_degenerate",
+     "RLTDirectional.compressible_euler_2d.dir_acoustic_separated_iff"
+    ],
+    "status": "PASS"
+   },
+   "E5_eigenbasis": {
+    "hyp": "rho != 0, n != 0, radicand > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_diagonalization",
+     "RLTDirectional.compressible_euler_2d.dir_advective_eigenvectors",
+     "RLTDirectional.compressible_euler_2d.dir_eigen_core",
+     "RLTDirectional.compressible_euler_2d.eigvecOf_det",
+     "RLTDirectional.compressible_euler_2d.shear_orthogonal",
+     "RLTDirectional.compressible_euler_2d.dir_col_0",
+     "RLTDirectional.compressible_euler_2d.dir_col_1",
+     "RLTDirectional.compressible_euler_2d.dir_col_2",
+     "RLTDirectional.compressible_euler_2d.dir_col_3"
+    ],
+    "status": "PASS"
+   },
+   "E6_criterion": {
+    "hyp": "rho != 0, n != 0",
+    "statement": "RealDiagonalizable A(n) <-> radicand > 0 (n != 0, rho != 0); under Valid <-> p > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_diagonalizable_iff",
+     "RLTDirectional.compressible_euler_2d.dir_ne_smul_one",
+     "RLTDirectional.compressible_euler_2d.dir_diagonalizable_iff_pressure_pos",
+     "RLTDirectional.compressible_euler_2d.all_directions_iff"
+    ],
+    "status": "PASS"
+   },
+   "E7_zero_direction": {
+    "hyp": "none (every state, including rho = 0)",
+    "statement": "A(0) = 0, F(0, .) = 0, RealDiagonalizable A(0)",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dir_zero"
+    ],
+    "status": "PASS"
+   },
+   "E8_coordinate_axes_vs_001D": {
+    "hyp": "none",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.dirJac_single_x",
+     "RLTDirectional.compressible_euler_2d.dirJac_single_y",
+     "RLTDirectional.compressible_euler_2d.dirFluxMap_single_x",
+     "RLTDirectional.compressible_euler_2d.dirFluxMap_single_y",
+     "RLTDirectional.compressible_euler_2d.proj_single_x",
+     "RLTDirectional.compressible_euler_2d.proj_single_y",
+     "RLTDirectional.compressible_euler_2d.dirEigvec_single_x",
+     "RLTDirectional.compressible_euler_2d.dirEigvec_single_y",
+     "RLTDirectional.compressible_euler_2d.dir_criterion_recovers_001D"
+    ],
+    "status": "PASS"
+   },
+   "E9_boundary_witnesses": {
+    "hyp": "explicit states",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.witness_pos_pressure",
+     "RLTDirectional.compressible_euler_2d.witness_neg_pressure",
+     "RLTDirectional.compressible_euler_2d.witness_zero_pressure"
+    ],
+    "status": "PASS"
+   },
+   "E10_rho_zero_not_differentiable": {
+    "hyp": "rho = 0 (every such state, every parameter)",
+    "statement": "the totalised Lean coordinate flux (and the directional flux on each axis) is differentiable at no state with rho = 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_2d.x_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_2d.y_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_2d.dir_single_x_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_2d.dir_single_y_not_differentiableAt_rho_zero"
+    ],
+    "status": "PASS"
+   }
+  },
+  "compressible_euler_3d": {
+   "E1_directional_derivative": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_hasFDerivAt",
+     "RLTDirectional.compressible_euler_3d.dir_fderiv"
+    ],
+    "note": "composed from the 001D coordinate derivative theorems",
+    "status": "PASS"
+   },
+   "E2_characteristic_polynomial": {
+    "hyp": "rho != 0; every n",
+    "statement": "det(A(n) - mu I) = (-1)^5 (mu - q)^3 ((mu - q)^2 - (n.n) X)",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_det"
+    ],
+    "status": "PASS"
+   },
+   "E3_roots": {
+    "hyp": "rho != 0; every n",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_roots"
+    ],
+    "status": "PASS"
+   },
+   "E4_multiplicities": {
+    "hyp": "rho != 0",
+    "statement": "split over q -+ sqrt((n.n)X) with q of multiplicity m-2 iff X >= 0 (n != 0); single root q of multiplicity m iff (n.n)X = 0; acoustic separation iff X > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_det_split_iff",
+     "RLTDirectional.compressible_euler_3d.dir_det_degenerate",
+     "RLTDirectional.compressible_euler_3d.dir_acoustic_separated_iff"
+    ],
+    "status": "PASS"
+   },
+   "E5_eigenbasis": {
+    "hyp": "rho != 0, n != 0, radicand > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_diagonalization",
+     "RLTDirectional.compressible_euler_3d.dir_advective_eigenvectors",
+     "RLTDirectional.compressible_euler_3d.dir_eigen_core0",
+     "RLTDirectional.compressible_euler_3d.dir_eigen_core1",
+     "RLTDirectional.compressible_euler_3d.dir_eigen_core2",
+     "RLTDirectional.compressible_euler_3d.eigvecOf0_det",
+     "RLTDirectional.compressible_euler_3d.eigvecOf1_det",
+     "RLTDirectional.compressible_euler_3d.eigvecOf2_det",
+     "RLTDirectional.compressible_euler_3d.shear0_orthogonal",
+     "RLTDirectional.compressible_euler_3d.shear1_orthogonal",
+     "RLTDirectional.compressible_euler_3d.shear2_orthogonal",
+     "RLTDirectional.compressible_euler_3d.dir_col0_0",
+     "RLTDirectional.compressible_euler_3d.dir_col0_1",
+     "RLTDirectional.compressible_euler_3d.dir_col0_2",
+     "RLTDirectional.compressible_euler_3d.dir_col0_3",
+     "RLTDirectional.compressible_euler_3d.dir_col0_4",
+     "RLTDirectional.compressible_euler_3d.dir_col1_0",
+     "RLTDirectional.compressible_euler_3d.dir_col1_1",
+     "RLTDirectional.compressible_euler_3d.dir_col1_2",
+     "RLTDirectional.compressible_euler_3d.dir_col1_3",
+     "RLTDirectional.compressible_euler_3d.dir_col1_4",
+     "RLTDirectional.compressible_euler_3d.dir_col2_0",
+     "RLTDirectional.compressible_euler_3d.dir_col2_1",
+     "RLTDirectional.compressible_euler_3d.dir_col2_2",
+     "RLTDirectional.compressible_euler_3d.dir_col2_3",
+     "RLTDirectional.compressible_euler_3d.dir_col2_4"
+    ],
+    "status": "PASS"
+   },
+   "E6_criterion": {
+    "hyp": "rho != 0, n != 0",
+    "statement": "RealDiagonalizable A(n) <-> radicand > 0 (n != 0, rho != 0); under Valid <-> p > 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_diagonalizable_iff",
+     "RLTDirectional.compressible_euler_3d.dir_ne_smul_one",
+     "RLTDirectional.compressible_euler_3d.dir_diagonalizable_iff_pressure_pos",
+     "RLTDirectional.compressible_euler_3d.all_directions_iff"
+    ],
+    "status": "PASS"
+   },
+   "E7_zero_direction": {
+    "hyp": "none (every state, including rho = 0)",
+    "statement": "A(0) = 0, F(0, .) = 0, RealDiagonalizable A(0)",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dir_zero"
+    ],
+    "status": "PASS"
+   },
+   "E8_coordinate_axes_vs_001D": {
+    "hyp": "none",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.dirJac_single_x",
+     "RLTDirectional.compressible_euler_3d.dirJac_single_y",
+     "RLTDirectional.compressible_euler_3d.dirJac_single_z",
+     "RLTDirectional.compressible_euler_3d.dirFluxMap_single_x",
+     "RLTDirectional.compressible_euler_3d.dirFluxMap_single_y",
+     "RLTDirectional.compressible_euler_3d.dirFluxMap_single_z",
+     "RLTDirectional.compressible_euler_3d.proj_single_x",
+     "RLTDirectional.compressible_euler_3d.proj_single_y",
+     "RLTDirectional.compressible_euler_3d.proj_single_z",
+     "RLTDirectional.compressible_euler_3d.dirEigvec0_single_x",
+     "RLTDirectional.compressible_euler_3d.dirEigvec1_single_y",
+     "RLTDirectional.compressible_euler_3d.dirEigvec2_single_z",
+     "RLTDirectional.compressible_euler_3d.dir_criterion_recovers_001D"
+    ],
+    "status": "PASS"
+   },
+   "E9_boundary_witnesses": {
+    "hyp": "explicit states",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.witness_pos_pressure",
+     "RLTDirectional.compressible_euler_3d.witness_neg_pressure",
+     "RLTDirectional.compressible_euler_3d.witness_zero_pressure"
+    ],
+    "status": "PASS"
+   },
+   "E10_rho_zero_not_differentiable": {
+    "hyp": "rho = 0 (every such state, every parameter)",
+    "statement": "the totalised Lean coordinate flux (and the directional flux on each axis) is differentiable at no state with rho = 0",
+    "theorems": [
+     "RLTDirectional.compressible_euler_3d.x_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_3d.y_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_3d.z_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_3d.dir_single_x_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_3d.dir_single_y_not_differentiableAt_rho_zero",
+     "RLTDirectional.compressible_euler_3d.dir_single_z_not_differentiableAt_rho_zero"
+    ],
+    "status": "PASS"
+   }
+  }
+ },
+ "refutations": [
+  {
+   "claim_refuted": "compressible criterion without n != 0",
+   "theorem": "RLTDirectional.Refutations.C2.criterion_needs_nonzero_direction",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "compressible 3D criterion without n != 0",
+   "theorem": "RLTDirectional.Refutations.C3.criterion_needs_nonzero_direction",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "isothermal 2D criterion without n != 0",
+   "theorem": "RLTDirectional.Refutations.I2.criterion_needs_nonzero_direction",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "isothermal 3D criterion without n != 0",
+   "theorem": "RLTDirectional.Refutations.I3.criterion_needs_nonzero_direction",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "isothermal 2D: rho != 0 and n != 0 suffice (non-unit n = (3,-4))",
+   "theorem": "RLTDirectional.Refutations.I2.rho_ne_zero_not_sufficient",
+   "status": "PASS"
+  },
+  {
+   "claim_refuted": "isothermal 3D: rho != 0 and n != 0 suffice (n = (0,0,-3))",
+   "theorem": "RLTDirectional.Refutations.I3.rho_ne_zero_not_sufficient",
+   "status": "PASS"
+  }
+ ],
+ "rho_zero_isothermal_1d": [
+  "RLTDirectional.isothermal_euler_1d.x_not_differentiableAt_rho_zero"
+ ],
+ "open": [
+  {
+   "id": "OPEN-E1",
+   "class": "mathematical",
+   "statement": "rho = 0 for the directional flux at a general non-axis n != 0 (only coordinate axes are proved)"
+  },
+  {
+   "id": "OPEN-E2",
+   "class": "mathematical",
+   "statement": "rho = 0 for the compressible 1D flux of 001A (outside the 001D derivative theorems)"
+  },
+  {
+   "id": "OPEN-E3",
+   "class": "mathematical (oracle-only finding)",
+   "statement": "geometric multiplicity of q at X = 0, n != 0: m-2 (compressible) and m-1 (isothermal) in the oracle samples; not proved in Lean (Lean proves non-diagonalizability there)"
+  },
+  {
+   "id": "OPEN-E4",
+   "class": "by design",
+   "statement": "IEEE-754 / published C behaviour of directional quantities"
+  },
+  {
+   "id": "OPEN-E5",
+   "class": "by design",
+   "statement": "physical validation"
+  },
+  {
+   "id": "OPEN-E6",
+   "class": "process",
+   "statement": "independent VPS replay of 001E"
+  }
+ ],
+ "symbolic_oracle": {
+  "isothermal_euler_2d": {
+   "E1": true,
+   "E2": true,
+   "E3_samples": 12,
+   "E3_agree": true
+  },
+  "isothermal_euler_3d": {
+   "E1": true,
+   "E2": true,
+   "E3_samples": 16,
+   "E3_agree": true
+  },
+  "compressible_euler_2d": {
+   "E1": true,
+   "E2": true,
+   "E3_samples": 18,
+   "E3_agree": true
+  },
+  "compressible_euler_3d": {
+   "E1": true,
+   "E2": true,
+   "E3_samples": 24,
+   "E3_agree": true
+  }
+ },
+ "mutations": [
+  {
+   "name": "control-c2d",
+   "module": "CompressibleEuler2D",
+   "result": "PASS",
+   "failed": []
+  },
+  {
+   "name": "dirJac-coefficient-c2d",
+   "module": "CompressibleEuler2D",
+   "result": "PASS",
+   "failed": [
+    "all_directions_iff",
+    "dirJac_single_y",
+    "dir_advective_eigenvectors",
+    "dir_col_0",
+    "dir_col_1",
+    "dir_col_2",
+    "dir_col_3",
+    "dir_criterion_recovers_001D",
+    "dir_det",
+    "dir_det_degenerate",
+    "dir_det_split_iff",
+    "dir_diagonalizable_iff",
+    "dir_diagonalizable_iff_pressure_pos",
+    "dir_diagonalization",
+    "dir_eigen_core",
+    "dir_fderiv",
+    "dir_hasFDerivAt",
+    "dir_ne_smul_one",
+    "dir_roots",
+    "witness_neg_pressure",
+    "witness_pos_pressure",
+    "witness_zero_pressure"
+   ]
+  },
+  {
+   "name": "projected-velocity-c2d",
+   "module": "CompressibleEuler2D",
+   "result": "PASS",
+   "failed": [
+    "all_directions_iff",
+    "dir_advective_eigenvectors",
+    "dir_col_0",
+    "dir_col_1",
+    "dir_col_2",
+    "dir_col_3",
+    "dir_det",
+    "dir_det_degenerate",
+    "dir_det_split_iff",
+    "dir_diagonalizable_iff",
+    "dir_diagonalizable_iff_pressure_pos",
+    "dir_diagonalization",
+    "dir_eigen_core",
+    "dir_roots",
+    "proj_single_y",
+    "witness_neg_pressure",
+    "witness_pos_pressure",
+    "witness_zero_pressure"
+   ]
+  },
+  {
+   "name": "shear-vector-c2d",
+   "module": "CompressibleEuler2D",
+   "result": "PASS",
+   "failed": [
+    "all_directions_iff",
+    "dirEigvec_single_y",
+    "dir_advective_eigenvectors",
+    "dir_col_2",
+    "dir_diagonalizable_iff",
+    "dir_diagonalizable_iff_pressure_pos",
+    "dir_diagonalization",
+    "dir_eigen_core",
+    "eigvecOf_det",
+    "witness_neg_pressure",
+    "witness_pos_pressure",
+    "witness_zero_pressure"
+   ]
+  },
+  {
+   "name": "acoustic-scaling-c2d",
+   "module": "CompressibleEuler2D",
+   "result": "PASS",
+   "failed": [
+    "all_directions_iff",
+    "dir_advective_eigenvectors",
+    "dir_col_0",
+    "dir_diagonalizable_iff",
+    "dir_diagonalizable_iff_pressure_pos",
+    "dir_diagonalization",
+    "dir_eigen_core",
+    "eigvecOf_det",
+    "witness_neg_pressure",
+    "witness_pos_pressure",
+    "witness_zero_pressure"
+   ]
+  },
+  {
+   "name": "control-i3d",
+   "module": "IsothermalEuler3D",
+   "result": "PASS",
+   "failed": []
+  },
+  {
+   "name": "duplicate-shear-i3d",
+   "module": "IsothermalEuler3D",
+   "result": "PASS",
+   "failed": [
+    "dir_eigen_core0",
+    "eigvecOf0_det"
+   ]
+  }
+ ],
+ "totals": {
+  "questions": {
+   "PROVED": 7,
+   "REFUTED": 0,
+   "OPEN": 0
+  },
+  "property_cells": {
+   "PASS": 40,
+   "FAIL": 0
+  },
+  "refutations": {
+   "PASS": 6
+  },
+  "oracle_samples": {
+   "agree": 70
+  },
+  "mutations": {
+   "PASS": 7,
+   "FAIL": 0
+  },
+  "OPEN": 6
+ }
+}

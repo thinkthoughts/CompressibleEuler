@@ -1,0 +1,259 @@
+[
+ {
+  "name": "control-c2d",
+  "module": "CompressibleEuler2D",
+  "parts": [
+   "",
+   "Eigen",
+   "Basis"
+  ],
+  "target_part": null,
+  "rationale": "harness control: unmodified 001E text",
+  "theorems_in_file": 34,
+  "failed": [],
+  "must_fail": [],
+  "must_pass": "all 34",
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "dirJac-coefficient-c2d",
+  "module": "CompressibleEuler2D",
+  "parts": [
+   "",
+   "Eigen",
+   "Basis"
+  ],
+  "target_part": "",
+  "rationale": "A(n) built from x and x instead of x and y",
+  "theorems_in_file": 34,
+  "failed": [
+   "all_directions_iff",
+   "dirJac_single_y",
+   "dir_advective_eigenvectors",
+   "dir_col_0",
+   "dir_col_1",
+   "dir_col_2",
+   "dir_col_3",
+   "dir_criterion_recovers_001D",
+   "dir_det",
+   "dir_det_degenerate",
+   "dir_det_split_iff",
+   "dir_diagonalizable_iff",
+   "dir_diagonalizable_iff_pressure_pos",
+   "dir_diagonalization",
+   "dir_eigen_core",
+   "dir_fderiv",
+   "dir_hasFDerivAt",
+   "dir_ne_smul_one",
+   "dir_roots",
+   "witness_neg_pressure",
+   "witness_pos_pressure",
+   "witness_zero_pressure"
+  ],
+  "must_fail": [
+   "dir_hasFDerivAt",
+   "dir_det",
+   "dir_ne_smul_one",
+   "dir_col_0",
+   "dir_col_3",
+   "dir_eigen_core",
+   "dir_diagonalization",
+   "dir_diagonalizable_iff",
+   "dir_diagonalizable_iff_pressure_pos"
+  ],
+  "must_pass": [
+   "dir_zero",
+   "dirJac_single_x",
+   "proj_single_y",
+   "eigvecOf_det",
+   "shear_orthogonal",
+   "H_sub_ke",
+   "dirEigvec_single_x"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "projected-velocity-c2d",
+  "module": "CompressibleEuler2D",
+  "parts": [
+   "",
+   "Eigen",
+   "Basis"
+  ],
+  "target_part": "",
+  "rationale": "q = n·u uses the x velocity for the y component",
+  "theorems_in_file": 34,
+  "failed": [
+   "all_directions_iff",
+   "dir_advective_eigenvectors",
+   "dir_col_0",
+   "dir_col_1",
+   "dir_col_2",
+   "dir_col_3",
+   "dir_det",
+   "dir_det_degenerate",
+   "dir_det_split_iff",
+   "dir_diagonalizable_iff",
+   "dir_diagonalizable_iff_pressure_pos",
+   "dir_diagonalization",
+   "dir_eigen_core",
+   "dir_roots",
+   "proj_single_y",
+   "witness_neg_pressure",
+   "witness_pos_pressure",
+   "witness_zero_pressure"
+  ],
+  "must_fail": [
+   "dir_det",
+   "dir_roots",
+   "dir_col_0",
+   "dir_col_1",
+   "dir_col_2",
+   "dir_col_3",
+   "dir_eigen_core",
+   "proj_single_y",
+   "dir_diagonalization",
+   "dir_det_split_iff"
+  ],
+  "must_pass": [
+   "dir_hasFDerivAt",
+   "dir_ne_smul_one",
+   "dir_zero",
+   "eigvecOf_det",
+   "shear_orthogonal",
+   "dirJac_single_y"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "shear-vector-c2d",
+  "module": "CompressibleEuler2D",
+  "parts": [
+   "",
+   "Eigen",
+   "Basis"
+  ],
+  "target_part": "Eigen",
+  "rationale": "transverse vector t = (n₁, n₀), not orthogonal to n",
+  "theorems_in_file": 34,
+  "failed": [
+   "all_directions_iff",
+   "dirEigvec_single_y",
+   "dir_advective_eigenvectors",
+   "dir_col_2",
+   "dir_diagonalizable_iff",
+   "dir_diagonalizable_iff_pressure_pos",
+   "dir_diagonalization",
+   "dir_eigen_core",
+   "eigvecOf_det",
+   "witness_neg_pressure",
+   "witness_pos_pressure",
+   "witness_zero_pressure"
+  ],
+  "must_fail": [
+   "dir_col_2",
+   "eigvecOf_det",
+   "dir_eigen_core",
+   "dir_diagonalization",
+   "dirEigvec_single_y"
+  ],
+  "must_pass": [
+   "dir_col_0",
+   "dir_col_1",
+   "dir_col_3",
+   "dir_det",
+   "dir_hasFDerivAt",
+   "dirEigvec_single_x"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "acoustic-scaling-c2d",
+  "module": "CompressibleEuler2D",
+  "parts": [
+   "",
+   "Eigen",
+   "Basis"
+  ],
+  "target_part": "Eigen",
+  "rationale": "acoustic ∓ column: s n scaled by an extra n·n",
+  "theorems_in_file": 34,
+  "failed": [
+   "all_directions_iff",
+   "dir_advective_eigenvectors",
+   "dir_col_0",
+   "dir_diagonalizable_iff",
+   "dir_diagonalizable_iff_pressure_pos",
+   "dir_diagonalization",
+   "dir_eigen_core",
+   "eigvecOf_det",
+   "witness_neg_pressure",
+   "witness_pos_pressure",
+   "witness_zero_pressure"
+  ],
+  "must_fail": [
+   "dir_col_0",
+   "eigvecOf_det",
+   "dir_eigen_core",
+   "dir_diagonalization"
+  ],
+  "must_pass": [
+   "dir_col_1",
+   "dir_col_2",
+   "dir_col_3",
+   "dir_det",
+   "dirEigvec_single_x"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "control-i3d",
+  "module": "IsothermalEuler3D",
+  "parts": [
+   "",
+   "Eigen0"
+  ],
+  "target_part": null,
+  "rationale": "harness control: unmodified 001E text",
+  "theorems_in_file": 25,
+  "failed": [],
+  "must_fail": [],
+  "must_pass": "all 25",
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ },
+ {
+  "name": "duplicate-shear-i3d",
+  "module": "IsothermalEuler3D",
+  "parts": [
+   "",
+   "Eigen0"
+  ],
+  "target_part": "Eigen0",
+  "rationale": "second transverse vector replaced by the first: still eigenvectors, no longer a basis",
+  "theorems_in_file": 25,
+  "failed": [
+   "dir_eigen_core0",
+   "eigvecOf0_det"
+  ],
+  "must_fail": [
+   "eigvecOf0_det",
+   "dir_eigen_core0"
+  ],
+  "must_pass": [
+   "dir_col0_0",
+   "dir_col0_1",
+   "dir_col0_2",
+   "dir_col0_3",
+   "shear0_orthogonal",
+   "dir_det"
+  ],
+  "errors_outside_theorems": 0,
+  "result": "PASS"
+ }
+]

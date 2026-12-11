@@ -31,3 +31,9 @@ roots = ["RLTValidity"]
 name = "RLTHyperbolicity"
 srcDir = "../../hyperbolicity"
 roots = ["RLTHyperbolicity"]
+
+# RLT-LANYON-001E: arbitrary-direction hyperbolicity (sources under ../../directional).
+[[lean_lib]]
+name = "RLTDirectional"
+srcDir = "../../directional"
+roots = ["RLTDirectional"]
