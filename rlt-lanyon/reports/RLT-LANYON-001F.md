@@ -8,7 +8,7 @@
 - **Oracle and mutations:**
   - SymPy oracle: F1 agrees on all three causes of X = 0; F2 72/72; F3 47/47.
   - Lean mutation runs: 9/9 PASS.
-- Fresh-clone replay: see §8. Independent VPS replay: pending.
+- Fresh GitHub clone of `c7ae2b0` with an empty `.lake`: ALL REQUIRED 001F CHECKS PASSED in 54 min (`degenerate/evidence/verify-001f-fresh-clone-c7ae2b0.log`). Independent VPS replay: pending.
 - Upstream: no issue or PR.
 
 **Research responsibility:** Dan Hawkley (RLT FRO) directed the research. Claude (Anthropic, Opus 5.5) assisted with design, Lean proofs, tooling and this report. Disclosed per rlt-fro.now/attribution/.
@@ -212,7 +212,7 @@ bash rlt-lanyon/scripts/verify-001f.sh --full-regression  # also verify-001b..00
 
 **Runs:**
 - Development run: ALL REQUIRED 001F CHECKS PASSED in 9 min (`degenerate/evidence/verify-001f-dev.log`).
-- Fresh-clone replay: `degenerate/evidence/verify-001f-fresh-clone-<commit>.log`.
+- Fresh-clone replay of `c7ae2b0` from an empty `.lake`: ALL REQUIRED 001F CHECKS PASSED in 53 min 56 s (`degenerate/evidence/verify-001f-fresh-clone-c7ae2b0.log`). The following commit adds only this log and these status lines.
 
 ## 9. Recommended next stage
 

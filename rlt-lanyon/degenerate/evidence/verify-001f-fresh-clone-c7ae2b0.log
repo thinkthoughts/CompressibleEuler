@@ -1,0 +1,101 @@
+== environment
+date: 2026-12-11T04:16:09Z
+HEAD: c7ae2b0acddf57c18f59e8148a0ae17180d65912 (rlt-lanyon-001)
+Python 3.13.18
+sympy 1.14.0
+
+   0: backtrace::backtrace::trace::<<backtrace::capture::Backtrace>::create::{closure#0}>
+   1: <backtrace::capture::Backtrace>::create
+   2: <error_chain::backtrace::imp::InternalBacktrace>::new
+   3: <error_chain::State as core::default::Default>::default
+   4: <elan::config::Cfg>::toolchain_for_dir
+   5: elan_init::proxy_mode::main
+   6: elan_init::main
+   7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+   8: std::rt::lang_start::<()>::{closure#0}
+   9: std::rt::lang_start_internal
+  10: main
+
+toolchain: leanprover/lean4:v4.32.0 (unchanged)
+== [S] pinned source and prior-stage identity
+PASS: every upstream file byte-identical to a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+PASS: 001A sources and package byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+PASS: 001B/001C sources, generated modules and reports byte-identical to 2b7d23d
+PASS: 001D sources, reports, evidence and 001A-001D reports byte-identical to 0f96e711046b35201c3caf8632a5aa2fd4e15d07
+PASS: 001E sources, reports, evidence and the 001A-001E reports byte-identical to e9c3502f75ec2a4370879e12946e3bf297283f82
+PASS: lakefile.toml extends the e9c3502f75ec2a4370879e12946e3bf297283f82 file by appending the RLTDegenerate library only
+== [F] forbidden constructs in 001F Lean sources
+PASS: no sorry, admit, axiom, native_decide, implemented_by, extern or unsafe
+== [G] generated sources reproducible
+Jordan.lean: identical
+ZeroDensityModels.lean: identical
+IsothermalEuler2DV.lean: identical
+IsothermalEuler2DDegenerate.lean: identical
+IsothermalEuler3DV0.lean: identical
+IsothermalEuler3DV1.lean: identical
+IsothermalEuler3DV2.lean: identical
+IsothermalEuler3DDegenerate.lean: identical
+CompressibleEuler2DA.lean: identical
+CompressibleEuler2DB.lean: identical
+CompressibleEuler2DDegenerate.lean: identical
+CompressibleEuler3DA0.lean: identical
+CompressibleEuler3DA1.lean: identical
+CompressibleEuler3DA2.lean: identical
+CompressibleEuler3DB0.lean: identical
+CompressibleEuler3DB1.lean: identical
+CompressibleEuler3DB2.lean: identical
+CompressibleEuler3DDegenerate.lean: identical
+PASS: 001E generator output unchanged (regression)
+PASS: 001D generator output unchanged (regression)
+== [O] symbolic oracles (separate evidence class)
+F1 ranks of powers: PASS
+F2 samples: PASS
+F3 zero density: PASS
+PASS: 001F oracle reproduces report/oracle-degenerate.json (F1 ranks of powers, F2 72 samples, F3 47 zero-density cases)
+PASS: 001E oracle reproduced (regression)
+PASS: 001D oracle reproduced (regression)
+== [K] Lean builds (one module per process, to bound memory)
+PASS: RLTLanyon (001A), RLTValidity (001C), RLTHyperbolicity (001D), RLTDirectional (001E) build
+PASS: RLTDegenerate (001F) builds without warnings or errors
+== [A] declaration-specific axiom audit (001F, 001E and 001D theorems)
+184 RLTDegenerate theorems; 203 RLTDirectional theorems; 211 RLTHyperbolicity theorems
+PASS: 598 theorems, each depending only on propext, Classical.choice, Quot.sound
+== [R] prior-stage Python regression (001B/001C tests)
+PASS: 001B/001C test suites
+== [M] mutations of 001F definitions and claims
+PASS: control-c2dA: rejected 0/7 []
+PASS: chain-scaling-c2dA: rejected 5/7 ['colA_1', 'colA_2', 'jbOfA_det', 'jordanA', 'kerA']
+PASS: wrong-block-size-c2dA: rejected 3/7 ['colA_2', 'jordanA', 'kerA']
+PASS: wrong-kernel-columns-c2dA: rejected 1/7 ['kerA']
+PASS: wrong-nullity-c2d: rejected 3/14 ['conjecture_needs_gamma_ne_one', 'finrank_kerA', 'valid_zero_pressure']
+PASS: wrong-index-i2d: rejected 1/6 ['indexV']
+PASS: shear-c3dA0: rejected 3/8 ['jbOfA0_det', 'jordanA0', 'kerA0']
+PASS: zero-density-pressure-coefficient: rejected 3/20 ['dirFlux_mom', 'dir_not_continuousAt_rho_zero', 'dir_not_differentiableAt_rho_zero']
+PASS: zero-density-1d-component: rejected 2/20 ['fluxMap_not_continuousAt_rho_zero', 'fluxMap_not_differentiableAt_rho_zero']
+PASS: control accepted; every mutant rejected where required and accepted where independent
+== [C] coverage report
+PASS: report/coverage-001f.json reproduced byte for byte
+  model                    case  geometric  algebraic  rank  index  Jordan type  status
+  isothermal_euler_2d      V             2          3     1      2  (2, 1)       PROVED
+  isothermal_euler_3d      V             3          4     1      2  (2, 1, 1)    PROVED
+  compressible_euler_2d    A             2          4     2      3  (3, 1)       PROVED
+  compressible_euler_2d    B             3          4     1      2  (2, 1, 1)    PROVED
+  compressible_euler_3d    A             3          5     2      3  (3, 1, 1)    PROVED
+  compressible_euler_3d    B             4          5     1      2  (2, 1, 1, 1)  PROVED
+  OPEN-E1 PROVED: for every n != 0 and every parameter, the totalised directional flux is discontinuous (hence not differentiable) at every rho = 0 state
+  OPEN-E2 PROVED: for every gamma (no exceptional value), the 001A 1D flux map is discontinuous (hence not differentiable) at every rho = 0 state
+  CORRECTION: compressible: geometric multiplicity m-2 at X = 0, n != 0 (001E oracle, task table) -> true exactly when gamma != 1; at gamma = 1 (where X = 0 for every state) it is m-1
+  CORRECTION: compressible 1D zero density may need gamma != 0 or gamma != 1 -> no exceptional parameter: discontinuity at every rho = 0 state for every gamma
+  totals: {"eigenstructure_cases": {"PROVED": 6}, "zero_density_items": {"PROVED": 2}, "corrections": 2, "oracle": {"F2": "72/72", "F3": "47/47"}, "mutations": {"PASS": 9, "FAIL": 0}, "FAIL": 0, "OPEN": 4}
+  OPEN:
+    OPEN-F1 (mathematical): degenerate Jordan structure of the 1D models (compressible at X = 0, isothermal at vt = 0); outside the multidimensional scope
+    OPEN-F3 (by design): IEEE-754 / published C behaviour
+    OPEN-F4 (by design): physical validation
+    OPEN-F5 (process): independent VPS replay of 001F
+== ALL REQUIRED 001F CHECKS PASSED
+
+real	53m56.123s
+user	42m14.361s
+sys	19m52.525s
+rc=0
