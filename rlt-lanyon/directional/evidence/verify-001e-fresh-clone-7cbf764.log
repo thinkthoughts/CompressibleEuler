@@ -1,0 +1,102 @@
+== environment
+date: 2026-12-11T01:32:11Z
+HEAD: 7cbf7648ad4f315115c5d80140287a48e65d9e5c (rlt-lanyon-001)
+Python 3.13.18
+sympy 1.14.0
+
+   0: backtrace::backtrace::trace::<<backtrace::capture::Backtrace>::create::{closure#0}>
+   1: <backtrace::capture::Backtrace>::create
+   2: <error_chain::backtrace::imp::InternalBacktrace>::new
+   3: <error_chain::State as core::default::Default>::default
+   4: <elan::config::Cfg>::toolchain_for_dir
+   5: elan_init::proxy_mode::main
+   6: elan_init::main
+   7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+   8: std::rt::lang_start::<()>::{closure#0}
+   9: std::rt::lang_start_internal
+  10: main
+
+toolchain: leanprover/lean4:v4.32.0 (unchanged)
+== [S] pinned source and prior-stage identity
+PASS: every upstream file byte-identical to a736aa5f8b17efd225c4692404e2442361d06729
+PASS: working tree clean outside rlt-lanyon/
+PASS: 001A sources and package byte-identical to 7fbadde1d45b3fb4f739bddba1146a70bf4ae021
+PASS: 001B/001C sources, generated modules and reports byte-identical to 2b7d23d
+PASS: 001D sources, reports, evidence and 001A-001D reports byte-identical to 0f96e711046b35201c3caf8632a5aa2fd4e15d07
+PASS: lakefile.toml extends the 0f96e711046b35201c3caf8632a5aa2fd4e15d07 file by appending the RLTDirectional library only
+== [F] forbidden constructs in 001E Lean sources
+PASS: no sorry, admit, axiom, native_decide, implemented_by, extern or unsafe
+== [G] generated sources reproducible
+IsothermalEuler2D.lean: identical
+IsothermalEuler2DEigen.lean: identical
+IsothermalEuler2DBasis.lean: identical
+IsothermalEuler2DRhoZero.lean: identical
+IsothermalEuler3D.lean: identical
+IsothermalEuler3DEigen0.lean: identical
+IsothermalEuler3DEigen1.lean: identical
+IsothermalEuler3DEigen2.lean: identical
+IsothermalEuler3DBasis.lean: identical
+IsothermalEuler3DRhoZero.lean: identical
+CompressibleEuler2D.lean: identical
+CompressibleEuler2DEigen.lean: identical
+CompressibleEuler2DBasis.lean: identical
+CompressibleEuler2DRhoZero.lean: identical
+CompressibleEuler3D.lean: identical
+CompressibleEuler3DEigen0.lean: identical
+CompressibleEuler3DEigen1.lean: identical
+CompressibleEuler3DEigen2.lean: identical
+CompressibleEuler3DBasis.lean: identical
+CompressibleEuler3DRhoZero.lean: identical
+PASS: 001D generator output unchanged (regression)
+== [O] symbolic oracles (separate evidence class)
+isothermal_euler_2d      PASS samples=12
+isothermal_euler_3d      PASS samples=16
+compressible_euler_2d    PASS samples=18
+compressible_euler_3d    PASS samples=24
+PASS: directional oracle reproduces report/oracle-directional.json (E1 derivative, E2 charpoly, E3 70 samples)
+PASS: 001D oracle reproduced (regression)
+== [K] Lean builds (one module per process for the directional parts, to bound memory)
+PASS: RLTLanyon (001A), RLTValidity (001C), RLTHyperbolicity (001D) build
+PASS: RLTDirectional (001E) builds without warnings or errors
+== [A] declaration-specific axiom audit (001E and 001D theorems)
+203 RLTDirectional theorems; 211 RLTHyperbolicity theorems
+PASS: 414 theorems, each depending only on propext, Classical.choice, Quot.sound
+== [R] prior-stage Python regression (001B/001C tests)
+PASS: 001B/001C test suites
+== [M] mutations of 001E definitions
+PASS: control-c2d: rejected 0/34 []
+PASS: dirJac-coefficient-c2d: rejected 22/34 ['all_directions_iff', 'dirJac_single_y', 'dir_advective_eigenvectors', 'dir_col_0', 'dir_col_1', 'dir_col_2', 'dir_col_3', 'dir_criterion_recovers_001D', 'dir_det', 'dir_det_degenerate', 'dir_det_split_iff', 'dir_diagonalizable_iff', 'dir_diagonalizable_iff_pressure_pos', 'dir_diagonalization', 'dir_eigen_core', 'dir_fderiv', 'dir_hasFDerivAt', 'dir_ne_smul_one', 'dir_roots', 'witness_neg_pressure', 'witness_pos_pressure', 'witness_zero_pressure']
+PASS: projected-velocity-c2d: rejected 18/34 ['all_directions_iff', 'dir_advective_eigenvectors', 'dir_col_0', 'dir_col_1', 'dir_col_2', 'dir_col_3', 'dir_det', 'dir_det_degenerate', 'dir_det_split_iff', 'dir_diagonalizable_iff', 'dir_diagonalizable_iff_pressure_pos', 'dir_diagonalization', 'dir_eigen_core', 'dir_roots', 'proj_single_y', 'witness_neg_pressure', 'witness_pos_pressure', 'witness_zero_pressure']
+PASS: shear-vector-c2d: rejected 12/34 ['all_directions_iff', 'dirEigvec_single_y', 'dir_advective_eigenvectors', 'dir_col_2', 'dir_diagonalizable_iff', 'dir_diagonalizable_iff_pressure_pos', 'dir_diagonalization', 'dir_eigen_core', 'eigvecOf_det', 'witness_neg_pressure', 'witness_pos_pressure', 'witness_zero_pressure']
+PASS: acoustic-scaling-c2d: rejected 11/34 ['all_directions_iff', 'dir_advective_eigenvectors', 'dir_col_0', 'dir_diagonalizable_iff', 'dir_diagonalizable_iff_pressure_pos', 'dir_diagonalization', 'dir_eigen_core', 'eigvecOf_det', 'witness_neg_pressure', 'witness_pos_pressure', 'witness_zero_pressure']
+PASS: control-i3d: rejected 0/25 []
+PASS: duplicate-shear-i3d: rejected 2/25 ['dir_eigen_core0', 'eigvecOf0_det']
+PASS: controls accepted; every mutant rejected where required and accepted where independent
+== [C] coverage report
+PASS: report/coverage-001e.json reproduced byte for byte
+  Q1 PROVED  A(n) is the Fréchet derivative of F(n,.)
+  Q2 PROVED  det(A(n) - mu I) = (-1)^m (mu-q)^(m-2) ((mu-q)^2 - rX) (conjectured target)
+  Q3 PROVED  compressible: Valid, n != 0 -> (RealDiagonalizable A(n) <-> p > 0)
+  Q4 PROVED  isothermal: rho != 0, n != 0 -> (RealDiagonalizable A(n) <-> vt != 0); Valid suffices
+  Q5 PROVED  A(0) = 0 and is real-diagonalizable regardless of pressure or vt
+  Q6 PROVED  explicit eigenbasis for n != 0 without dividing by |n|; geometric multiplicity m-2 of q
+  Q7 PROVED  001D OPEN-D1: rho != 0 necessary for the derivative theorems
+  property matrix:
+    isothermal_euler_2d      E1=PASS E2=PASS E3=PASS E4=PASS E5=PASS E6=PASS E7=PASS E8=PASS E9=PASS E10=PASS
+    isothermal_euler_3d      E1=PASS E2=PASS E3=PASS E4=PASS E5=PASS E6=PASS E7=PASS E8=PASS E9=PASS E10=PASS
+    compressible_euler_2d    E1=PASS E2=PASS E3=PASS E4=PASS E5=PASS E6=PASS E7=PASS E8=PASS E9=PASS E10=PASS
+    compressible_euler_3d    E1=PASS E2=PASS E3=PASS E4=PASS E5=PASS E6=PASS E7=PASS E8=PASS E9=PASS E10=PASS
+  totals: {"questions": {"PROVED": 7, "REFUTED": 0, "OPEN": 0}, "property_cells": {"PASS": 40, "FAIL": 0}, "refutations": {"PASS": 6}, "oracle_samples": {"agree": 70}, "mutations": {"PASS": 7, "FAIL": 0}, "OPEN": 6}
+  OPEN:
+    OPEN-E1 (mathematical): rho = 0 for the directional flux at a general non-axis n != 0 (only coordinate axes are proved)
+    OPEN-E2 (mathematical): rho = 0 for the compressible 1D flux of 001A (outside the 001D derivative theorems)
+    OPEN-E3 (mathematical (oracle-only finding)): geometric multiplicity of q at X = 0, n != 0: m-2 (compressible) and m-1 (isothermal) in the oracle samples; not proved in Lean (Lean proves non-diagonalizability there)
+    OPEN-E4 (by design): IEEE-754 / published C behaviour of directional quantities
+    OPEN-E5 (by design): physical validation
+    OPEN-E6 (process): independent VPS replay of 001E
+== ALL REQUIRED 001E CHECKS PASSED
+
+real	38m59.936s
+user	31m31.694s
+sys	13m47.685s
+rc=0

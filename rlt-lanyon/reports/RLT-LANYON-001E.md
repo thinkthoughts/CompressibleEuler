@@ -6,7 +6,7 @@
 - SymPy oracle (a separate evidence class): agrees on all four models, with 70 exact sample cases.
 - Lean mutation runs: 7 of 7 PASS (2 controls and 5 mutants).
 - Six OPEN items remain (§8).
-- Fresh-clone replay: see §9. Independent VPS replay: pending.
+- Fresh GitHub clone of `7cbf764` with an empty `.lake`: ALL REQUIRED 001E CHECKS PASSED in 39 min (`directional/evidence/verify-001e-fresh-clone-7cbf764.log`). Independent VPS replay: pending.
 - Upstream: no issue or PR.
 
 **Research responsibility:** Dan Hawkley (RLT FRO) directed the research. Claude (Anthropic, Opus 5.5) assisted with design, Lean proofs, tooling and this report. Disclosed per rlt-fro.now/attribution/.
@@ -209,7 +209,7 @@ bash rlt-lanyon/scripts/verify-001e.sh --full-regression  # also verify-001b/c/d
 
 **Runs:**
 - Development run: ALL REQUIRED 001E CHECKS PASSED in 7 min 25 s (`directional/evidence/verify-001e-dev.log`).
-- Fresh-clone replay: `directional/evidence/verify-001e-fresh-clone-<commit>.log`.
+- Fresh-clone replay of `7cbf764` from an empty `.lake` (Mathlib from cache): ALL REQUIRED 001E CHECKS PASSED in 39 min 0 s (`directional/evidence/verify-001e-fresh-clone-7cbf764.log`). `7cbf764` contains all 001E code. The commit after it adds only this log and the status lines in this report.
 
 ## 10. Recommended next stage
 
